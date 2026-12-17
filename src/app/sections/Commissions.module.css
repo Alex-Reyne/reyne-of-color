@@ -18,13 +18,24 @@
 	gap: 1.5rem;
 }
 
-/* The note's look lives in the <Notification> primitive, so this rule only
-   places it: a readable line length for the copy, and the rhythm that seats
-   it under the card row. Padding and the narrow-screen tweak are the
-   component's own. */
-.commissionNote {
-	max-width: 760px;
+/* Scope row — the note and the closing CTA sit on one line: the note qualifies
+   the cards, the CTA is the next step. Each keeps its own look (the
+   <Notification> rail, the <Button> skin); this module only places them.
+   Wraps so the CTA drops below the note once the row gets tight. */
+.scopeRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem 2rem;
 	margin-top: 2rem;
+}
+
+/* The note's look lives in the <Notification> primitive, so this rule only
+   places it: a readable line length, and the share of the row it takes before
+   the CTA. Padding and the narrow-screen tweak are the component's own. */
+.commissionNote {
+	flex: 1 1 420px;
+	max-width: 760px;
 }
 
 /* ─── Responsive ──────────────────────────────────────────── */
@@ -39,8 +50,9 @@
 		gap: 1.25rem;
 	}
 
-	/* The note keeps its rail (and its own padding) but tightens the rhythm. */
-	.commissionNote {
+	/* The note keeps its rail (and its own padding) but tightens the rhythm;
+	   the CTA wraps to its own line below. */
+	.scopeRow {
 		margin-top: 1.5rem;
 	}
 }

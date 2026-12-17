@@ -25,6 +25,16 @@
 	line-height: 1;
 }
 
+/* Destination not built yet — muted and non-navigating. The hint that explains
+   it comes from the shared Tooltip (see NavLink.tsx). */
+.linkDisabled,
+.linkDisabled:hover {
+	color: var(--color-text-muted);
+	opacity: 0.55;
+	cursor: not-allowed;
+	text-shadow: none;
+}
+
 /* ─── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 900px) {

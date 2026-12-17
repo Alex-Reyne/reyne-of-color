@@ -1,5 +1,6 @@
 import {
 	Brush,
+	ButtonLink,
 	Card,
 	DiceD20,
 	MagicPotion,
@@ -8,7 +9,7 @@ import {
 import {SectionHead} from './SectionHead';
 import styles from './Commissions.module.css';
 
-/** Landing band 3 — the three services offered, plus the scope note. */
+/** Landing band 3 — the three services, the scope note and the closing CTA. */
 export function Commissions() {
 	return (
 		<section className={styles.services} aria-labelledby='services'>
@@ -45,13 +46,19 @@ export function Commissions() {
 				/>
 			</div>
 
-			{/* Scope note — the briefs taken on are deliberately small-batch, so the
-			    row above is qualified before anyone inquires. The look lives in the
-			    <Notification> primitive; this module is left to place it. */}
-			<Notification label='Project Scope' className={styles.commissionNote}>
-				I specialize in one-off display pieces and small collections (2 to 6
-				figures). I do not accept full army commissions at this time.
-			</Notification>
+			{/* Scope note and closing CTA share a row — the note qualifies the cards
+			    above, the CTA sits in-line with it as the section's next step. Each
+			    keeps its own look (<Notification> / <ButtonLink>); this module only
+			    places them. */}
+			<div className={styles.scopeRow}>
+				<Notification label='Project Scope' className={styles.commissionNote}>
+					I specialize in one-off display pieces and small collections (2 to 6
+					figures). I do not accept full army commissions at this time.
+				</Notification>
+				<ButtonLink href='/commissions' variant='primary' size='lg'>
+					Request a Commission
+				</ButtonLink>
+			</div>
 		</section>
 	);
 }

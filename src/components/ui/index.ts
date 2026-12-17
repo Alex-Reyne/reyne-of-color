@@ -5,7 +5,9 @@
  */
 export * from './Button';
 export * from './Card';
+export * from './CopyEmail';
 export * from './Icon';
 export * from './icons';
 export * from './Modal';
 export * from './Notification';
+export * from './Tooltip';

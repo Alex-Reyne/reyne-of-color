@@ -8,8 +8,12 @@ import {
 	ArrowRight,
 	ChevronLeft,
 	ChevronRight,
+	CopyEmail,
 	Modal,
+	Tooltip,
 } from '@/components/ui';
+import {UNDER_CONSTRUCTION_NOTE} from '@/app/sections/NavLink';
+import {CONTACT_EMAIL} from '@/lib/site';
 import styles from './page.module.css';
 import {
 	ALL_SETS,
@@ -320,9 +324,14 @@ export default function GalleryPage() {
 						Instagram
 					</a>
 					<span className={styles.linkDot}>·</span>
-					<a href='mailto:creativereyne@gmail.com' className={styles.link}>
+					{/* Copies the address instead of opening a mail client. */}
+					<CopyEmail
+						email={CONTACT_EMAIL}
+						variant='link'
+						className={styles.link}
+					>
 						Email
-					</a>
+					</CopyEmail>
 					<span className={styles.linkDot}>·</span>
 					<a
 						href='https://reynedrops.ca'
@@ -340,9 +349,15 @@ export default function GalleryPage() {
 						Home
 					</Link>
 					<span className={styles.linkDot}>·</span>
-					<Link href='/ledger' className={styles.link}>
-						Ledger
-					</Link>
+					{/* Not built yet — disabled, with the shared under-construction hint. */}
+					<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
+						<span
+							className={`${styles.link} ${styles.linkDisabled}`}
+							aria-disabled='true'
+						>
+							Ledger
+						</span>
+					</Tooltip>
 					<span className={styles.linkDot}>·</span>
 					<Link
 						href='/gallery'
@@ -356,9 +371,15 @@ export default function GalleryPage() {
 						Commissions
 					</Link>
 					<span className={styles.linkDot}>·</span>
-					<Link href='/vault' className={styles.link}>
-						Vault
-					</Link>
+					{/* Not built yet — disabled, with the shared under-construction hint. */}
+					<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
+						<span
+							className={`${styles.link} ${styles.linkDisabled}`}
+							aria-disabled='true'
+						>
+							Vault
+						</span>
+					</Tooltip>
 				</nav>
 			</header>
 
