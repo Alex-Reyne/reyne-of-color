@@ -1,0 +1,50 @@
+import {Meta} from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Introduction" />
+
+# Reyne of Color — design system
+
+Storybook is the workbench for the reusable half of this codebase: the
+**Iron & Ichor** design tokens and the `@/components/ui` primitives that pages
+compose. Every story renders inside the same `ThemeProvider` the app mounts, and
+`/public` is served, so samples use the same artwork paths real pages do.
+
+```bash
+npm run storybook          # workbench on http://localhost:6006
+npm run build-storybook    # static build into ./storybook-static
+```
+
+## What lives where
+
+| Path | Purpose |
+| --- | --- |
+| `src/components/theme/theme.ts` | Every colour, font, radius, shadow and transition. Single source of truth. |
+| `src/components/theme/ThemeProvider.tsx` | Client wrapper that hands the theme to styled-components. |
+| `src/components/ui/<Name>/` | `Name.tsx` (component + types), `Name.styles.ts` (styled-components), `index.ts` (barrel), `Name.stories.tsx` (docs + samples). |
+| `src/components/ui/icons/` | Curated Iconify sets, the wrapper's named icons and the licence/attribution notes. Regenerate with `npm run icons:build`. |
+| `src/components/ui/index.ts` | Barrel — import everything from `@/components/ui`. |
+| `src/docs/` | These long-form pages. |
+| `src/app/**` | Pages. They use **CSS modules** and may re-skin primitives via `className`. |
+
+## Conventions
+
+- **Library components use styled-components only.** No CSS modules, no inline
+  colour values — pull tokens from `props.theme`, which is fully typed via the
+  `DefaultTheme` augmentation in `theme.ts`.
+- **Transient props (`$name`)** carry styling state (`$variant`, `$size`) and are
+  stripped before they reach the DOM.
+- **Element variants share one `css` block** (`buttonStyles`, `cardStyles`) so a
+  `<button>` and its `<Link>` twin can never drift apart.
+- **`'use client'`** on both component and styles file, so server pages can
+  import them.
+- **Mutually exclusive designs live in a design map**, keyed by the variant prop
+  (`variantStyles[$variant]`, `ratioStyles[$ratio]`) rather than long ternaries.
+
+## Adding a component
+
+1. `src/components/ui/<Name>/<Name>.styles.ts` — types, design maps, styled elements.
+2. `src/components/ui/<Name>/<Name>.tsx` — public props, JSDoc, defaults.
+3. `src/components/ui/<Name>/index.ts` — export the component and its types.
+4. `src/components/ui/index.ts` — add `export * from './<Name>';`.
+5. `<Name>.stories.tsx` — `tags: ['autodocs']`, a story per meaningful state,
+   and `parameters.docs.description` explaining **when** to use each state.

@@ -1,0 +1,33 @@
+/* ── Selected Work ──────────────────────────────────────────────
+   Three media cards sharing a row, with the split card running full width
+   beneath them. */
+
+.work {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 5.5rem 2.5rem 6.5rem;
+}
+
+.workGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+	margin-bottom: 1.5rem;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+	.work {
+		padding: 4rem 1.25rem 4.5rem;
+	}
+
+	.workGrid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+		margin-bottom: 1.25rem;
+	}
+}

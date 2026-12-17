@@ -10,7 +10,7 @@ import {
 	type ImageSet,
 } from './galleryData';
 
-export default function Home() {
+export default function GalleryPage() {
 	// ── Filter / sort state ───────────────────────────────────────────────────
 	const [activeCategory, setActiveCategory] = useState<string>('all');
 	const [searchQuery, setSearchQuery] = useState<string>('');
