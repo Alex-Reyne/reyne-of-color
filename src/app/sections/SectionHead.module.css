@@ -39,3 +39,9 @@
 		margin-bottom: 2rem;
 	}
 }
+
+@media (max-width: 420px) {
+	.sectionHead {
+		margin-bottom: 1.5rem;
+	}
+}

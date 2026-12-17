@@ -3,7 +3,13 @@
 import {useState, useEffect, useCallback, useRef, useMemo} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Modal} from '@/components/ui';
+import {
+	ArrowLeft,
+	ArrowRight,
+	ChevronLeft,
+	ChevronRight,
+	Modal,
+} from '@/components/ui';
 import styles from './page.module.css';
 import {
 	ALL_SETS,
@@ -18,6 +24,9 @@ export default function GalleryPage() {
 	const [searchQuery, setSearchQuery] = useState<string>('');
 	type SortOption = 'default' | 'price-asc' | 'price-desc' | 'category';
 	const [sortOption, setSortOption] = useState<SortOption>('default');
+	// The category + sort panel stays collapsed so the grid leads the page; the
+	// toggle reveals it on demand.
+	const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
 	// ── Modal state ───────────────────────────────────────────────────────────
 	const [modalSet, setModalSet] = useState<ImageSet | null>(null);
@@ -355,60 +364,84 @@ export default function GalleryPage() {
 
 			{/* ── Gallery ── */}
 			<main className={styles.main}>
-				{/* Search bar */}
-				<div className={styles.searchWrapper}>
-					<span className={styles.searchIcon}>⌕</span>
-					<input
-						type='search'
-						className={styles.searchInput}
-						placeholder='Search models…'
-						value={searchQuery}
-						onChange={e => setSearchQuery(e.target.value)}
-						aria-label='Search models'
-					/>
-					{searchQuery && (
-						<button
-							className={styles.searchClear}
-							onClick={() => setSearchQuery('')}
-							aria-label='Clear search'
-						>
-							✕
-						</button>
-					)}
-				</div>
-
-				{/* Category filter buttons + sort */}
-				<div className={styles.filtersRow}>
-					<div className={styles.categoryFilters} role='tablist'>
-						{CATEGORIES.map(cat => (
+				{/* Search + controls — the search grows, while the filter toggle and
+				    sort sit inline beside it, so narrowing the grid is one tap away. */}
+				<div className={styles.controlsBar}>
+					<div className={styles.searchWrapper}>
+						<span className={styles.searchIcon}>⌕</span>
+						<input
+							type='search'
+							className={styles.searchInput}
+							placeholder='Search models…'
+							value={searchQuery}
+							onChange={e => setSearchQuery(e.target.value)}
+							aria-label='Search models'
+						/>
+						{searchQuery && (
 							<button
-								key={cat.key}
-								role='tab'
-								aria-selected={activeCategory === cat.key}
-								className={`${styles.filterBtn} ${activeCategory === cat.key ? styles.filterBtnActive : ''}`}
-								onClick={() => setActiveCategory(cat.key)}
+								className={styles.searchClear}
+								onClick={() => setSearchQuery('')}
+								aria-label='Clear search'
 							>
-								{cat.label}
+								✕
 							</button>
-						))}
+						)}
 					</div>
 
+					{/* Filter toggle — the category chips below stay collapsed until
+					    asked for; the badge hints at an active category. */}
+					<button
+						type='button'
+						className={styles.filtersToggle}
+						onClick={() => setFiltersOpen(open => !open)}
+						aria-expanded={filtersOpen}
+						aria-controls='gallery-filters'
+					>
+						<span>Filters</span>
+						<span
+							className={`${styles.filtersChevron} ${filtersOpen ? styles.filtersChevronOpen : ''}`}
+							aria-hidden='true'
+						>
+							▾
+						</span>
+					</button>
+
+					{/* Sort — always visible, riding alongside the search. Its
+					    first option doubles as the label, so no separate one. */}
 					<div className={styles.sortWrapper}>
-						<label htmlFor='sort-select' className={styles.sortLabel}>
-							Sort
-						</label>
 						<select
-							id='sort-select'
 							className={styles.sortSelect}
 							value={sortOption}
 							onChange={e => setSortOption(e.target.value as SortOption)}
 							aria-label='Sort models'
 						>
-							<option value='default'>Default</option>
+							<option value='default'>SORT</option>
 							<option value='price-asc'>Price ↑ Low to High</option>
 							<option value='price-desc'>Price ↓ High to Low</option>
 							<option value='category'>Category</option>
 						</select>
+					</div>
+				</div>
+
+				{/* Category chips — collapse beneath the bar until the toggle opens. */}
+				<div
+					id='gallery-filters'
+					className={`${styles.filtersCollapse} ${filtersOpen ? styles.filtersCollapseOpen : ''}`}
+				>
+					<div className={styles.filtersCollapseInner}>
+						<div className={styles.categoryFilters} role='tablist'>
+							{CATEGORIES.map(cat => (
+								<button
+									key={cat.key}
+									role='tab'
+									aria-selected={activeCategory === cat.key}
+									className={`${styles.filterBtn} ${activeCategory === cat.key ? styles.filterBtnActive : ''}`}
+									onClick={() => setActiveCategory(cat.key)}
+								>
+									{cat.label}
+								</button>
+							))}
+						</div>
 					</div>
 				</div>
 

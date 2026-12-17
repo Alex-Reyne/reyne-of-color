@@ -54,11 +54,23 @@ const sizeStyles = {
 		padding: 0.95rem 2rem;
 		font-size: 0.84rem;
 		letter-spacing: 0.22em;
+
+		/* Trim the box + tracking on phones so long labels still fit. */
+		@media (max-width: 420px) {
+			padding: 0.85rem 1.5rem;
+			letter-spacing: 0.16em;
+		}
 	`,
 	lg: css`
 		padding: 1.05rem 2.4rem;
 		font-size: 0.88rem;
 		letter-spacing: 0.24em;
+
+		@media (max-width: 420px) {
+			padding: 0.95rem 1.6rem;
+			font-size: 0.82rem;
+			letter-spacing: 0.16em;
+		}
 	`,
 };
 

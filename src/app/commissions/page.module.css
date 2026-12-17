@@ -620,18 +620,72 @@
 }
 
 @media (max-width: 420px) {
+	.header {
+		padding: 1rem 1rem 0.85rem;
+	}
+
+	.logo {
+		max-width: 150px;
+	}
+
+	/* The `·` separators add clutter once the rail wraps — drop them. */
 	.linkDot {
 		display: none;
 	}
 
-	.headerNav {
+	.headerNav,
+	.headerNavSecondary {
 		flex-wrap: wrap;
 		justify-content: center;
 	}
 
+	.main {
+		padding: 2rem 1rem 3rem;
+	}
+
+	.hero {
+		margin-bottom: 2.5rem;
+	}
+
+	.section {
+		margin-bottom: 3rem;
+	}
+
 	.processItem {
-		padding: 1.25rem;
+		padding: 1.15rem;
 		gap: 1rem;
+	}
+
+	.processStep {
+		width: 2.2rem;
+		height: 2.2rem;
+		font-size: 0.8rem;
+	}
+
+	.pricingCard {
+		padding: 1.5rem 1.25rem;
+	}
+
+	.pricingAmount {
+		font-size: 2rem;
+	}
+
+	.scopePanel {
+		padding: 1.4rem;
+	}
+
+	/* Stack the CTA buttons so neither overflows the narrow column. */
+	.cta {
+		padding: 2rem 1.25rem;
+	}
+
+	.ctaActions {
+		width: 100%;
+		flex-direction: column;
+	}
+
+	.ctaActions > * {
+		width: 100%;
 	}
 }
 
