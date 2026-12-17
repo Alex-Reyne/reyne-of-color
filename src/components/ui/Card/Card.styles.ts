@@ -89,11 +89,25 @@ const variantStyles = {
 			gap: 1.5rem;
 			padding: 1.5rem;
 		}
+
+		@media (max-width: 420px) {
+			gap: 1.25rem;
+			padding: 1.25rem;
+		}
 	`,
 	feature: css`
 		display: flex;
 		flex-direction: column;
 		padding: 2.25rem 2rem;
+
+		/* Tighten the box on phones — full-bleed padding eats the viewport. */
+		@media (max-width: 700px) {
+			padding: 1.6rem 1.4rem;
+		}
+
+		@media (max-width: 420px) {
+			padding: 1.35rem 1.2rem;
+		}
 	`,
 };
 
@@ -113,6 +127,11 @@ const bodyStyles = {
 		flex-direction: column;
 		gap: 0.4rem;
 		padding: 1.75rem 1.75rem 2rem;
+
+		/* Trim the caption band on phones. */
+		@media (max-width: 700px) {
+			padding: 1.25rem 1.25rem 1.5rem;
+		}
 	`,
 	split: css`
 		display: flex;
@@ -135,10 +154,22 @@ const titleStyles = {
 		font-size: 1.6rem;
 		font-style: italic;
 		line-height: 1.25;
+
+		@media (max-width: 700px) {
+			font-size: 1.35rem;
+		}
 	`,
 	feature: css`
 		font-size: 1.7rem;
 		line-height: 1.25;
+
+		@media (max-width: 700px) {
+			font-size: 1.4rem;
+		}
+
+		@media (max-width: 420px) {
+			font-size: 1.3rem;
+		}
 	`,
 };
 

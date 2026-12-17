@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react';
+import type {MouseEventHandler, ReactNode} from 'react';
 import styles from './NavLink.module.css';
 
 export interface NavLinkProps {
@@ -12,6 +12,8 @@ export interface NavLinkProps {
 	 * instead, matching the mockup.
 	 */
 	separator?: boolean;
+	/** Fired on click — the mobile menu uses it to dismiss after navigating. */
+	onClick?: MouseEventHandler<HTMLAnchorElement>;
 	children: ReactNode;
 }
 
@@ -23,13 +25,14 @@ export interface NavLinkProps {
  * the header, the centred rail in the footer — stays with the section that
  * places it.
  */
-export function NavLink({href, external, separator, children}: NavLinkProps) {
+export function NavLink({href, external, separator, onClick, children}: NavLinkProps) {
 	return (
 		<>
 			<a
 				href={href}
 				target={external ? '_blank' : '_self'}
 				rel='noopener noreferrer'
+				onClick={onClick}
 				className={styles.link}
 			>
 				{children}

@@ -65,3 +65,20 @@ a {
 	color: inherit;
 	text-decoration: none;
 }
+
+/* ── Responsive base ──
+   The 112.5% root above reads well on desktop, but on a phone it inflates
+   every `rem` — type, padding, rhythm — until the layout feels cramped and
+   oversized. Step the root back down on narrow screens so the whole site
+   (which derives from this single value) tightens with it. */
+@media (max-width: 700px) {
+	:root {
+		font-size: 100%; /* 16px — the browser default */
+	}
+}
+
+@media (max-width: 420px) {
+	:root {
+		font-size: 93.75%; /* 15px — a touch denser on small phones */
+	}
+}

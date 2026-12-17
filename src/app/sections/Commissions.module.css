@@ -44,3 +44,13 @@
 		margin-top: 1.5rem;
 	}
 }
+
+@media (max-width: 420px) {
+	.services {
+		padding: 0 1rem 3.5rem;
+	}
+
+	.featureRow {
+		gap: 1rem;
+	}
+}

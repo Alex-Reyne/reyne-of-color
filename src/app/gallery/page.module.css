@@ -156,8 +156,11 @@
 	position: relative;
 	display: flex;
 	align-items: center;
+	/* Grows to fill the bar but caps at its original length; the toggle + sort
+	   keep their intrinsic width and sit beside it. */
+	flex: 1 1 240px;
 	max-width: 420px;
-	margin: 0 auto 1.5rem;
+	min-width: 0;
 }
 
 .searchIcon {
@@ -229,22 +232,14 @@
 	padding: 3rem 0;
 }
 
-/* Filters row — category pills on the left, sort on the right */
-.filtersRow {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 0.75rem 1.25rem;
-	margin-bottom: 2rem;
-}
-
-/* Category filter buttons */
+/* Category chips — centred beneath the bar, wrapping as needed. */
 .categoryFilters {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	justify-content: center;
+	/* Rhythm below the open panel; clipped to nothing while collapsed. */
+	margin-bottom: 2rem;
 }
 
 /* Sort control */
@@ -253,15 +248,6 @@
 	align-items: center;
 	gap: 0.5rem;
 	flex-shrink: 0;
-}
-
-.sortLabel {
-	color: rgba(245, 179, 174, 0.55);
-	font-family: var(--font-headline);
-	font-size: 0.72rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	white-space: nowrap;
 }
 
 .sortSelect {
@@ -328,6 +314,86 @@
 	border-color: rgba(245, 179, 174, 0.65);
 	color: #f5b3ae;
 	box-shadow: 0 0 14px rgba(245, 179, 174, 0.1);
+}
+
+/* ─── Search + controls bar ─────────────────────────────── */
+
+/* One bar: the search grows, the filter toggle and sort ride beside it, and all
+   three wrap onto a second line on narrow screens. The group is centred so the
+   capped search does not leave the bar looking lopsided. */
+.controlsBar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-bottom: 1.25rem;
+}
+
+.filtersToggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	flex: 0 0 auto;
+	padding: 0.5rem 1.3rem;
+	background: rgba(26, 26, 27, 0.6);
+	border: 1px solid rgba(245, 179, 174, 0.25);
+	border-radius: 100px;
+	color: #f5b3ae;
+	font-family: var(--font-headline);
+	font-size: 0.78rem;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		border-color 0.2s ease,
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+.filtersToggle:hover {
+	border-color: rgba(245, 179, 174, 0.5);
+	background: rgba(26, 26, 27, 0.8);
+	color: #ffd9d5;
+}
+
+.filtersToggle:focus-visible {
+	outline: 2px solid #f5b3ae;
+	outline-offset: 2px;
+}
+
+.filtersChevron {
+	font-size: 0.8rem;
+	line-height: 1;
+	transition: transform 0.25s ease;
+}
+
+/* Points down when closed, flips up when open. */
+.filtersChevronOpen {
+	transform: rotate(180deg);
+}
+
+/* Height animation without a hard-coded max-height — the row eases 0fr → 1fr
+   and the inner clips the overflow while collapsed. */
+.filtersCollapse {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.3s ease;
+}
+
+.filtersCollapseOpen {
+	grid-template-rows: 1fr;
+}
+
+.filtersCollapseInner {
+	overflow: hidden;
+	min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.filtersCollapse {
+		transition: none;
+	}
 }
 
 .gallery {
@@ -795,17 +861,51 @@
 }
 
 @media (max-width: 420px) {
-	.gallery {
-		grid-template-columns: 1fr 1fr;
-		gap: 8px;
+	.header {
+		padding: 1rem 1rem 0.85rem;
 	}
 
+	.logo {
+		max-width: 150px;
+	}
+
+	/* The `·` separators add clutter once the rail wraps — drop them. */
 	.linkDot {
 		display: none;
 	}
 
-	.headerNav {
+	.headerNav,
+	.headerNavSecondary {
 		flex-wrap: wrap;
 		justify-content: center;
+	}
+
+	.main {
+		padding: 1.25rem 1rem;
+	}
+
+	.controlsBar {
+		gap: 0.6rem;
+	}
+
+	/* Search takes its own line; the toggle + sort wrap beneath it. */
+	.searchWrapper {
+		flex-basis: 100%;
+	}
+
+	/* One column — each thumbnail gets the full width to be legible + tappable. */
+	.gallery {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.modalImageWrapper {
+		width: min(92vw, min(70vh, 520px));
+		height: min(92vw, min(70vh, 520px));
+	}
+
+	.backToTop {
+		bottom: 1.25rem;
+		right: 1.25rem;
 	}
 }
