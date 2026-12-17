@@ -1,0 +1,46 @@
+/* ── Commissions ────────────────────────────────────────────────
+   The three-up service row: the middle card carries the raised surface and
+   salmon accent. Follows the work section, which already ends with a deep
+   bottom padding, so this one only needs its own side/bottom rhythm. */
+
+.services {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0 2.5rem 6.5rem;
+}
+
+.featureRow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+/* The note's look lives in the <Notification> primitive, so this rule only
+   places it: a readable line length for the copy, and the rhythm that seats
+   it under the card row. Padding and the narrow-screen tweak are the
+   component's own. */
+.commissionNote {
+	max-width: 760px;
+	margin-top: 2rem;
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+	.services {
+		padding: 0 1.25rem 4.5rem;
+	}
+
+	.featureRow {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+
+	/* The note keeps its rail (and its own padding) but tightens the rhythm. */
+	.commissionNote {
+		margin-top: 1.5rem;
+	}
+}

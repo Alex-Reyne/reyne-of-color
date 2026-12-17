@@ -1,9 +1,10 @@
 /*
-  Design language from Reyne of Color / Reyne Drops:
-  - Deep navy (#0d1b3e) → purple-indigo (#2d1655) → burgundy/mauve (#6b2040) gradient
-  - Warm cream-gold (#e2c97e) for borders, titles, and accents
-  - Metamorphous serif font
-  - Cosmic / dark fantasy atmosphere
+  Iron & Ichor treatment — matches the landing page and
+  src/components/theme/theme.ts:
+  - Near-black surfaces (#121213 → #2a2a2c)
+  - Oxblood red (#8b0000) for CTAs and states, salmon (#f5b3ae) as the accent
+  - Warmer neutral text (#ede8e2)
+  - Serif headlines over a sans body (--font-headline / --font-body)
 */
 
 /* ─── Page ─────────────────────────────────────────────── */
@@ -14,15 +15,15 @@
 	flex-direction: column;
 	background: linear-gradient(
 		160deg,
-		#0a1228 0%,
-		#0d1b3e 20%,
-		#1a1650 45%,
-		#2d1655 65%,
-		#4a1a45 82%,
-		#5a1a38 100%
+		#121213 0%,
+		#1a1a1b 20%,
+		#1a1a1b 45%,
+		#1f1f21 65%,
+		#252527 82%,
+		#2a2a2c 100%
 	);
-	color: #e2d4f0;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	color: #ede8e2;
+	font-family: var(--font-headline);
 	position: relative;
 }
 
@@ -86,7 +87,7 @@
 	align-items: center;
 	gap: 0.7rem;
 	padding: 1.75rem 2rem 1.4rem;
-	border-bottom: 1px solid rgba(226, 201, 126, 0.12);
+	border-bottom: 1px solid rgba(245, 179, 174, 0.12);
 }
 
 /* Gold gradient line at bottom of header */
@@ -100,9 +101,9 @@
 	background: linear-gradient(
 		90deg,
 		transparent 0%,
-		rgba(226, 201, 126, 0.4) 25%,
-		rgba(226, 201, 126, 0.75) 50%,
-		rgba(226, 201, 126, 0.4) 75%,
+		rgba(245, 179, 174, 0.4) 25%,
+		rgba(245, 179, 174, 0.75) 50%,
+		rgba(245, 179, 174, 0.4) 75%,
 		transparent 100%
 	);
 }
@@ -145,7 +146,7 @@
 .searchIcon {
 	position: absolute;
 	left: 0.85rem;
-	color: rgba(226, 201, 126, 0.5);
+	color: rgba(245, 179, 174, 0.5);
 	font-size: 1.2rem;
 	pointer-events: none;
 	line-height: 1;
@@ -153,11 +154,11 @@
 
 .searchInput {
 	width: 100%;
-	background: rgba(13, 27, 62, 0.6);
-	border: 1px solid rgba(226, 201, 126, 0.25);
+	background: rgba(26, 26, 27, 0.6);
+	border: 1px solid rgba(245, 179, 174, 0.25);
 	border-radius: 100px;
-	color: #e2d4f0;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	color: #ede8e2;
+	font-family: var(--font-headline);
 	font-size: 0.82rem;
 	letter-spacing: 0.08em;
 	padding: 0.55rem 2.5rem 0.55rem 2.4rem;
@@ -172,13 +173,13 @@
 }
 
 .searchInput::placeholder {
-	color: rgba(138, 125, 168, 0.7);
+	color: rgba(185, 179, 172, 0.7);
 }
 
 .searchInput:focus {
-	border-color: rgba(226, 201, 126, 0.6);
-	background: rgba(13, 27, 62, 0.8);
-	box-shadow: 0 0 16px rgba(226, 201, 126, 0.08);
+	border-color: rgba(245, 179, 174, 0.6);
+	background: rgba(26, 26, 27, 0.8);
+	box-shadow: 0 0 16px rgba(245, 179, 174, 0.08);
 }
 
 /* hide the native × on type=search in webkit */
@@ -191,7 +192,7 @@
 	right: 0.6rem;
 	background: transparent;
 	border: none;
-	color: rgba(226, 201, 126, 0.5);
+	color: rgba(245, 179, 174, 0.5);
 	font-size: 0.7rem;
 	cursor: pointer;
 	padding: 0.25rem 0.4rem;
@@ -200,12 +201,12 @@
 }
 
 .searchClear:hover {
-	color: #e2c97e;
+	color: #f5b3ae;
 }
 
 .noResults {
 	text-align: center;
-	color: rgba(184, 170, 200, 0.5);
+	color: rgba(185, 179, 172, 0.5);
 	font-size: 0.85rem;
 	letter-spacing: 0.1em;
 	padding: 3rem 0;
@@ -238,8 +239,8 @@
 }
 
 .sortLabel {
-	color: rgba(226, 201, 126, 0.55);
-	font-family: var(--font-metamorphous), Georgia, serif;
+	color: rgba(245, 179, 174, 0.55);
+	font-family: var(--font-headline);
 	font-size: 0.72rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -247,11 +248,11 @@
 }
 
 .sortSelect {
-	background: rgba(13, 27, 62, 0.6);
-	border: 1px solid rgba(226, 201, 126, 0.25);
+	background: rgba(26, 26, 27, 0.6);
+	border: 1px solid rgba(245, 179, 174, 0.25);
 	border-radius: 100px;
-	color: #8a7da8;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	color: #b9b3ac;
+	font-family: var(--font-headline);
 	font-size: 0.78rem;
 	letter-spacing: 0.08em;
 	padding: 0.45rem 2rem 0.45rem 1rem;
@@ -259,7 +260,7 @@
 	cursor: pointer;
 	appearance: none;
 	-webkit-appearance: none;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e2c97e' fill-opacity='0.45'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23f5b3ae' fill-opacity='0.45'/%3E%3C/svg%3E");
 	background-repeat: no-repeat;
 	background-position: right 0.75rem center;
 	transition:
@@ -270,29 +271,29 @@
 }
 
 .sortSelect:hover {
-	border-color: rgba(226, 201, 126, 0.45);
-	color: #c8b8d8;
+	border-color: rgba(245, 179, 174, 0.45);
+	color: #d7d1ca;
 }
 
 .sortSelect:focus {
-	border-color: rgba(226, 201, 126, 0.6);
-	background-color: rgba(13, 27, 62, 0.8);
-	box-shadow: 0 0 16px rgba(226, 201, 126, 0.08);
-	color: #e2c97e;
+	border-color: rgba(245, 179, 174, 0.6);
+	background-color: rgba(26, 26, 27, 0.8);
+	box-shadow: 0 0 16px rgba(245, 179, 174, 0.08);
+	color: #f5b3ae;
 }
 
 .sortSelect option {
-	background: #0d1b3e;
-	color: #e2d4f0;
+	background: #1a1a1b;
+	color: #ede8e2;
 }
 
 .filterBtn {
 	background: transparent;
-	border: 1px solid rgba(226, 201, 126, 0.2);
-	color: #8a7da8;
+	border: 1px solid rgba(245, 179, 174, 0.2);
+	color: #b9b3ac;
 	padding: 0.45rem 1.2rem;
 	border-radius: 100px;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	font-family: var(--font-headline);
 	font-size: 0.78rem;
 	letter-spacing: 0.12em;
 	cursor: pointer;
@@ -301,15 +302,15 @@
 }
 
 .filterBtn:hover {
-	border-color: rgba(226, 201, 126, 0.45);
-	color: #c8b8d8;
+	border-color: rgba(245, 179, 174, 0.45);
+	color: #d7d1ca;
 }
 
 .filterBtnActive {
-	background: rgba(226, 201, 126, 0.1);
-	border-color: rgba(226, 201, 126, 0.65);
-	color: #e2c97e;
-	box-shadow: 0 0 14px rgba(226, 201, 126, 0.1);
+	background: rgba(245, 179, 174, 0.1);
+	border-color: rgba(245, 179, 174, 0.65);
+	color: #f5b3ae;
+	box-shadow: 0 0 14px rgba(245, 179, 174, 0.1);
 }
 
 .gallery {
@@ -321,11 +322,11 @@
 .galleryItem {
 	position: relative;
 	aspect-ratio: 1 / 1;
-	border: 1px solid rgba(226, 201, 126, 0.2);
+	border: 1px solid rgba(245, 179, 174, 0.2);
 	border-radius: 4px;
 	overflow: hidden;
 	cursor: pointer;
-	background: rgba(13, 27, 62, 0.7);
+	background: rgba(26, 26, 27, 0.7);
 	padding: 0;
 	transition:
 		border-color 0.3s ease,
@@ -334,10 +335,10 @@
 }
 
 .galleryItem:hover {
-	border-color: rgba(226, 201, 126, 0.65);
+	border-color: rgba(245, 179, 174, 0.65);
 	transform: scale(1.025);
 	box-shadow:
-		0 0 28px rgba(226, 201, 126, 0.12),
+		0 0 28px rgba(245, 179, 174, 0.12),
 		0 8px 24px rgba(0, 0, 0, 0.7);
 }
 
@@ -359,8 +360,8 @@
 	inset: 0;
 	background: linear-gradient(
 		to top,
-		rgba(10, 18, 40, 0.88) 0%,
-		rgba(10, 18, 40, 0.35) 45%,
+		rgba(18, 18, 19, 0.88) 0%,
+		rgba(18, 18, 19, 0.35) 45%,
 		transparent 100%
 	);
 	display: flex;
@@ -374,19 +375,19 @@
 }
 
 .galleryTitle {
-	color: #e2c97e;
+	color: #f5b3ae;
 	font-size: 0.9rem;
 	letter-spacing: 0.06em;
 	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
 }
 
 .galleryPrice {
-	color: rgba(226, 201, 126, 0.85);
+	color: rgba(245, 179, 174, 0.85);
 	font-size: 0.75rem;
 	letter-spacing: 0.1em;
 	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-	background: rgba(10, 18, 40, 0.55);
-	border: 1px solid rgba(226, 201, 126, 0.25);
+	background: rgba(18, 18, 19, 0.55);
+	border: 1px solid rgba(245, 179, 174, 0.25);
 	border-radius: 100px;
 	padding: 0.1rem 0.55rem;
 	line-height: 1.6;
@@ -394,7 +395,7 @@
 
 .galleryPriceSold {
 	text-decoration: line-through;
-	color: rgba(226, 201, 126, 0.4);
+	color: rgba(245, 179, 174, 0.4);
 }
 
 /* Always-visible Sold badge — top-left corner of the card */
@@ -403,10 +404,10 @@
 	top: 0.55rem;
 	left: 0.55rem;
 	z-index: 2;
-	background: rgba(160, 40, 60, 0.9);
-	border: 1px solid rgba(220, 80, 100, 0.6);
-	color: #ffd4da;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	background: rgba(139, 0, 0, 0.9);
+	border: 1px solid rgba(245, 179, 174, 0.6);
+	color: #ffd9d5;
+	font-family: var(--font-headline);
 	font-size: 0.65rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -427,7 +428,7 @@
 }
 
 .link {
-	color: #e2c97e;
+	color: #f5b3ae;
 	font-size: 0.88rem;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
@@ -438,19 +439,19 @@
 }
 
 .link:hover {
-	color: #f0dc9e;
-	text-shadow: 0 0 14px rgba(226, 201, 126, 0.55);
+	color: #ffd9d5;
+	text-shadow: 0 0 14px rgba(245, 179, 174, 0.55);
 }
 
 .linkDot {
-	color: rgba(226, 201, 126, 0.35);
+	color: rgba(245, 179, 174, 0.35);
 	font-size: 1.1rem;
 	line-height: 1;
 }
 
 .copyright {
 	font-size: 0.72rem;
-	color: rgba(184, 170, 200, 0.45);
+	color: rgba(185, 179, 172, 0.45);
 	letter-spacing: 0.1em;
 	margin-top: 0.25rem;
 }
@@ -460,7 +461,7 @@
 .overlay {
 	position: fixed;
 	inset: 0;
-	background-color: rgba(5, 8, 20, 0.9);
+	background-color: rgba(18, 18, 19, 0.9);
 	z-index: 999;
 	animation: fadeIn 0.3s ease-out;
 	backdrop-filter: blur(6px);
@@ -486,21 +487,19 @@
 	position: relative;
 	background: linear-gradient(
 		160deg,
-		#0d1b3e 0%,
-		#1a1650 30%,
-		#2d1655 55%,
-		#4a1a45 75%,
-		#6b2040 100%
+		#1a1a1b 0%,
+		#1a1a1b 30%,
+		#1f1f21 55%,
+		#252527 75%,
+		#2a2a2c 100%
 	);
-	border: 1px solid rgba(226, 201, 126, 0.5);
+	border: 1px solid rgba(245, 179, 174, 0.5);
 	border-radius: 4px;
 	padding: 1rem;
 	box-shadow:
-		0 0 60px rgba(45, 22, 85, 0.5),
-		0 0 100px rgba(107, 32, 64, 0.2),
 		0 25px 50px -12px rgba(0, 0, 0, 0.9),
-		inset 0 1px 0 rgba(226, 201, 126, 0.15),
-		inset 0 -1px 0 rgba(107, 32, 64, 0.4);
+		inset 0 1px 0 rgba(245, 179, 174, 0.15),
+		inset 0 -1px 0 rgba(139, 0, 0, 0.4);
 	overflow: hidden;
 }
 
@@ -512,7 +511,7 @@
 	background: linear-gradient(
 		135deg,
 		transparent 0%,
-		rgba(226, 201, 126, 0.04) 50%,
+		rgba(245, 179, 174, 0.04) 50%,
 		transparent 100%
 	);
 	pointer-events: none;
@@ -529,9 +528,9 @@
 	background: linear-gradient(
 		90deg,
 		transparent 0%,
-		rgba(226, 201, 126, 0.55) 30%,
-		rgba(226, 201, 126, 0.92) 50%,
-		rgba(226, 201, 126, 0.55) 70%,
+		rgba(245, 179, 174, 0.55) 30%,
+		rgba(245, 179, 174, 0.92) 50%,
+		rgba(245, 179, 174, 0.55) 70%,
 		transparent 100%
 	);
 }
@@ -554,9 +553,9 @@
 	position: absolute;
 	top: 0.6rem;
 	right: 0.6rem;
-	background: rgba(13, 27, 62, 0.85);
-	border: 1px solid rgba(226, 201, 126, 0.4);
-	color: #e2c97e;
+	background: rgba(26, 26, 27, 0.85);
+	border: 1px solid rgba(245, 179, 174, 0.4);
+	color: #f5b3ae;
 	width: 2rem;
 	height: 2rem;
 	border-radius: 50%;
@@ -571,10 +570,10 @@
 }
 
 .modalCloseBtn:hover {
-	background: rgba(226, 201, 126, 0.18);
-	border-color: rgba(226, 201, 126, 0.8);
+	background: rgba(245, 179, 174, 0.18);
+	border-color: rgba(245, 179, 174, 0.8);
 	transform: scale(1.1);
-	color: #f0dc9e;
+	color: #ffd9d5;
 }
 
 /* Prev / Next nav buttons */
@@ -582,9 +581,9 @@
 	position: absolute;
 	top: 50%;
 	transform: translateY(-50%);
-	background: rgba(13, 27, 62, 0.75);
-	border: 1px solid rgba(226, 201, 126, 0.35);
-	color: #e2c97e;
+	background: rgba(26, 26, 27, 0.75);
+	border: 1px solid rgba(245, 179, 174, 0.35);
+	color: #f5b3ae;
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 50%;
@@ -608,13 +607,15 @@
 }
 
 .navBtn:hover {
-	background: rgba(226, 201, 126, 0.15);
-	border-color: rgba(226, 201, 126, 0.7);
-	color: #f0dc9e;
+	background: rgba(245, 179, 174, 0.15);
+	border-color: rgba(245, 179, 174, 0.7);
+	color: #ffd9d5;
 }
 
 /* Set title + photo counter row */
 .modalMeta {
+	position: relative;
+	z-index: 1100;
 	display: flex;
 	align-items: baseline;
 	justify-content: center;
@@ -623,7 +624,7 @@
 }
 
 .modalTitle {
-	color: #e2c97e;
+	color: #f5b3ae;
 	font-size: 1rem;
 	letter-spacing: 0.1em;
 	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
@@ -632,11 +633,11 @@
 }
 
 .modalPrice {
-	color: #e2c97e;
+	color: #f5b3ae;
 	font-size: 0.85rem;
 	letter-spacing: 0.12em;
-	background: rgba(226, 201, 126, 0.08);
-	border: 1px solid rgba(226, 201, 126, 0.35);
+	background: rgba(245, 179, 174, 0.08);
+	border: 1px solid rgba(245, 179, 174, 0.35);
 	border-radius: 100px;
 	padding: 0.15rem 0.75rem;
 	white-space: nowrap;
@@ -644,16 +645,16 @@
 
 .modalPriceSold {
 	text-decoration: line-through;
-	color: rgba(226, 201, 126, 0.38);
-	border-color: rgba(226, 201, 126, 0.15);
+	color: rgba(245, 179, 174, 0.38);
+	border-color: rgba(245, 179, 174, 0.15);
 	background: transparent;
 }
 
 .modalSoldBadge {
-	background: rgba(160, 40, 60, 0.85);
-	border: 1px solid rgba(220, 80, 100, 0.55);
-	color: #ffd4da;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	background: rgba(139, 0, 0, 0.85);
+	border: 1px solid rgba(245, 179, 174, 0.55);
+	color: #ffd9d5;
+	font-family: var(--font-headline);
 	font-size: 0.72rem;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
@@ -663,7 +664,7 @@
 }
 
 .imageCounter {
-	color: rgba(184, 170, 200, 0.65);
+	color: rgba(185, 179, 172, 0.65);
 	font-size: 0.78rem;
 	letter-spacing: 0.1em;
 	white-space: nowrap;
@@ -671,6 +672,8 @@
 
 /* Prev Set / Next Set navigation */
 .setNavigation {
+	position: relative;
+	z-index: 1100;
 	display: flex;
 	gap: 0.75rem;
 	justify-content: center;
@@ -678,11 +681,11 @@
 
 .setNavBtn {
 	background: transparent;
-	border: 1px solid rgba(226, 201, 126, 0.3);
-	color: #b8aac8;
+	border: 1px solid rgba(245, 179, 174, 0.3);
+	color: #b9b3ac;
 	padding: 0.45rem 1.4rem;
 	border-radius: 2px;
-	font-family: var(--font-metamorphous), Georgia, serif;
+	font-family: var(--font-headline);
 	font-size: 0.8rem;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
@@ -691,9 +694,9 @@
 }
 
 .setNavBtn:hover {
-	background: rgba(226, 201, 126, 0.1);
-	border-color: rgba(226, 201, 126, 0.6);
-	color: #e2c97e;
+	background: rgba(245, 179, 174, 0.1);
+	border-color: rgba(245, 179, 174, 0.6);
+	color: #f5b3ae;
 }
 
 /* ─── Zoom overlay ──────────────────────────────────────── */
@@ -701,7 +704,7 @@
 .zoomOverlay {
 	position: fixed;
 	inset: 0;
-	background: rgba(3, 5, 14, 0.92);
+	background: rgba(18, 18, 19, 0.92);
 	z-index: 1100;
 	animation: fadeIn 0.2s ease-out;
 	backdrop-filter: blur(8px);
@@ -731,9 +734,9 @@
 	object-fit: contain;
 	border-radius: 3px;
 	box-shadow:
-		0 0 80px rgba(45, 22, 85, 0.6),
+		0 0 80px rgba(139, 0, 0, 0.6),
 		0 30px 60px rgba(0, 0, 0, 0.9);
-	border: 1px solid rgba(226, 201, 126, 0.25);
+	border: 1px solid rgba(245, 179, 174, 0.25);
 	/* let the container capture drag events */
 	pointer-events: none;
 	user-select: none;
@@ -744,9 +747,9 @@
 	position: fixed;
 	top: 1.25rem;
 	right: 1.25rem;
-	background: rgba(13, 27, 62, 0.9);
-	border: 1px solid rgba(226, 201, 126, 0.5);
-	color: #e2c97e;
+	background: rgba(26, 26, 27, 0.9);
+	border: 1px solid rgba(245, 179, 174, 0.5);
+	color: #f5b3ae;
 	width: 2.5rem;
 	height: 2.5rem;
 	border-radius: 50%;
@@ -761,10 +764,10 @@
 }
 
 .zoomCloseBtn:hover {
-	background: rgba(226, 201, 126, 0.2);
-	border-color: rgba(226, 201, 126, 0.9);
+	background: rgba(245, 179, 174, 0.2);
+	border-color: rgba(245, 179, 174, 0.9);
 	transform: scale(1.1);
-	color: #f0dc9e;
+	color: #ffd9d5;
 }
 
 /* ─── Back to top ───────────────────────────────────────── */
@@ -777,9 +780,9 @@
 	width: 2.75rem;
 	height: 2.75rem;
 	border-radius: 50%;
-	background: rgba(13, 27, 62, 0.85);
-	border: 1px solid rgba(226, 201, 126, 0.45);
-	color: #e2c97e;
+	background: rgba(26, 26, 27, 0.85);
+	border: 1px solid rgba(245, 179, 174, 0.45);
+	color: #f5b3ae;
 	font-size: 1.3rem;
 	display: flex;
 	align-items: center;
@@ -806,12 +809,12 @@
 }
 
 .backToTop:hover {
-	background: rgba(226, 201, 126, 0.18);
-	border-color: rgba(226, 201, 126, 0.8);
+	background: rgba(245, 179, 174, 0.18);
+	border-color: rgba(245, 179, 174, 0.8);
 	box-shadow:
-		0 0 18px rgba(226, 201, 126, 0.2),
+		0 0 18px rgba(245, 179, 174, 0.2),
 		0 6px 20px rgba(0, 0, 0, 0.7);
-	color: #f0dc9e;
+	color: #ffd9d5;
 }
 
 /* ─── Animations ────────────────────────────────────────── */

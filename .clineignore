@@ -1,0 +1,64 @@
+# .clineignore — keeps Cline's automatic context small (and cheap).
+# gitignore-style patterns. Docs: https://docs.cline.bot/customization/clineignore
+#
+# NOTE: this only filters what Cline loads *automatically* (project listing,
+# context gathering, search results). It is NOT an access boundary — explicit
+# @-mentions and shell commands can still reach these paths. To actually block
+# them, enable the PreToolUse guard hook in .clinerules/hooks/ (see below).
+
+# ── Dependencies ──────────────────────────────────────────────────────────
+node_modules/
+**/node_modules/
+
+# ── Build outputs & caches ────────────────────────────────────────────────
+.next/
+/out/
+/build/
+/dist/
+storybook-static/
+*.tsbuildinfo
+next-env.d.ts
+
+# ── Lockfiles (multi-thousand-token blobs) ────────────────────────────────
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# ── Coverage / reports ────────────────────────────────────────────────────
+coverage/
+*.lcov
+
+# ── Generated icon artwork ────────────────────────────────────────────────
+# Regenerate with `npm run icons:build`. index.tsx + README.md stay readable;
+# only the generated data blob is hidden from automatic context.
+src/components/ui/icons/data.ts
+
+# ── Binary & large assets (no text for Cline to use) ──────────────────────
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.avif
+*.gif
+*.ico
+*.pdf
+*.mp4
+*.mov
+*.woff
+*.woff2
+*.ttf
+
+# ── Secrets ───────────────────────────────────────────────────────────────
+.env
+.env.*
+
+# ── Misc junk ─────────────────────────────────────────────────────────────
+.git/
+.DS_Store
+*.log
+npm-debug.log*
+*.pem
+# Accidental curl cookie-jar dumps at the repo root (safe to delete).
+/200
+/ThemeProvider|ColorPalette|Card

@@ -1,6 +1,8 @@
 import type {Metadata} from 'next';
 import {Metamorphous} from 'next/font/google';
 import {Analytics} from '@vercel/analytics/next';
+import {StyledComponentsRegistry} from '@/lib/registry';
+import {ThemeProvider} from '@/components/theme';
 import './globals.css';
 
 const metamorphous = Metamorphous({
@@ -40,8 +42,12 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={metamorphous.variable}>
-				{children}
-				<Analytics />
+				<StyledComponentsRegistry>
+					<ThemeProvider>
+						{children}
+						<Analytics />
+					</ThemeProvider>
+				</StyledComponentsRegistry>
 			</body>
 		</html>
 	);

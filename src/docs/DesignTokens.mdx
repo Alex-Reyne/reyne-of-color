@@ -1,0 +1,125 @@
+import {Meta, ColorPalette, ColorItem} from '@storybook/addon-docs/blocks';
+import {theme} from '../components/theme';
+
+<Meta title="Docs/Design tokens" />
+
+# Design tokens
+
+`src/components/theme/theme.ts` is the single source of truth: styled components
+in the library read it through `props.theme`, and `globals.css` mirrors a subset
+as CSS custom properties for the CSS modules used by pages.
+
+## Colour
+
+<ColorPalette>
+  <ColorItem
+    title='Brand bases'
+    subtitle='Iron & Ichor'
+    colors={{
+      'primary — oxblood': theme.colors.primary,
+      'secondary — taupe': theme.colors.secondary,
+      'tertiary — slate': theme.colors.tertiary,
+      'neutral — near-black': theme.colors.neutral,
+    }}
+  />
+  <ColorItem
+    title='Accents'
+    subtitle='Sampled from the mockups'
+    colors={{
+      'accent — salmon': theme.colors.accent,
+      'sand — warm cream': theme.colors.sand,
+      'steel — cool blue-grey': theme.colors.steel,
+    }}
+  />
+  <ColorItem
+    title='Surfaces'
+    colors={{
+      background: theme.colors.background,
+      surface: theme.colors.surface,
+      surfaceRaised: theme.colors.surfaceRaised,
+      surfaceHigh: theme.colors.surfaceHigh,
+      inverted: theme.colors.inverted,
+    }}
+  />
+  <ColorItem
+    title='Text'
+    colors={{
+      text: theme.colors.text,
+      textMuted: theme.colors.textMuted,
+      textFaint: theme.colors.textFaint,
+      ink: theme.colors.ink,
+      onAccent: theme.colors.onAccent,
+    }}
+  />
+  <ColorItem
+    title='Borders'
+    colors={{
+      border: theme.colors.border,
+      borderStrong: theme.colors.borderStrong,
+      borderFaint: theme.colors.borderFaint,
+    }}
+  />
+  <ColorItem
+    title='States'
+    colors={{
+      danger: theme.colors.danger,
+      dangerBright: theme.colors.dangerBright,
+    }}
+  />
+</ColorPalette>
+
+> The four brand bases are exact from the spec; the accent and surface values
+
+## Typography
+
+The two stacks are exposed as CSS variables (`--font-headline`, `--font-body`),
+so the same tokens work in styled-components and in page CSS modules.
+
+<div style={{fontFamily: theme.fonts.headline, fontSize: '2.5rem', lineHeight: 1.15, color: theme.colors.text, marginBottom: '0.75rem'}}>
+  Magic and Might, Painted to Life.
+</div>
+
+<p style={{fontFamily: theme.fonts.headline, fontStyle: 'italic', fontSize: '1.6rem', color: theme.colors.text, marginBottom: '1.25rem'}}>
+  The Crimson Host
+</p>
+
+<p style={{fontFamily: theme.fonts.label, fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: theme.colors.textFaint, marginBottom: '1.5rem'}}>
+  Masterclass Tier · Battle Damage Study
+</p>
+
+| Token | Stack | Used for |
+| --- | --- | --- |
+| `fonts.headline` | Newsreader, Georgia, serif | headlines, italic card titles, CTAs, nav |
+| `fonts.body` | Work Sans, system-ui | body copy |
+| `fonts.label` | Work Sans, system-ui | meta lines, labels, buttons |
+
+### Sizes in use
+
+| Element | Size |
+| --- | --- |
+| Hero `h1` | `clamp(2.6rem, 6.5vw, 5.25rem)`, 700, italic second line |
+| Section `h2` | `clamp(1.9rem, 3.6vw, 2.75rem)`, 400 |
+| Card title — `feature` | `1.7rem`, 400 |
+| Card title — `split` | `1.6rem`, 400, italic |
+| Card title — `media` | `1.15rem`, 400 |
+| Card meta / labels | `0.68–0.72rem`, `0.2em` tracking, uppercase |
+
+## Radii, shadows, transitions
+
+| Token | Value |
+| --- | --- |
+| `radii.sm` | ${theme.radii.sm} |
+| `radii.md` | ${theme.radii.md} |
+| `radii.lg` | ${theme.radii.lg} |
+| `radii.pill` | ${theme.radii.pill} |
+| `shadows.sm` | ${theme.shadows.sm} |
+| `shadows.md` | ${theme.shadows.md} |
+| `shadows.lg` | ${theme.shadows.lg} |
+| `shadows.danger` | ${theme.shadows.danger} |
+| `transitions.base` | ${theme.transitions.base} |
+| `transitions.lift` | ${theme.transitions.lift} |
+
+> Cards and buttons are currently square-cornered to match the mockups, so
+> `radii` is unused — it is there for when that changes.
+
+> were sampled from the mockups and are approximations — refine freely.
