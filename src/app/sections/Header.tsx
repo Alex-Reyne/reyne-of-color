@@ -2,25 +2,28 @@
 
 import {useEffect, useState} from 'react';
 import Image from 'next/image';
-import {Button} from '@/components/ui';
 import {NavLink} from './NavLink';
 import styles from './Header.module.css';
 
-/** The four top-level routes — shared by the desktop rail and the mobile menu. */
+/**
+ * The four top-level routes — shared by the desktop rail and the mobile menu.
+ * `disabled` marks a destination that is not built yet: the rail renders it
+ * muted with the under-construction tooltip instead of a dead link.
+ */
 const NAV_ITEMS = [
-	{href: '/ledger', label: 'Ledger'},
-	{href: '/gallery', label: 'Gallery'},
-	{href: '/commissions', label: 'Commissions'},
-	{href: '/vault', label: 'Vault'},
+	{href: '/ledger', label: 'Ledger', disabled: true},
+	{href: '/gallery', label: 'Gallery', disabled: false},
+	{href: '/commissions', label: 'Commissions', disabled: false},
+	{href: '/vault', label: 'Vault', disabled: true},
 ] as const;
 
 /**
- * Landing-page navbar: knight mark, section links, inquire CTA.
+ * Landing-page navbar: knight mark and the section links.
  *
  * On desktop the links sit in the rail (no `·` separators — the rail's own flex
  * gap does the spacing). Below 700px the rail collapses into a burger that
  * opens the same links in a slide-down panel, so the header never has to cram
- * four links beside the logo and CTA on a phone.
+ * four links beside the logo on a phone.
  */
 export function Header() {
 	const [menuOpen, setMenuOpen] = useState(false);
@@ -49,15 +52,12 @@ export function Header() {
 			/>
 			<nav className={styles.headerNav}>
 				{NAV_ITEMS.map(item => (
-					<NavLink key={item.href} href={item.href}>
+					<NavLink key={item.href} href={item.href} disabled={item.disabled}>
 						{item.label}
 					</NavLink>
 				))}
 			</nav>
 			<div className={styles.headerActions}>
-				<Button variant='primary' size='sm'>
-					Inquire
-				</Button>
 				{/* Burger — mobile only; three bars that fold into an ✕. */}
 				<button
 					type='button'
@@ -86,7 +86,12 @@ export function Header() {
 				aria-hidden={!menuOpen}
 			>
 				{NAV_ITEMS.map(item => (
-					<NavLink key={item.href} href={item.href} onClick={closeMenu}>
+					<NavLink
+						key={item.href}
+						href={item.href}
+						disabled={item.disabled}
+						onClick={closeMenu}
+					>
 						{item.label}
 					</NavLink>
 				))}

@@ -3,7 +3,9 @@
 import {useState, useEffect, useCallback} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ButtonLink, Notification} from '@/components/ui';
+import {ButtonLink, CopyEmail, Notification, Tooltip} from '@/components/ui';
+import {UNDER_CONSTRUCTION_NOTE} from '@/app/sections/NavLink';
+import {CONTACT_EMAIL} from '@/lib/site';
 import styles from './page.module.css';
 
 /* ─── Content ─────────────────────────────────────────────────────────────── */
@@ -119,9 +121,14 @@ export default function CommissionsPage() {
 						Instagram
 					</a>
 					<span className={styles.linkDot}>·</span>
-					<a href='mailto:creativereyne@gmail.com' className={styles.link}>
+					{/* Copies the address instead of opening a mail client. */}
+					<CopyEmail
+						email={CONTACT_EMAIL}
+						variant='link'
+						className={styles.link}
+					>
 						Email
-					</a>
+					</CopyEmail>
 					<span className={styles.linkDot}>·</span>
 					<a
 						href='https://reynedrops.ca'
@@ -139,9 +146,15 @@ export default function CommissionsPage() {
 						Home
 					</Link>
 					<span className={styles.linkDot}>·</span>
-					<Link href='/ledger' className={styles.link}>
-						Ledger
-					</Link>
+					{/* Not built yet — disabled, with the shared under-construction hint. */}
+					<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
+						<span
+							className={`${styles.link} ${styles.linkDisabled}`}
+							aria-disabled='true'
+						>
+							Ledger
+						</span>
+					</Tooltip>
 					<span className={styles.linkDot}>·</span>
 					<Link href='/gallery' className={styles.link}>
 						Gallery
@@ -155,9 +168,15 @@ export default function CommissionsPage() {
 						Commissions
 					</Link>
 					<span className={styles.linkDot}>·</span>
-					<Link href='/vault' className={styles.link}>
-						Vault
-					</Link>
+					{/* Not built yet — disabled, with the shared under-construction hint. */}
+					<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
+						<span
+							className={`${styles.link} ${styles.linkDisabled}`}
+							aria-disabled='true'
+						>
+							Vault
+						</span>
+					</Tooltip>
 				</nav>
 			</header>
 
@@ -291,13 +310,9 @@ export default function CommissionsPage() {
 						photos and I&rsquo;ll reply with a tailored quote.
 					</p>
 					<div className={styles.ctaActions}>
-						<ButtonLink
-							href='mailto:creativereyne@gmail.com'
-							variant='primary'
-							size='lg'
-						>
+						<CopyEmail email={CONTACT_EMAIL} variant='primary' size='lg'>
 							Request a Commission
-						</ButtonLink>
+						</CopyEmail>
 						<ButtonLink href='/gallery' variant='secondary' size='lg'>
 							Browse the Gallery
 						</ButtonLink>

@@ -18,11 +18,7 @@ export function Hero() {
 				<ButtonLink href='/gallery' variant='secondary' size='lg'>
 					View the Gallery
 				</ButtonLink>
-				<ButtonLink
-					href='mailto:creativereyne@gmail.com'
-					variant='primary'
-					size='lg'
-				>
+				<ButtonLink href='/commissions' variant='primary' size='lg'>
 					Request a Commission
 				</ButtonLink>
 			</div>

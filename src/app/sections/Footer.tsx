@@ -1,4 +1,5 @@
 import {ICON_CREDITS} from '@/components/ui';
+import {CONTACT_EMAIL} from '@/lib/site';
 import {NavLink} from './NavLink';
 import styles from './Footer.module.css';
 
@@ -13,7 +14,7 @@ export function Footer() {
 				<NavLink href='https://instagram.com/reyne.of.color' external separator>
 					Instagram
 				</NavLink>
-				<NavLink href='mailto:creativereyne@gmail.com' external separator>
+				<NavLink copy={CONTACT_EMAIL} separator>
 					Email
 				</NavLink>
 				<NavLink href='https://reynedrops.ca' external>
