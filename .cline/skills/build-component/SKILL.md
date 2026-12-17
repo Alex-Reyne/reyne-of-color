@@ -66,7 +66,7 @@ export function Widget({variant = 'primary', ...rest}: WidgetProps) {
 ## 5. Verify (run quiet, quote failures only)
 
 ```bash
-npx tsc --noEmit && npm run lint -- --quiet && npm run build 2>&1 | tail -n 40
+npx tsc --noEmit && npm run lint && npm run build 2>&1 | tail -n 40
 ```
 
 ## Theme Tokens (`src/components/theme/theme.ts`)

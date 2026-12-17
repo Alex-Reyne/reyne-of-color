@@ -2,6 +2,8 @@
 
 import {useState, useEffect, useCallback, useRef, useMemo} from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import {ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Modal} from '@/components/ui';
 import styles from './page.module.css';
 import {
 	ALL_SETS,
@@ -252,28 +254,17 @@ export default function GalleryPage() {
 		setModalSet(null);
 	}, [activeCategory]);
 
-	// Keyboard: Esc closes zoom first, then modal; ← / → navigate images
+	// Keyboard: ← / → move between photos. Closing (Escape, scrim, ✕) is the
+	// Modal's concern, so the page only keeps the shortcuts it owns.
 	useEffect(() => {
 		const onKey = (e: KeyboardEvent) => {
-			if (!modalSet) return;
-			if (e.key === 'Escape') {
-				if (isZoomed) closeZoom();
-				else closeModal();
-			}
-			if (!isZoomed && e.key === 'ArrowLeft') goToPrevImage();
-			if (!isZoomed && e.key === 'ArrowRight') goToNextImage();
+			if (!modalSet || isZoomed) return;
+			if (e.key === 'ArrowLeft') goToPrevImage();
+			if (e.key === 'ArrowRight') goToNextImage();
 		};
 		document.addEventListener('keydown', onKey);
 		return () => document.removeEventListener('keydown', onKey);
-	}, [modalSet, isZoomed, closeModal, closeZoom, goToPrevImage, goToNextImage]);
-
-	// Lock body scroll while modal is open
-	useEffect(() => {
-		document.body.style.overflow = modalSet ? 'hidden' : '';
-		return () => {
-			document.body.style.overflow = '';
-		};
-	}, [modalSet]);
+	}, [modalSet, isZoomed, goToPrevImage, goToNextImage]);
 
 	// Touch / swipe handlers (left = next image, right = prev image)
 	const handleTouchStart = useCallback((e: React.TouchEvent) => {
@@ -295,14 +286,21 @@ export default function GalleryPage() {
 		<div className={styles.page}>
 			{/* ── Header ── */}
 			<header className={styles.header}>
-				<Image
-					src='/Reyne-of-Color-Logo.png'
-					alt='Reyne of Color'
-					width={260}
-					height={134}
-					priority
-					className={styles.logo}
-				/>
+				{/* The logo doubles as the route back to the landing page. */}
+				<Link
+					href='/'
+					aria-label='Reyne of Color — home'
+					className={styles.logoLink}
+				>
+					<Image
+						src='/Reyne-of-Color-Logo.png'
+						alt='Reyne of Color'
+						width={260}
+						height={134}
+						priority
+						className={styles.logo}
+					/>
+				</Link>
 				<nav className={styles.headerNav}>
 					<a
 						href='https://instagram.com/reyne.of.color'
@@ -325,6 +323,33 @@ export default function GalleryPage() {
 					>
 						Reyne Drops
 					</a>
+				</nav>
+				{/* In-app rail — mirrors the landing-page header so the gallery can
+				    reach the rest of the site. Same skin, quiet second line. */}
+				<nav className={styles.headerNavSecondary}>
+					<Link href='/' className={styles.link}>
+						Home
+					</Link>
+					<span className={styles.linkDot}>·</span>
+					<Link href='/ledger' className={styles.link}>
+						Ledger
+					</Link>
+					<span className={styles.linkDot}>·</span>
+					<Link
+						href='/gallery'
+						className={`${styles.link} ${styles.linkActive}`}
+						aria-current='page'
+					>
+						Gallery
+					</Link>
+					<span className={styles.linkDot}>·</span>
+					<Link href='/commissions' className={styles.link}>
+						Commissions
+					</Link>
+					<span className={styles.linkDot}>·</span>
+					<Link href='/vault' className={styles.link}>
+						Vault
+					</Link>
 				</nav>
 			</header>
 
@@ -453,105 +478,92 @@ export default function GalleryPage() {
 			{/* ── Modal ── */}
 			{modalSet && (
 				<>
-					{/* Dark blurred backdrop — click to close */}
-					<div className={styles.overlay} onClick={closeModal} />
+					{/* Iron & Ichor dialog shell — scrim, centred panel, close button */}
+					<Modal
+						isOpen={!!modalSet}
+						onClose={closeModal}
+						aria-label={modalSet?.name}
+						// Caption + set navigation sit under the panel, not on it.
+						footer={
+							<>
+								{/* Set title + photo counter + price + sold */}
+								<div className={styles.modalMeta}>
+									<p className={styles.modalTitle}>{modalSet.name}</p>
+									{modalSet.sold && (
+										<span className={styles.modalSoldBadge}>Sold</span>
+									)}
+									{getEffectivePrice(modalSet) !== undefined && (
+										<span
+											className={`${styles.modalPrice}${modalSet.sold ? ` ${styles.modalPriceSold}` : ''}`}
+										>
+											${getEffectivePrice(modalSet)}
+										</span>
+									)}
+									{modalSet.images.length > 1 && (
+										<span className={styles.imageCounter}>
+											{imageIndex + 1} / {modalSet.images.length}
+										</span>
+									)}
+								</div>
 
-					<div
-						className={styles.modal}
-						role='dialog'
-						aria-modal='true'
-						aria-label={modalSet.name}
+								{/* Prev set / Next set */}
+								{filteredSets.length > 1 && (
+									<div className={styles.setNavigation}>
+										<button
+											className={styles.setNavBtn}
+											onClick={goToPrevSet}
+											aria-label='Previous set'
+										>
+											<ArrowLeft size='0.9rem' />
+											Prev
+										</button>
+										<button
+											className={styles.setNavBtn}
+											onClick={goToNextSet}
+											aria-label='Next set'
+										>
+											Next
+											<ArrowRight size='0.9rem' />
+										</button>
+									</div>
+								)}
+							</>
+						}
 					>
-						{/* Image viewer box */}
+						{/* Image viewer — click to zoom, swipe to change photo. The
+						    arrows overlay it, so they live on the panel, not in it. */}
+						<button
+							className={`${styles.navBtn} ${styles.navBtnPrev}`}
+							onClick={goToPrevImage}
+							aria-label='Previous photo'
+						>
+							<ChevronLeft size='1.15rem' />
+						</button>
 						<div
-							className={styles.modalContent}
+							className={styles.modalImageWrapper}
+							key={`${modalSet.name}-${imageIndex}`}
+							onClick={openZoom}
 							onTouchStart={handleTouchStart}
 							onTouchEnd={handleTouchEnd}
 						>
-							{/* Close button */}
-							<button
-								className={styles.modalCloseBtn}
-								onClick={closeModal}
-								aria-label='Close'
-							>
-								✕
-							</button>
-
-							{/* Prev image */}
-							<button
-								className={`${styles.navBtn} ${styles.navBtnPrev}`}
-								onClick={goToPrevImage}
-								aria-label='Previous photo'
-							>
-								‹
-							</button>
-
-							{/* Image — click to zoom */}
-							<div
-								className={styles.modalImageWrapper}
-								key={`${modalSet.name}-${imageIndex}`}
-								onClick={openZoom}
-							>
-								<Image
-									src={modalSet.images[imageIndex]}
-									alt={`${modalSet.name} — photo ${imageIndex + 1}`}
-									fill
-									sizes='(max-width: 768px) 90vw, 80vw'
-									className={styles.modalImage}
-									priority
-								/>
-							</div>
-
-							{/* Next image */}
-							<button
-								className={`${styles.navBtn} ${styles.navBtnNext}`}
-								onClick={goToNextImage}
-								aria-label='Next photo'
-							>
-								›
-							</button>
+							<Image
+								src={modalSet.images[imageIndex]}
+								alt={`${modalSet.name} — photo ${imageIndex + 1}`}
+								fill
+								sizes='(max-width: 768px) 90vw, 80vw'
+								className={styles.modalImage}
+								priority
+							/>
 						</div>
+						<button
+							className={`${styles.navBtn} ${styles.navBtnNext}`}
+							onClick={goToNextImage}
+							aria-label='Next photo'
+						>
+							<ChevronRight size='1.15rem' />
+						</button>
+					</Modal>
 
-						{/* Set title + photo counter + price + sold */}
-						<div className={styles.modalMeta}>
-							<p className={styles.modalTitle}>{modalSet.name}</p>
-							{modalSet.sold && (
-								<span className={styles.modalSoldBadge}>Sold</span>
-							)}
-							{getEffectivePrice(modalSet) !== undefined && (
-								<span
-									className={`${styles.modalPrice}${modalSet.sold ? ` ${styles.modalPriceSold}` : ''}`}
-								>
-									${getEffectivePrice(modalSet)}
-								</span>
-							)}
-							{modalSet.images.length > 1 && (
-								<span className={styles.imageCounter}>
-									{imageIndex + 1} / {modalSet.images.length}
-								</span>
-							)}
-						</div>
-
-						{/* Prev set / Next set */}
-						{filteredSets.length > 1 && (
-							<div className={styles.setNavigation}>
-								<button
-									className={styles.setNavBtn}
-									onClick={goToPrevSet}
-									aria-label='Previous set'
-								>
-									← Prev
-								</button>
-								<button
-									className={styles.setNavBtn}
-									onClick={goToNextSet}
-									aria-label='Next set'
-								>
-									Next →
-								</button>
-							</div>
-						)}
-					</div>
 					{/* ── Zoomed pan overlay ── */}
 					{isZoomed && (
 						<>

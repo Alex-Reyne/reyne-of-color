@@ -35,7 +35,13 @@ export const Paintbrush = createIcon('lucide:paintbrush');
 export const Wrench = createIcon('lucide:wrench');
 export const Mail = createIcon('lucide:mail');
 export const Instagram = createIcon('lucide:instagram');
+/** Arrow left — gallery lightbox "previous set". */
+export const ArrowLeft = createIcon('lucide:arrow-left');
 export const ArrowRight = createIcon('lucide:arrow-right');
+/** Chevron left — gallery lightbox "previous photo". */
+export const ChevronLeft = createIcon('lucide:chevron-left');
+/** Chevron right — gallery lightbox "next photo". */
+export const ChevronRight = createIcon('lucide:chevron-right');
 export const ExternalLink = createIcon('lucide:external-link');
 export const ZoomIn = createIcon('lucide:zoom-in');
 export const Sparkles = createIcon('lucide:sparkles');

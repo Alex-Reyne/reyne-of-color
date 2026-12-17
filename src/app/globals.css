@@ -1,4 +1,12 @@
 :root {
+	/* ── Base type scale ──
+	   Every `rem` in the app derives from the root size, so this single value
+	   scales the whole site — type and the rhythm around it. Bumped above the
+	   16px browser default so body copy and the small uppercase labels read
+	   comfortably. A percentage (not px) so it still honours a visitor's own
+	   browser font-size preference. */
+	font-size: 112.5%; /* 18px at the default 16px base */
+
 	/* ── Iron & Ichor palette (mirrors src/components/theme/theme.ts) ── */
 	--color-primary: #8b0000;
 	--color-primary-bright: #a31212;
