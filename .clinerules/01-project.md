@@ -10,7 +10,7 @@ Marketing + design-system site ("Iron & Ichor" dark theme).
 ## Commands (run quiet; quote failures only)
 
 - Type-check: `npx tsc --noEmit`
-- Lint: `npm run lint -- --quiet`
+- Lint: `npm run lint`
 - Build: `npm run build 2>&1 | tail -n 40`
 - Storybook build: `npm run build-storybook 2>&1 | tail -n 40`
 - Icons: `npm run icons:build`

@@ -9,4 +9,4 @@ Scaffold a primitive in `src/components/ui/<Name>/` matching `Button` / `Card` /
    - `<Name>.stories.tsx` — CSF3 (`title: 'Components/<Name>'`, `tags: ['autodocs']`), covering all variants and edge cases.
    - `index.ts` — `export {<Name>} from './<Name>';` and `export type {<Name>Props} from './<Name>';`.
 3. Re-export from `src/components/ui/index.ts` (`export * from './<Name>';`).
-4. Verify quietly via `npx tsc --noEmit` and `npm run lint -- --quiet`; report only errors.
+4. Verify quietly via `npx tsc --noEmit` and `npm run lint`; report only errors.

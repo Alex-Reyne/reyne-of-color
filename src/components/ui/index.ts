@@ -7,4 +7,5 @@ export * from './Button';
 export * from './Card';
 export * from './Icon';
 export * from './icons';
+export * from './Modal';
 export * from './Notification';
