@@ -1,36 +1,36 @@
-# Reyne of Color
+### Reyne of Color
 
 Marketing + design-system site ("Iron & Ichor" dark theme).
 
-## Stack & Imports
+#### Stack & Imports
 
-- Next.js 16 (App Router, `--turbopack`) · React 19 · TypeScript (strict) · styled-components 6 · Storybook 9.
+- Next.js 16 (App Router, --turbopack) · React 19 · TypeScript (strict) · styled-components 6 · Storybook 9.
 - Alias `@/*` → `src/*`. Import shared components from `@/components` or `@/components/ui`, never deep paths.
 
-## Commands (run quiet; quote failures only)
+#### Commands
 
-- Type-check: `npx tsc --noEmit`
-- Lint: `npm run lint`
-- Build: `npm run build 2>&1 | tail -n 40`
-- Storybook build: `npm run build-storybook 2>&1 | tail -n 40`
 - Icons: `npm run icons:build`
-- Filter noisy output (`| tail -n 40` or `| grep -iE 'error|warn|fail'`); never paste full logs.
+- Never run `npx tsc --noEmit`, `npm run lint`, `npm run build`, or `npm run build-storybook`—the user handles all checks and builds manually.
 
-## Style
+#### Style
 
 - Tabs, single quotes, semicolons, trailing commas, no spaces inside braces (`{Button}`).
 - JSDoc on exported components/props; `/* ─── section ─── */` dividers in style files; short _why_-only comments.
 
-## Hard Rules
+#### Hard Rules
 
 - Never hand-edit `src/components/ui/icons/data.ts` (run `npm run icons:build`).
 - Use tokens from `src/components/theme/theme.ts` (`props.theme`) or `src/app/globals.css`—no hard-coded hexes.
 - Components own their styling; pages only compose/place them.
 - Never modify `package.json`, install dependencies, or leave scratch files behind without asking.
 
-## Context & Response Rules
+#### Context & Response Rules
 
 - Read targeted line ranges over full files; never re-read a file you just edited.
 - Prefer targeted commands over repo-wide scans.
-- Keep responses brief and scannable (3–6 bullets max). Skip step-by-step narration, line-number breakdowns, and repeated context. End with at most one short question.
+- Keep responses brief and scannable (3–6 bullets max). Skip step-by-step narration, line-number breakdowns, and repeated context. Never include a `Verification` section or suggest running checks. End with at most one short question.
 - When asked "where were we" or for a status refresher, read `.cline/progress.md` first and summarize in 3–5 bullets.
+
+```
+
+```

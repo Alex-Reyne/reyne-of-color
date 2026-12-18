@@ -2,15 +2,17 @@
 
 import {useEffect, useState} from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {NavLink} from './NavLink';
 import styles from './Header.module.css';
 
 /**
- * The four top-level routes — shared by the desktop rail and the mobile menu.
+ * The top-level routes — shared by the desktop rail and the mobile menu.
  * `disabled` marks a destination that is not built yet: the rail renders it
  * muted with the under-construction tooltip instead of a dead link.
  */
 const NAV_ITEMS = [
+	{href: '/', label: 'Home', disabled: false},
 	{href: '/ledger', label: 'Ledger', disabled: true},
 	{href: '/gallery', label: 'Gallery', disabled: false},
 	{href: '/commissions', label: 'Commissions', disabled: false},
@@ -42,14 +44,21 @@ export function Header() {
 
 	return (
 		<header className={styles.header}>
-			<Image
-				src='/Logo-knight-white-trans.png'
-				alt='Reyne of Color'
-				width={220}
-				height={113}
-				priority
-				className={styles.logo}
-			/>
+			{/* The logo doubles as the route back to the landing page. */}
+			<Link
+				href='/'
+				aria-label='Reyne of Color — home'
+				className={styles.logoLink}
+			>
+				<Image
+					src='/Logo-knight-white-trans.png'
+					alt='Reyne of Color'
+					width={220}
+					height={113}
+					priority
+					className={styles.logo}
+				/>
+			</Link>
 			<nav className={styles.headerNav}>
 				{NAV_ITEMS.map(item => (
 					<NavLink key={item.href} href={item.href} disabled={item.disabled}>
