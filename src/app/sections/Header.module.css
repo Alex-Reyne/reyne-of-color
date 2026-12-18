@@ -2,13 +2,11 @@
    Landing-page navbar (mirrors the gallery header). */
 
 .header {
-	/* Fixed (not sticky): out of the flow, so the hero genuinely starts at the
-	   top of the page with the artwork showing through this navbar — and it
-	   still stays pinned while scrolling. */
-	position: fixed;
+	/* Sticky (not fixed): the navbar keeps its own space in the flow, so page
+	   content — heroes included — always begins below it and is never covered,
+	   while it still stays pinned to the top while scrolling. */
+	position: sticky;
 	top: 0;
-	left: 0;
-	right: 0;
 	z-index: 10;
 	display: grid;
 	grid-template-columns: 1fr auto 1fr; /* logo | nav | actions — nav stays centered */
@@ -16,6 +14,7 @@
 	gap: 1rem;
 	padding: 1.35rem 2.5rem;
 	border-bottom: 1px solid var(--color-border);
+	/* Translucent bar — the page background reads faintly through it. */
 	background-color: rgba(18, 18, 19, 0.6);
 }
 
@@ -29,8 +28,14 @@
 	white-space: nowrap;
 }
 
-.logo {
+/* Wraps the logo so it links home; inline-flex trims the anchor's baseline gap. */
+.logoLink {
 	justify-self: start;
+	display: inline-flex;
+	line-height: 0;
+}
+
+.logo {
 	width: auto;
 	height: auto;
 	max-width: 45px;

@@ -1,7 +1,7 @@
 /**
  * Landing-page sections — one file per band of `src/app/page.tsx`.
  *
- *   <Header />        fixed navbar (logo, rail, inquire CTA)
+ *   <Header />        sticky navbar (logo, rail, inquire CTA)
  *   <Hero />          full-bleed headline + lead CTAs
  *   <SelectedWork />  recent pieces, plus the gallery teaser
  *   <Commissions />   the three services and the scope note
