@@ -107,6 +107,9 @@ const meta = {
 	args: {
 		text: EMAIL,
 		copiedLabel: 'Email copied to clipboard',
+		// Required prop, so every story must inherit it from the meta; each story
+		// still supplies its own trigger inside `render`.
+		children: 'Request a Commission',
 	},
 } satisfies Meta<typeof Clipboard>;
 
