@@ -1,5 +1,12 @@
+'use client';
+
 import type {ReactNode} from 'react';
-import styles from './SectionHead.module.css';
+import {
+	StyledSectionCopy,
+	StyledSectionEyebrow,
+	StyledSectionHead,
+	StyledSectionTitle,
+} from './SectionHead.styles';
 
 export interface SectionHeadProps {
 	/** Heading id — the owning `<section aria-labelledby>` points at this. */
@@ -16,18 +23,16 @@ export interface SectionHeadProps {
  * Eyebrow / headline / copy block that opens a landing-page section.
  *
  * Both the Selected Work and Commissions bands use the same block, so it lives
- * here instead of being duplicated — and instead of duplicating its CSS in two
- * modules (CSS modules scope class names, so one section could not style the
- * other's markup).
+ * in the UI library instead of being duplicated. It owns its own type skin;
+ * placement and spacing beyond the block's own margin stay with the section
+ * that renders it.
  */
 export function SectionHead({id, eyebrow, title, copy}: SectionHeadProps) {
 	return (
-		<header className={styles.sectionHead}>
-			<p className={styles.sectionEyebrow}>{eyebrow}</p>
-			<h2 id={id} className={styles.sectionTitle}>
-				{title}
-			</h2>
-			<p className={styles.sectionCopy}>{copy}</p>
-		</header>
+		<StyledSectionHead>
+			<StyledSectionEyebrow>{eyebrow}</StyledSectionEyebrow>
+			<StyledSectionTitle id={id}>{title}</StyledSectionTitle>
+			<StyledSectionCopy>{copy}</StyledSectionCopy>
+		</StyledSectionHead>
 	);
 }

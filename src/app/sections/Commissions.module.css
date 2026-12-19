@@ -9,13 +9,52 @@
 	width: 100%;
 	max-width: 1240px;
 	margin: 0 auto;
-	padding: 0 2.5rem 6.5rem;
+	padding: 0 2.5rem 5rem;
 }
 
 .featureRow {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1.5rem;
+}
+
+/* Starting estimate at the foot of each service card — a small "from", the
+   figure in the serif, and a muted "CAD" unit. Mirrors the /commissions tier
+   cards so the two pages read the same. */
+.cardPrice {
+	display: flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	font-family: var(--font-headline);
+	color: var(--color-text);
+}
+
+.cardPriceFrom,
+.cardPriceUnit {
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: rgba(185, 179, 172, 0.7);
+}
+
+.cardPriceAmount {
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+/* Quote + deposit expectations — the same rider that sits under the
+   /commissions pricing grid, so the two pages never disagree on terms. */
+.pricingNote {
+	max-width: 760px;
+	margin-top: 1.75rem;
+	padding-left: 1rem;
+	border-left: 2px solid var(--color-primary);
+	color: rgba(237, 232, 226, 0.64);
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	line-height: 1.75;
 }
 
 /* Scope row — the note and the closing CTA sit on one line: the note qualifies
@@ -42,7 +81,7 @@
 
 @media (max-width: 700px) {
 	.services {
-		padding: 0 1.25rem 4.5rem;
+		padding: 0 1.25rem 4rem;
 	}
 
 	.featureRow {

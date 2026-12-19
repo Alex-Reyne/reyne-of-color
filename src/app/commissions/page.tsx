@@ -1,9 +1,16 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
-import {ButtonLink, CopyEmail} from '@/components/ui';
-import {Footer, Header, SectionHead} from '@/app/sections';
-import {CONTACT_EMAIL} from '@/lib/site';
+import {
+	Button,
+	ButtonLink,
+	Clipboard,
+	Footer,
+	Hero,
+	NavBar,
+	SectionHead,
+} from '@/components/ui';
+import {CONTACT_EMAIL, NAV_ITEMS} from '@/lib/site';
 import styles from './page.module.css';
 
 /* ─── Content ─────────────────────────────────────────────────────────────── */
@@ -96,31 +103,32 @@ export default function CommissionsPage() {
 	return (
 		<div className={styles.page}>
 			{/* Shared slim navbar — same component as the Home page. */}
-			<Header />
+			<NavBar items={NAV_ITEMS} />
 
 			{/* ── Main ── */}
 			<main className={styles.main}>
-				{/* Editorial hero banner — full-bleed artwork, left-aligned copy. */}
-				<section className={styles.hero} aria-labelledby='commissions-title'>
-					<div className={styles.heroInner}>
-						<p className={styles.eyebrow}>Commissions</p>
-						<h1 id='commissions-title' className={styles.heroTitle}>
-							Custom Painting Services
-						</h1>
-						<p className={styles.heroCopy}>
-							Miniatures, display pieces, and collector objects painted to
-							order. Check rates and scope before sending your brief.
-						</p>
-						<div className={styles.heroActions}>
-							<CopyEmail email={CONTACT_EMAIL} variant='primary' size='lg'>
-								Request a Commission
-							</CopyEmail>
+				{/* Shared hero banner — the same <Hero> as the Home page, left-aligned. */}
+				<Hero
+					background='/display-feature-image.jpg'
+					backgroundPosition='center 35%'
+					align='left'
+					titleId='commissions-title'
+					eyebrow='Commissions'
+					title='Custom Painting Services'
+					copy='Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.'
+					actions={
+						<>
+							<Clipboard text={CONTACT_EMAIL}>
+								<Button type='button' variant='primary' size='lg'>
+									Request a Commission
+								</Button>
+							</Clipboard>
 							<ButtonLink href='#starting-prices' variant='secondary' size='lg'>
 								Jump to Rates
 							</ButtonLink>
-						</div>
-					</div>
-				</section>
+						</>
+					}
+				/>
 
 				<div className={styles.content}>
 					{/* Starting prices */}
@@ -226,9 +234,11 @@ export default function CommissionsPage() {
 									with availability and a tailored quote.
 								</p>
 								<div className={styles.ctaActions}>
-									<CopyEmail email={CONTACT_EMAIL} variant='primary' size='lg'>
-										Request a Commission
-									</CopyEmail>
+									<Clipboard text={CONTACT_EMAIL}>
+										<Button type='button' variant='primary' size='lg'>
+											Request a Commission
+										</Button>
+									</Clipboard>
 									<ButtonLink href='/gallery' variant='secondary' size='lg'>
 										Browse the Gallery
 									</ButtonLink>

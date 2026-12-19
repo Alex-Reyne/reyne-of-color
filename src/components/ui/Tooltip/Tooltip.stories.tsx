@@ -209,7 +209,7 @@ export const Controlled: Story = {
 		docs: {
 			description: {
 				story:
-					'Pass `open` to take the bubble off hover and drive it from state. Click the trigger to toggle it; `CopyEmail` uses this to confirm a copy for two seconds.',
+					'Pass `open` to take the bubble off hover and drive it from state. Click the trigger to toggle it; `Clipboard` uses this to confirm a copy for two seconds.',
 			},
 		},
 	},

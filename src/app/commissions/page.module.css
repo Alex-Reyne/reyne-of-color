@@ -6,8 +6,9 @@
    - Warmer neutral text (#ede8e2)
    - Serif headlines over a sans body (--font-headline / --font-body)
 
-   The slim navbar is the shared <Header /> section, so this module styles only
-   the page body: hero banner, sections, CTA, footer and back-to-top.
+   The slim navbar is the shared <NavBar /> and the opening banner is the
+   shared <Hero /> — both from the UI library (`@/components/ui`) — so this
+   module styles only the page body: sections, CTA, footer and back-to-top.
 */
 
 /* ─── Page ─────────────────────────────────────────────── */
@@ -98,98 +99,6 @@
 	max-width: 1240px;
 	margin: 0 auto;
 	padding: 4rem 2.5rem 5rem;
-}
-
-/* ─── Hero ──────────────────────────────────────────────── */
-
-.hero {
-	position: relative;
-	display: flex;
-	align-items: flex-start;
-	/* The shared navbar holds its own row above, so the hero simply begins
-	   below it — no overlap, no seam. */
-	padding: 4rem 2.5rem 3.5rem;
-	min-height: clamp(340px, 42vw, 420px);
-	overflow: hidden;
-	/* Directional scrim: strong only behind the left text column, clearing to
-	   the right so the bright miniatures stay crisp, plus a light bottom fade
-	   that eases the hero into the dark page background. */
-	background-image:
-		linear-gradient(
-			90deg,
-			rgba(18, 18, 19, 0.88) 0%,
-			rgba(18, 18, 19, 0.74) 34%,
-			rgba(18, 18, 19, 0.14) 56%,
-			rgba(18, 18, 19, 0) 72%
-		),
-		linear-gradient(
-			180deg,
-			rgba(18, 18, 19, 0) 0%,
-			rgba(18, 18, 19, 0) 64%,
-			rgba(18, 18, 19, 0.5) 86%,
-			rgba(18, 18, 19, 0.82) 100%
-		),
-		url('/display-feature-image.jpg');
-	background-size: cover;
-	/* Focal subject sits above centre so it is not cropped awkwardly. */
-	background-position: center, center, center 35%;
-	background-repeat: no-repeat;
-}
-
-.heroInner {
-	position: relative;
-	z-index: 1;
-	width: 100%;
-	max-width: 620px;
-	display: flex;
-	flex-direction: column;
-}
-
-/* Crimson accent rule that leads into the eyebrow. */
-.heroInner::before {
-	content: '';
-	display: block;
-	width: 3rem;
-	height: 2px;
-	margin-bottom: 1.35rem;
-	background: var(--color-primary);
-}
-
-.eyebrow {
-	color: rgba(245, 179, 174, 0.85);
-	font-size: 0.7rem;
-	font-weight: 500;
-	letter-spacing: 0.26em;
-	text-transform: uppercase;
-	margin-bottom: 1rem;
-	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.heroTitle {
-	font-family: var(--font-headline);
-	font-size: clamp(2.2rem, 4.6vw, 3.4rem);
-	font-weight: 400;
-	line-height: 1.1;
-	letter-spacing: -0.01em;
-	color: var(--color-text);
-	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-	margin-bottom: 1.15rem;
-}
-
-.heroCopy {
-	color: rgba(237, 232, 226, 0.72);
-	font-family: var(--font-body);
-	font-size: 0.98rem;
-	line-height: 1.8;
-	margin-bottom: 2rem;
-	text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
-}
-
-.heroActions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 1rem;
 }
 
 /* ─── Section shell ─────────────────────────────────────── */
@@ -595,16 +504,6 @@
 }
 
 @media (max-width: 700px) {
-	.hero {
-		padding: 3rem 1.5rem 2.75rem;
-		min-height: 340px;
-		/* Flat dark wash on phones — no directional gradient. */
-		background-image:
-			linear-gradient(rgba(18, 18, 19, 0.78), rgba(18, 18, 19, 0.78)),
-			url('/display-feature-image.jpg');
-		background-position: center, center 30%;
-	}
-
 	.content {
 		padding: 2.75rem 1.5rem 3.5rem;
 	}
@@ -665,27 +564,8 @@
 }
 
 @media (max-width: 420px) {
-	.hero {
-		padding: 2.5rem 1rem 2.5rem;
-		/* Flat dark wash on phones — no directional gradient. Keeps the subject
-		   shifted right, clear of the left text column and stacked CTAs. */
-		background-image:
-			linear-gradient(rgba(18, 18, 19, 0.78), rgba(18, 18, 19, 0.78)),
-			url('/display-feature-image.jpg');
-		background-position: center, 65% 25%;
-	}
-
 	.content {
 		padding: 2.25rem 1rem 3rem;
-	}
-
-	.heroActions {
-		width: 100%;
-		flex-direction: column;
-	}
-
-	.heroActions > * {
-		width: 100%;
 	}
 
 	.section {

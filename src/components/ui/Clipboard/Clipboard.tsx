@@ -2,25 +2,21 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import type {ReactNode} from 'react';
-import {Button} from '../Button';
-import type {ButtonSize, ButtonVariant} from '../Button';
 import {Tooltip} from '../Tooltip';
-import {StyledCopyLink} from './CopyEmail.styles';
 
-/** `link` wears the placing page's rail skin; the rest reuse the Button look. */
-export type CopyEmailVariant = ButtonVariant | 'link';
-
-export interface CopyEmailProps {
-	/** Address written to the clipboard on click. */
-	email: string;
-	/** `primary` / `secondary` reuse the Button look; `link` is a bare trigger. */
-	variant?: CopyEmailVariant;
-	/** Button height — ignored by the `link` variant. */
-	size?: ButtonSize;
+export interface ClipboardProps {
+	/** Text written to the clipboard on click — any string, not just an address. */
+	text: string;
 	/** Confirmation copy shown above the trigger after a copy. */
 	copiedLabel?: string;
-	/** Passed to the trigger — the rail / header skin lives here. */
+	/** Class for the click target — layout only, never a skin. */
 	className?: string;
+	/**
+	 * The trigger to dress. `Clipboard` adds only behaviour — the clipboard
+	 * write and the confirmation tooltip — so pass the element that already
+	 * carries the look you want: a `<Button>` for a CTA, a rail `<button>` for
+	 * the nav. It should be keyboard-operable, since the click lands here.
+	 */
 	children: ReactNode;
 }
 
@@ -28,34 +24,34 @@ export interface CopyEmailProps {
 const CONFIRM_MS = 2000;
 
 /**
- * Copy-to-clipboard control.
+ * Copy-to-clipboard wrapper.
  *
- * Replaces the old `mailto:` triggers: a click writes the address to the
- * clipboard and confirms it with a tooltip, so the visitor keeps their place on
- * the page instead of being bounced into a mail client they may not have set up.
+ * Adds behaviour only: a click writes `text` to the clipboard and confirms it
+ * with a tooltip. It brings no look of its own — wrap whatever already reads
+ * right (a `<Button>`, a rail `<button>`) and `Clipboard` only makes it copy.
  *
- * `variant='link'` renders a reset `<button>` so it can wear a rail's `.link`
- * skin; `primary` / `secondary` reuse the `<Button>` look for the lead CTAs.
+ * Generic by design: `text` is any string, so the same component serves the
+ * contact address, a discount code, a share link, or anything else worth
+ * copying. It replaced the old email-only `CopyEmail` and every `mailto:`
+ * trigger on the site.
  */
-export function CopyEmail({
-	email,
-	variant = 'primary',
-	size = 'md',
-	copiedLabel = 'Email copied to clipboard',
+export function Clipboard({
+	text,
+	copiedLabel = 'Copied to clipboard',
 	className,
 	children,
-}: CopyEmailProps) {
+}: ClipboardProps) {
 	const [copied, setCopied] = useState(false);
 	const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const handleCopy = useCallback(() => {
-		void copyText(email).then(ok => {
+		void copyText(text).then(ok => {
 			if (!ok) return;
 			setCopied(true);
 			if (timeout.current) clearTimeout(timeout.current);
 			timeout.current = setTimeout(() => setCopied(false), CONFIRM_MS);
 		});
-	}, [email]);
+	}, [text]);
 
 	// Drop a pending timer if the control unmounts mid-confirmation.
 	useEffect(
@@ -67,21 +63,11 @@ export function CopyEmail({
 
 	return (
 		<Tooltip label={copiedLabel} placement='top' open={copied}>
-			{variant === 'link' ? (
-				<StyledCopyLink type='button' className={className} onClick={handleCopy}>
-					{children}
-				</StyledCopyLink>
-			) : (
-				<Button
-					type='button'
-					variant={variant}
-					size={size}
-					className={className}
-					onClick={handleCopy}
-				>
-					{children}
-				</Button>
-			)}
+			{/* A passive click target: the child stays the real control, so its own
+			    keyboard focus and activation drive the copy through bubbling. */}
+			<span className={className} onClick={handleCopy}>
+				{children}
+			</span>
 		</Tooltip>
 	);
 }
