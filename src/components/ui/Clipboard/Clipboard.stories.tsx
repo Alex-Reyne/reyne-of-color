@@ -129,7 +129,7 @@ export const Default: Story = {
 		docs: {
 			description: {
 				story:
-					'Click the button to copy the address; the tooltip confirms it for two seconds. This is the `Request a Commission` CTA on the landing and commissions pages.',
+					'Click the button to copy the address; the tooltip confirms it for two seconds. This is the `Request a Commission` CTA at the foot of the commissions page.',
 			},
 		},
 	},

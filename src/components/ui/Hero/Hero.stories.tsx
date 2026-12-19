@@ -1,6 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/nextjs-vite';
 import {Button, ButtonLink} from '../Button';
-import {Clipboard} from '../Clipboard';
 import {Hero} from './Hero';
 
 /**
@@ -124,7 +123,7 @@ export const Home: Story = {
 					View the Gallery
 				</ButtonLink>
 				<ButtonLink href='/commissions' variant='primary' size='lg'>
-					Request a Commission
+					Explore Commissions
 				</ButtonLink>
 			</>
 		),
@@ -139,7 +138,7 @@ export const Home: Story = {
 	},
 };
 
-/** The inner-page band — left-aligned, eyebrow and a `Clipboard` CTA. */
+/** The inner-page band — left-aligned, eyebrow, and an in-page CTA pair. */
 export const Editorial: Story = {
 	args: {
 		background: '/display-feature-image.jpg',
@@ -151,11 +150,21 @@ export const Editorial: Story = {
 		title: 'Custom Painting Services',
 		copy: 'Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.',
 		actions: (
-			<Clipboard text='hello@reyneofcolor.com'>
-				<Button type='button' variant='primary' size='lg'>
-					Request a Commission
+			<>
+				<Button
+					type='button'
+					variant='primary'
+					size='lg'
+					onClick={() => {
+						/* pages scroll to their own intake CTA */
+					}}
+				>
+					Start Your Request
 				</Button>
-			</Clipboard>
+				<ButtonLink href='#starting-prices' variant='secondary' size='lg'>
+					Jump to Rates
+				</ButtonLink>
+			</>
 		),
 	},
 	parameters: {

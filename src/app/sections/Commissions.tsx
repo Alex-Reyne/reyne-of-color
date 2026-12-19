@@ -83,7 +83,7 @@ export function Commissions() {
 					rush deadlines under two weeks.
 				</Notification>
 				<ButtonLink href='/commissions' variant='primary' size='lg'>
-					Request a Commission
+					See Pricing &amp; Details
 				</ButtonLink>
 			</div>
 		</section>

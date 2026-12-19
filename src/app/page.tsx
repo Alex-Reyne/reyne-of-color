@@ -34,7 +34,7 @@ export default function LandingPage() {
 								View the Gallery
 							</ButtonLink>
 							<ButtonLink href='/commissions' variant='primary' size='lg'>
-								Request a Commission
+								Explore Commissions
 							</ButtonLink>
 						</>
 					}

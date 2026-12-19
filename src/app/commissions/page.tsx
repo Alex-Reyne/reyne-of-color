@@ -100,6 +100,12 @@ export default function CommissionsPage() {
 		window.scrollTo({top: 0, behavior: 'smooth'});
 	}, []);
 
+	// Hero CTA jumps to the intake section at the foot of the page — that is
+	// where the brief is actually sent, so it does not copy the address.
+	const scrollToRequest = useCallback(() => {
+		document.getElementById('request')?.scrollIntoView({behavior: 'smooth'});
+	}, []);
+
 	return (
 		<div className={styles.page}>
 			{/* Shared slim navbar — same component as the Home page. */}
@@ -118,11 +124,14 @@ export default function CommissionsPage() {
 					copy='Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.'
 					actions={
 						<>
-							<Clipboard text={CONTACT_EMAIL}>
-								<Button type='button' variant='primary' size='lg'>
-									Request a Commission
-								</Button>
-							</Clipboard>
+							<Button
+								type='button'
+								variant='primary'
+								size='lg'
+								onClick={scrollToRequest}
+							>
+								Start Your Request
+							</Button>
 							<ButtonLink href='#starting-prices' variant='secondary' size='lg'>
 								Jump to Rates
 							</ButtonLink>
@@ -223,7 +232,11 @@ export default function CommissionsPage() {
 					</section>
 
 					{/* CTA — invitation + actions on the left, intake checklist on the right. */}
-					<section className={styles.cta} aria-labelledby='cta-title'>
+					<section
+						id='request'
+						className={styles.cta}
+						aria-labelledby='cta-title'
+					>
 						<div className={styles.ctaGrid}>
 							<div className={styles.ctaLead}>
 								<h2 id='cta-title' className={styles.ctaTitle}>
