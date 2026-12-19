@@ -1,9 +1,16 @@
 'use client';
 
 import {useState, useEffect, useCallback} from 'react';
-import {ButtonLink, CopyEmail} from '@/components/ui';
-import {Footer, Header, SectionHead} from '@/app/sections';
-import {CONTACT_EMAIL} from '@/lib/site';
+import {
+	Button,
+	ButtonLink,
+	Clipboard,
+	Footer,
+	Hero,
+	NavBar,
+	SectionHead,
+} from '@/components/ui';
+import {CONTACT_EMAIL, NAV_ITEMS} from '@/lib/site';
 import styles from './page.module.css';
 
 /* ─── Content ─────────────────────────────────────────────────────────────── */
@@ -93,34 +100,44 @@ export default function CommissionsPage() {
 		window.scrollTo({top: 0, behavior: 'smooth'});
 	}, []);
 
+	// Hero CTA jumps to the intake section at the foot of the page — that is
+	// where the brief is actually sent, so it does not copy the address.
+	const scrollToRequest = useCallback(() => {
+		document.getElementById('request')?.scrollIntoView({behavior: 'smooth'});
+	}, []);
+
 	return (
 		<div className={styles.page}>
 			{/* Shared slim navbar — same component as the Home page. */}
-			<Header />
+			<NavBar items={NAV_ITEMS} />
 
 			{/* ── Main ── */}
 			<main className={styles.main}>
-				{/* Editorial hero banner — full-bleed artwork, left-aligned copy. */}
-				<section className={styles.hero} aria-labelledby='commissions-title'>
-					<div className={styles.heroInner}>
-						<p className={styles.eyebrow}>Commissions</p>
-						<h1 id='commissions-title' className={styles.heroTitle}>
-							Custom Painting Services
-						</h1>
-						<p className={styles.heroCopy}>
-							Miniatures, display pieces, and collector objects painted to
-							order. Check rates and scope before sending your brief.
-						</p>
-						<div className={styles.heroActions}>
-							<CopyEmail email={CONTACT_EMAIL} variant='primary' size='lg'>
-								Request a Commission
-							</CopyEmail>
+				{/* Shared hero banner — the same <Hero> as the Home page, left-aligned. */}
+				<Hero
+					background='/display-feature-image.jpg'
+					backgroundPosition='center 35%'
+					align='left'
+					titleId='commissions-title'
+					eyebrow='Commissions'
+					title='Custom Painting Services'
+					copy='Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.'
+					actions={
+						<>
+							<Button
+								type='button'
+								variant='primary'
+								size='lg'
+								onClick={scrollToRequest}
+							>
+								Start Your Request
+							</Button>
 							<ButtonLink href='#starting-prices' variant='secondary' size='lg'>
 								Jump to Rates
 							</ButtonLink>
-						</div>
-					</div>
-				</section>
+						</>
+					}
+				/>
 
 				<div className={styles.content}>
 					{/* Starting prices */}
@@ -215,7 +232,11 @@ export default function CommissionsPage() {
 					</section>
 
 					{/* CTA — invitation + actions on the left, intake checklist on the right. */}
-					<section className={styles.cta} aria-labelledby='cta-title'>
+					<section
+						id='request'
+						className={styles.cta}
+						aria-labelledby='cta-title'
+					>
 						<div className={styles.ctaGrid}>
 							<div className={styles.ctaLead}>
 								<h2 id='cta-title' className={styles.ctaTitle}>
@@ -226,9 +247,11 @@ export default function CommissionsPage() {
 									with availability and a tailored quote.
 								</p>
 								<div className={styles.ctaActions}>
-									<CopyEmail email={CONTACT_EMAIL} variant='primary' size='lg'>
-										Request a Commission
-									</CopyEmail>
+									<Clipboard text={CONTACT_EMAIL}>
+										<Button type='button' variant='primary' size='lg'>
+											Request a Commission
+										</Button>
+									</Clipboard>
 									<ButtonLink href='/gallery' variant='secondary' size='lg'>
 										Browse the Gallery
 									</ButtonLink>

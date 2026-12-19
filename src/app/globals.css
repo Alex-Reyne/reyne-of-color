@@ -66,6 +66,25 @@ a {
 	text-decoration: none;
 }
 
+/* ── Shared button reset ──
+   For a <button> we re-skin as something other than a control — a rail copy
+   trigger, for instance. Defined once here (not per component) so the UI
+   library and the page CSS modules cannot drift. `:where()` drops it to zero
+   specificity: it still clears the UA chrome, yet the element's own skin always
+   wins on colour, type and spacing. */
+:where(.button-reset) {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	line-height: inherit;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
 /* ── Responsive base ──
    The 112.5% root above reads well on desktop, but on a phone it inflates
    every `rem` — type, padding, rhythm — until the layout feels cramped and

@@ -541,7 +541,7 @@
 }
 
 /* Destination not built yet — muted and non-navigating. The hint that explains
-   it comes from the shared Tooltip (see src/app/sections/NavLink.tsx). */
+   it comes from the shared Tooltip (see src/components/ui/NavLink). */
 .linkDisabled,
 .linkDisabled:hover {
 	color: var(--color-text-muted);

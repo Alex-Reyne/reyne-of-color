@@ -1,16 +1,28 @@
-import {ICON_CREDITS} from '@/components/ui';
+import {ICON_CREDITS} from '../icons';
 import {CONTACT_EMAIL} from '@/lib/site';
-import {NavLink} from './NavLink';
-import styles from './Footer.module.css';
+import {NavLink} from '../NavLink';
+import {
+	StyledCopyright,
+	StyledCreditLink,
+	StyledCredits,
+	StyledFooter,
+	StyledFooterLinks,
+} from './Footer.styles';
 
 /**
- * Landing-page footer: contact rail, copyright and the icon licences that
- * require a visible credit.
+ * Site footer: contact rail, copyright and the icon licences that require a
+ * visible credit.
+ *
+ * Kept a Server Component (no `'use client'`) on purpose — it reads
+ * `ICON_CREDITS`, and the icons module is deliberately directive-free so that
+ * array stays a plain value on the server. Rendering it from a client component
+ * would drag `@iconify/react` and the icon data into the client bundle. The
+ * styled elements it composes carry their own client boundary.
  */
 export function Footer() {
 	return (
-		<footer className={styles.footer}>
-			<span className={styles.footerLinks}>
+		<StyledFooter>
+			<StyledFooterLinks>
 				<NavLink href='https://instagram.com/reyne.of.color' external separator>
 					Instagram
 				</NavLink>
@@ -20,28 +32,27 @@ export function Footer() {
 				<NavLink href='https://reynedrops.ca' external>
 					ReyneDrops
 				</NavLink>
-			</span>
-			<p className={styles.copyright}>
+			</StyledFooterLinks>
+			<StyledCopyright>
 				© {new Date().getFullYear()} Reyne of Color · Painting by Alexander
 				Reyne
-			</p>
+			</StyledCopyright>
 			{/* Licences that require a visible credit — currently the CC BY 3.0
 			    game-icons glyphs. Driven by the generated ICON_CREDITS so the
 			    wording cannot drift from what is actually bundled. */}
 			{ICON_CREDITS.filter(credit => credit.authors).map(credit => (
-				<p key={credit.prefix} className={styles.credits}>
+				<StyledCredits key={credit.prefix}>
 					Icons made by {credit.authors}. Available on{' '}
-					<a
+					<StyledCreditLink
 						href={credit.url}
 						target='_blank'
 						rel='noopener noreferrer'
-						className={styles.creditLink}
 					>
 						{credit.url.replace(/^https?:\/\//, '')}
-					</a>{' '}
+					</StyledCreditLink>{' '}
 					({credit.license})
-				</p>
+				</StyledCredits>
 			))}
-		</footer>
+		</StyledFooter>
 	);
 }

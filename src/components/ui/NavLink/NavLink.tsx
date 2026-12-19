@@ -1,6 +1,12 @@
 import type {MouseEventHandler, ReactNode} from 'react';
-import {CopyEmail, Tooltip} from '@/components/ui';
-import styles from './NavLink.module.css';
+import {Clipboard} from '../Clipboard';
+import {Tooltip} from '../Tooltip';
+import {
+	StyledNavLink,
+	StyledNavLinkButton,
+	StyledNavLinkDot,
+	StyledNavLinkSpan,
+} from './NavLink.styles';
 
 /**
  * Hint shown on a rail whose destination is not built yet, so a visitor gets a
@@ -21,8 +27,8 @@ export interface NavLinkProps {
 	 * instead, matching the mockup.
 	 */
 	separator?: boolean;
-	/** Fired on click — the mobile menu uses it to dismiss after navigating. */
-	onClick?: MouseEventHandler<HTMLAnchorElement>;
+	/** Fired on click — the mobile menu uses it to dismiss after navigating or copying. */
+	onClick?: MouseEventHandler<HTMLElement>;
 	/**
 	 * The destination does not exist yet. Renders the label muted and
 	 * non-navigating, wrapped in the under-construction tooltip, so the link is
@@ -39,12 +45,11 @@ export interface NavLinkProps {
 }
 
 /**
- * Small uppercase link used by the landing page's nav rails.
+ * Small uppercase link used by the nav rails.
  *
- * Owns its own type skin (`.link`) and the separator dot (`.linkDot`), so the
- * header and footer do not have to duplicate either. Layout — the grid cell in
- * the header, the centred rail in the footer — stays with the section that
- * places it.
+ * Owns its own type skin and the separator dot, so the navbar and footer do not
+ * have to duplicate either. Layout — the grid cell in the navbar, the centred
+ * rail in the footer — stays with the section that places it.
  */
 export function NavLink({
 	href,
@@ -61,30 +66,33 @@ export function NavLink({
 			    a real anchor. The first two drop the anchor entirely — there is
 			    nowhere to navigate. */}
 			{copy ? (
-				<CopyEmail email={copy} variant='link' className={styles.link}>
-					{children}
-				</CopyEmail>
-			) : disabled ? (
-				<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
-					<span
-						className={`${styles.link} ${styles.linkDisabled}`}
-						aria-disabled='true'
+				<Clipboard text={copy}>
+					<StyledNavLinkButton
+						className='button-reset'
+						$disabled={false}
+						onClick={onClick}
 					>
 						{children}
-					</span>
+					</StyledNavLinkButton>
+				</Clipboard>
+			) : disabled ? (
+				<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
+					<StyledNavLinkSpan $disabled aria-disabled='true'>
+						{children}
+					</StyledNavLinkSpan>
 				</Tooltip>
 			) : (
-				<a
+				<StyledNavLink
+					$disabled={false}
 					href={href}
-					target={external ? '_blank' : '_self'}
-					rel='noopener noreferrer'
+					target={external ? '_blank' : undefined}
+					rel={external ? 'noopener noreferrer' : undefined}
 					onClick={onClick}
-					className={styles.link}
 				>
 					{children}
-				</a>
+				</StyledNavLink>
 			)}
-			{separator ? <span className={styles.linkDot}>·</span> : null}
+			{separator ? <StyledNavLinkDot>·</StyledNavLinkDot> : null}
 		</>
 	);
 }

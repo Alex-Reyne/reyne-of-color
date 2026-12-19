@@ -7,7 +7,9 @@ import {theme} from '../components/theme';
 
 `src/components/theme/theme.ts` is the single source of truth: styled components
 in the library read it through `props.theme`, and `globals.css` mirrors a subset
-as CSS custom properties for the CSS modules used by pages.
+as CSS custom properties for the CSS modules used by pages. `globals.css` also
+carries the few **shared CSS utilities** that both worlds opt into — see the
+last section.
 
 ## Colour
 
@@ -103,6 +105,36 @@ so the same tokens work in styled-components and in page CSS modules.
 | Card title — `split` | `1.6rem`, 400, italic |
 | Card title — `media` | `1.15rem`, 400 |
 | Card meta / labels | `0.68–0.72rem`, `0.2em` tracking, uppercase |
+
+## Shared CSS utilities
+
+A few rules are needed by **both** styling worlds — the styled-components
+library and the page CSS modules — so they live once in `globals.css` rather
+than being copied into each. Reach for these instead of re-adding the same
+declarations locally.
+
+### `.button-reset`
+
+Clears the browser's default `<button>` chrome (its own font, padding, border
+and fill) so a button can wear a skin that is not a control — a nav rail's copy
+trigger, for example.
+
+```jsx
+<button type='button' className='button-reset demo-rail-link'>Email</button>
+```
+
+- **One source.** Defined as `:where(.button-reset)` in `globals.css`.
+- **Zero specificity, by design.** `:where()` drops the rule to `0`, so it still
+  clears the UA chrome (author styles beat the browser regardless) yet always
+  yields to the element's own skin — whichever class or styled-component dresses
+  the button wins on colour, type and spacing, with no specificity fight and no
+  cascade-order guessing.
+- **Who opts in.** `NavLink`'s copy `<button>` (via `className`) and the gallery
+  Email rail (alongside its `.link` module class).
+
+Use it whenever you re-skin a `<button>` as a link or a custom control. Don't
+copy the reset into a component or a module — if a future case needs a new
+reset, add the property here.
 
 ## Radii, shadows, transitions
 

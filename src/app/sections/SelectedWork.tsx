@@ -4,9 +4,14 @@ import {useCallback, useEffect, useState} from 'react';
 import type {KeyboardEvent, ReactNode} from 'react';
 import Image from 'next/image';
 import {createPortal} from 'react-dom';
-import {Card, ChevronLeft, ChevronRight, Modal} from '@/components/ui';
+import {
+	Card,
+	ChevronLeft,
+	ChevronRight,
+	Modal,
+	SectionHead,
+} from '@/components/ui';
 import {ALL_SETS, type ImageSet} from '@/app/gallery/galleryData';
-import {SectionHead} from './SectionHead';
 import styles from './SelectedWork.module.css';
 
 /** The three-up band's media cards — display title + its feature artwork. */

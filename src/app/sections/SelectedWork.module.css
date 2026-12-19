@@ -8,7 +8,9 @@
 	width: 100%;
 	max-width: 1240px;
 	margin: 0 auto;
-	padding: 5.5rem 2.5rem 6.5rem;
+	/* Padding trimmed so the band sits in the same rhythm as the /commissions
+	   sections it mirrors. */
+	padding: 4.5rem 2.5rem 5rem;
 }
 
 .workGrid {
@@ -111,7 +113,7 @@
 
 @media (max-width: 700px) {
 	.work {
-		padding: 4rem 1.25rem 4.5rem;
+		padding: 3.5rem 1.25rem 4rem;
 	}
 
 	.workGrid {

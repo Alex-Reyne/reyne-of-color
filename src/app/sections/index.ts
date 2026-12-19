@@ -1,16 +1,13 @@
 /**
  * Landing-page sections — one file per band of `src/app/page.tsx`.
  *
- *   <Header />        sticky navbar (logo, rail, inquire CTA)
- *   <Hero />          full-bleed headline + lead CTAs
  *   <SelectedWork />  recent pieces, plus the gallery teaser
  *   <Commissions />   the three services and the scope note
- *   <Footer />        contact rail, copyright, icon credits
  *
- * Each section ships its own CSS module next to it, so a change to one band
- * never means scrolling another's markup or hunting a shared stylesheet. Two
- * pieces are shared rather than duplicated: `NavLink` (header + footer rails)
- * and `SectionHead` (the work + commissions headers).
+ * Each band ships its own CSS module next to it, so a change to one band never
+ * means scrolling another's markup or hunting a shared stylesheet. The page
+ * chrome and shared pieces now live in the UI library (`@/components/ui`):
+ * `<NavBar>`, `<Footer>`, `<Hero>`, `<NavLink>` and `<SectionHead>`.
  *
  * The Iron & Ichor treatment these styles implement — near-black surfaces,
  * oxblood red CTAs, salmon accents, serif headlines over a sans body — mirrors
@@ -23,9 +20,4 @@
  * `'use client'` boundary.
  */
 export * from './Commissions';
-export * from './Footer';
-export * from './Header';
-export * from './Hero';
-export * from './NavLink';
-export * from './SectionHead';
 export * from './SelectedWork';

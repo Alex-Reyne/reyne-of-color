@@ -136,9 +136,12 @@ export const theme: AppTheme = {
 		accent: 'linear-gradient(135deg, #F5B3AE 0%, #E9A29C 100%)',
 	},
 	fonts: {
-		headline: 'var(--font-newsreader), Georgia, serif',
-		body: 'var(--font-work-sans), system-ui, sans-serif',
-		label: 'var(--font-work-sans), system-ui, sans-serif',
+		/* Inner fallbacks (Georgia / system-ui) mirror globals.css so the stack
+		   stays valid — and correctly serif/sans — until next/font defines
+		   --font-newsreader / --font-work-sans. */
+		headline: 'var(--font-newsreader, Georgia), Georgia, serif',
+		body: 'var(--font-work-sans, system-ui), system-ui, sans-serif',
+		label: 'var(--font-work-sans, system-ui), system-ui, sans-serif',
 	},
 	radii: {
 		sm: '4px',

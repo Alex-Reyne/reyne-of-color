@@ -8,11 +8,11 @@ import {
 	ArrowRight,
 	ChevronLeft,
 	ChevronRight,
-	CopyEmail,
+	Clipboard,
 	Modal,
 	Tooltip,
+	UNDER_CONSTRUCTION_NOTE,
 } from '@/components/ui';
-import {UNDER_CONSTRUCTION_NOTE} from '@/app/sections/NavLink';
 import {CONTACT_EMAIL} from '@/lib/site';
 import styles from './page.module.css';
 import {
@@ -325,13 +325,11 @@ export default function GalleryPage() {
 					</a>
 					<span className={styles.linkDot}>·</span>
 					{/* Copies the address instead of opening a mail client. */}
-					<CopyEmail
-						email={CONTACT_EMAIL}
-						variant='link'
-						className={styles.link}
-					>
-						Email
-					</CopyEmail>
+					<Clipboard text={CONTACT_EMAIL}>
+						<button type='button' className={`button-reset ${styles.link}`}>
+							Email
+						</button>
+					</Clipboard>
 					<span className={styles.linkDot}>·</span>
 					<a
 						href='https://reynedrops.ca'

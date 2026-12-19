@@ -5,9 +5,14 @@
  */
 export * from './Button';
 export * from './Card';
-export * from './CopyEmail';
+export * from './Clipboard';
+export * from './Footer';
+export * from './Hero';
 export * from './Icon';
 export * from './icons';
 export * from './Modal';
+export * from './NavBar';
+export * from './NavLink';
 export * from './Notification';
+export * from './SectionHead';
 export * from './Tooltip';
