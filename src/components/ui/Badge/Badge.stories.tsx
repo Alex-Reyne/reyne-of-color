@@ -1,0 +1,139 @@
+import type {CSSProperties} from 'react';
+import type {Meta, StoryObj} from '@storybook/nextjs-vite';
+import {Badge} from './Badge';
+
+const row: CSSProperties = {
+	display: 'flex',
+	alignItems: 'center',
+	gap: '1rem',
+	flexWrap: 'wrap',
+};
+
+const caption: CSSProperties = {
+	marginTop: '0.5rem',
+	fontFamily: 'var(--font-body)',
+	fontSize: '0.62rem',
+	letterSpacing: '0.08em',
+	textTransform: 'uppercase',
+	color: 'var(--color-text-muted)',
+};
+
+/**
+ * The small rounded tag for metadata that stands apart from body copy, from
+ * `@/components/ui` — the "Sold" stamp on a gallery card, the price in the
+ * lightbox caption.
+ */
+const meta = {
+	title: 'Components/Badge',
+	component: Badge,
+	tags: ['autodocs'],
+	parameters: {
+		layout: 'centered',
+		docs: {
+			description: {
+				component: [
+					'The small rounded tag for metadata that stands apart from body copy,',
+					'from `@/components/ui` — the "Sold" stamp on a gallery card, the price',
+					'in the lightbox caption.',
+					'',
+					'| Prop | Values | Notes |',
+					'| --- | --- | --- |',
+					'| `variant` | `default` · `price` · `sold` | quiet hairline · salmon tag · oxblood stamp |',
+					'| `struck` | boolean | line-through + dim (a price on a sold piece) |',
+					'',
+					'**Sold prices.** Pass `struck` alongside `variant="price"` once a piece',
+					'has sold so the price reads as spent — the gallery does this on both the',
+					'card and the caption.',
+				].join('\n'),
+			},
+		},
+	},
+	argTypes: {
+		variant: {
+			control: 'inline-radio',
+			options: ['default', 'price', 'sold'],
+			description: 'Pill treatment.',
+			table: {category: 'Appearance', defaultValue: {summary: 'default'}},
+		},
+		struck: {
+			control: 'boolean',
+			description: 'Strike through and dim the label — a price on a sold piece.',
+			table: {category: 'Appearance', defaultValue: {summary: 'false'}},
+		},
+		children: {
+			control: 'text',
+			description: 'The label.',
+			table: {category: 'Content'},
+		},
+	},
+	args: {
+		variant: 'default',
+		struck: false,
+		children: 'Badge',
+	},
+} satisfies Meta<typeof Badge>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** The default hairline tag. */
+export const Default: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The quiet outline — a neutral status or tag that should not compete with the copy around it.',
+			},
+		},
+	},
+};
+
+/** All three treatments, so the `variant` control can be compared. */
+export const Variants: Story = {
+	render: args => (
+		<div style={row}>
+			<Badge {...args} variant='default'>
+				Draft
+			</Badge>
+			<Badge {...args} variant='price'>
+				$150
+			</Badge>
+			<Badge {...args} variant='sold'>
+				Sold
+			</Badge>
+		</div>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`default` is the quiet hairline, `price` the salmon tag, `sold` the uppercase oxblood stamp.',
+			},
+		},
+	},
+};
+
+/** A price that has sold — struck through and dimmed. */
+export const StruckPrice: Story = {
+	render: args => (
+		<div>
+			<div style={row}>
+				<Badge {...args} variant='price' struck>
+					$100
+				</Badge>
+				<Badge {...args} variant='sold'>
+					Sold
+				</Badge>
+			</div>
+			<p style={caption}>A sold piece keeps its price, struck through</p>
+		</div>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Once a piece sells, its price is struck through and dimmed while the `sold` stamp stays legible — the pairing the gallery uses on a card and in the caption.',
+			},
+		},
+	},
+};

@@ -1,6 +1,7 @@
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
+import {orderableDocumentListDeskItem} from '@sanity/orderable-document-list'
 import {schemaTypes} from './schemaTypes'
 
 export default defineConfig({
@@ -12,9 +13,11 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      // Homepage is a singleton: it opens the one document directly, with no
-      // create/list flow, so there is never a second homepage to pick from.
-      structure: S =>
+      // Homepage and Gallery are singletons: they open the one document
+      // directly, with no create/list flow, so there is never a second copy to
+      // pick from. Gallery categories get a drag-and-drop orderable list so the
+      // chip order is set by dragging rather than a manual number.
+      structure: (S, context) =>
         S.list()
           .title('Content')
           .items([
@@ -22,7 +25,20 @@ export default defineConfig({
               .title('Homepage')
               .id('homepage')
               .child(S.document().schemaType('homepage').documentId('homepage')),
-            ...S.documentTypeListItems().filter(item => item.getId() !== 'homepage'),
+            S.listItem()
+              .title('Gallery')
+              .id('gallery')
+              .child(S.document().schemaType('gallery').documentId('gallery')),
+            orderableDocumentListDeskItem({
+              type: 'galleryCategory',
+              title: 'Gallery Categories',
+              S,
+              context,
+            }),
+            ...S.documentTypeListItems().filter(item => {
+              const id = item.getId()
+              return id === undefined || !['homepage', 'gallery', 'galleryCategory'].includes(id)
+            }),
           ]),
     }),
     visionTool(),

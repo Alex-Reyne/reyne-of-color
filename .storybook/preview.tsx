@@ -5,6 +5,7 @@ import {themes} from 'storybook/theming';
 import {ThemeProvider, theme} from '../src/components/theme';
 import {setScrollLockEnabled} from '../src/components/ui/Modal/scrollLock';
 // Same globals the app loads, so CSS custom properties resolve in stories.
+// @ts-expect-error CSS side-effect imports are handled by the Storybook bundler.
 import '../src/app/globals.css';
 
 /**

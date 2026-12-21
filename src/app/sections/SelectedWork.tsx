@@ -11,13 +11,16 @@ import {
 	Modal,
 	SectionHead,
 } from '@/components/ui';
-import {ALL_SETS, type ImageSet} from '@/app/gallery/galleryData';
 import type {
 	FeaturedPieceContent,
+	GalleryItemContent,
 	SelectedWorkContent,
 	ShowcaseCardContent,
 } from '@/lib/sanity/types';
 import styles from './SelectedWork.module.css';
+
+/** One gallery piece opened in the band's lightbox, resolved from Sanity. */
+type ImageSet = GalleryItemContent;
 
 /** Shipped showcase cards — used when Sanity supplies none. */
 const DEFAULT_CARDS: ShowcaseCardContent[] = [
@@ -96,6 +99,8 @@ function WorkTrigger({
 export interface SelectedWorkProps {
 	/** Band content from Sanity; any missing field falls back to the designed default. */
 	content?: Partial<SelectedWorkContent> | null;
+	/** Resolved gallery pieces, matched by name when a card is opened. */
+	galleryItems?: GalleryItemContent[];
 }
 
 /**
@@ -105,7 +110,7 @@ export interface SelectedWorkProps {
  * rather than navigating away, so the band stays a self-contained sampler.
  * Copy and cards come from Sanity; each field falls back to the shipped default.
  */
-export function SelectedWork({content}: SelectedWorkProps) {
+export function SelectedWork({content, galleryItems = []}: SelectedWorkProps) {
 	const cards = content?.cards?.length ? content.cards : DEFAULT_CARDS;
 	const featured = content?.featuredPiece ?? DEFAULT_FEATURED;
 
@@ -114,12 +119,15 @@ export function SelectedWork({content}: SelectedWorkProps) {
 	// Portals need a live DOM node, so the dialog waits for the client mount.
 	const [mounted, setMounted] = useState(false);
 
-	const openSet = useCallback((name: string) => {
-		const set = ALL_SETS.find(s => s.name === name);
-		if (!set) return;
-		setModalSet(set);
-		setImageIndex(0);
-	}, []);
+	const openSet = useCallback(
+		(name: string) => {
+			const set = galleryItems.find(s => s.name === name);
+			if (!set) return;
+			setModalSet(set);
+			setImageIndex(0);
+		},
+		[galleryItems],
+	);
 
 	const closeModal = useCallback(() => setModalSet(null), []);
 

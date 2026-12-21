@@ -113,3 +113,43 @@ export interface HomepageContent {
 	/** The ordered page body — bands and atomic blocks. */
 	sections: PageBuilderBlock[];
 }
+
+/* ─── gallery ─── */
+
+/**
+ * A gallery filter category — a stable key, the chip label and an optional
+ * default price for the pieces it groups. Structurally identical to the UI's
+ * `GalleryCategory`, but declared here so the data layer stays dependency-free.
+ */
+export interface GalleryCategoryContent {
+	key: string;
+	label: string;
+	/** Default price for pieces in this category (in CAD). */
+	price?: number;
+}
+
+/**
+ * One gallery piece in its resolved form. `id` is derived at transform time
+ * (`${category}/${slug(name)}`) rather than stored, so it can never drift from
+ * the name it is built from.
+ */
+export interface GalleryItemContent {
+	/** Stable identifier, unique within the gallery — used as the React key. */
+	id: string;
+	name: string;
+	categories: string[];
+	/** Image URLs; the first is the card thumbnail. */
+	images: string[];
+	/** Optional price override (in CAD). */
+	price?: number;
+	/** Mark the piece as sold / out of stock. */
+	sold?: boolean;
+}
+
+/** Everything the gallery page needs, resolved from Sanity. */
+export interface GalleryContent {
+	categories: GalleryCategoryContent[];
+	items: GalleryItemContent[];
+	/** Search field placeholder from the `gallery` singleton. */
+	searchPlaceholder?: string;
+}
