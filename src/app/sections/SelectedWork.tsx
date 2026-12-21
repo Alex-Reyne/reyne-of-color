@@ -12,29 +12,47 @@ import {
 	SectionHead,
 } from '@/components/ui';
 import {ALL_SETS, type ImageSet} from '@/app/gallery/galleryData';
+import type {
+	FeaturedPieceContent,
+	SelectedWorkContent,
+	ShowcaseCardContent,
+} from '@/lib/sanity/types';
 import styles from './SelectedWork.module.css';
 
-/** The three-up band's media cards — display title + its feature artwork. */
-const MEDIA_CARDS = [
+/** Shipped showcase cards — used when Sanity supplies none. */
+const DEFAULT_CARDS: ShowcaseCardContent[] = [
 	{
 		title: 'Nameless Hero',
 		meta: 'Competition Model',
-		src: '/display-feature-image.jpg',
+		imageUrl: '/display-feature-image.jpg',
 		alt: 'Nameless Hero — competition model shown with its Game Con Canada awards',
+		gallerySetName: 'Nameless Hero',
 	},
 	{
 		title: '2B',
 		meta: 'Display Model',
-		src: '/2b-feature-image.jpg',
+		imageUrl: '/2b-feature-image.jpg',
 		alt: '2B — painted display model',
+		gallerySetName: '2B',
 	},
 	{
 		title: 'Kirby',
 		meta: 'Artisan Keycaps · Hand-Painted',
-		src: '/kirby-feature-image.jpg',
+		imageUrl: '/kirby-feature-image.jpg',
 		alt: 'Kirby — hand-painted artisan keycaps',
+		gallerySetName: 'Kirby',
 	},
-] as const;
+];
+
+/** Shipped featured piece — used when Sanity supplies none. */
+const DEFAULT_FEATURED: FeaturedPieceContent = {
+	title: 'Beyond The Wall',
+	description:
+		'I combined mutiple 3d printed, casted models, and a hand sculpted base to create this piece for the 2025 spooky spectacular contest at Red Claw Gaming.',
+	imageUrl: '/beyond-the-wall-case-study.jpg',
+	alt: 'Beyond the Wall — competition model',
+	gallerySetName: 'Beyond the Wall',
+};
 
 /**
  * Clickable shell around a `Card`.
@@ -75,13 +93,22 @@ function WorkTrigger({
 	);
 }
 
+export interface SelectedWorkProps {
+	/** Band content from Sanity; any missing field falls back to the designed default. */
+	content?: Partial<SelectedWorkContent> | null;
+}
+
 /**
  * Landing band 2 — three recent pieces plus a full-width feature.
  *
  * Each card opens the matching gallery set in the shared `Modal` lightbox
  * rather than navigating away, so the band stays a self-contained sampler.
+ * Copy and cards come from Sanity; each field falls back to the shipped default.
  */
-export function SelectedWork() {
+export function SelectedWork({content}: SelectedWorkProps) {
+	const cards = content?.cards?.length ? content.cards : DEFAULT_CARDS;
+	const featured = content?.featuredPiece ?? DEFAULT_FEATURED;
+
 	const [modalSet, setModalSet] = useState<ImageSet | null>(null);
 	const [imageIndex, setImageIndex] = useState(0);
 	// Portals need a live DOM node, so the dialog waits for the client mount.
@@ -125,16 +152,19 @@ export function SelectedWork() {
 		<section className={styles.work} aria-labelledby='selected-work'>
 			<SectionHead
 				id='selected-work'
-				eyebrow='Selected Work'
-				title='Recently off the desk'
-				copy='A few pieces straight from the gallery — competition entries and display models, each photographed from every angle.'
+				eyebrow={content?.eyebrow ?? 'Selected Work'}
+				title={content?.headline ?? 'Recently off the desk'}
+				copy={
+					content?.intro ??
+					'A few pieces straight from the gallery — competition entries and display models, each photographed from every angle.'
+				}
 			/>
 
 			<div className={styles.workGrid}>
-				{MEDIA_CARDS.map(card => (
+				{cards.map(card => (
 					<WorkTrigger
-						key={card.title}
-						name={card.title}
+						key={card.gallerySetName}
+						name={card.gallerySetName}
 						label={`View ${card.title}`}
 						onOpen={openSet}
 					>
@@ -144,7 +174,7 @@ export function SelectedWork() {
 							insetMedia
 							title={card.title}
 							meta={card.meta}
-							media={{src: card.src, alt: card.alt}}
+							media={{src: card.imageUrl, alt: card.alt}}
 						/>
 					</WorkTrigger>
 				))}
@@ -152,18 +182,18 @@ export function SelectedWork() {
 
 			{/* split — italic headline and copy; the whole card opens the set */}
 			<WorkTrigger
-				name='Beyond the Wall'
-				label='View Beyond the Wall'
+				name={featured.gallerySetName}
+				label={`View ${featured.title}`}
 				onOpen={openSet}
 			>
 				<Card
 					variant='split'
 					ratio='landscape'
-					title='Beyond The Wall'
-					description='I combined mutiple 3d printed, casted models, and a hand sculpted base to create this piece for the 2025 spooky spectacular contest at Red Claw Gaming.'
+					title={featured.title}
+					description={featured.description}
 					media={{
-						src: '/beyond-the-wall-case-study.jpg',
-						alt: 'Beyond the Wall — competition model',
+						src: featured.imageUrl,
+						alt: featured.alt,
 					}}
 				/>
 			</WorkTrigger>

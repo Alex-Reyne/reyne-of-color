@@ -20,4 +20,5 @@
  * `'use client'` boundary.
  */
 export * from './Commissions';
+export * from './PageBuilder';
 export * from './SelectedWork';

@@ -1,46 +1,80 @@
 import {ButtonLink, Footer, Hero, NavBar} from '@/components/ui';
 import {NAV_ITEMS} from '@/lib/site';
-import {Commissions, SelectedWork} from './sections';
+import {getHomepage} from '@/lib/sanity/homepage';
+import type {PageBuilderBlock} from '@/lib/sanity/types';
+import {PageBuilder} from './sections';
+
+/** Copy and artwork used when Sanity has no homepage document yet. */
+const HERO_FALLBACK = {
+	background: '/high-priestess.jpg',
+	title: 'Magic and Might,',
+	titleLine2: 'Painted to Life.',
+	copy: 'Commission a custom piece, or browse the gallery of finished models by Alexander Reyne.',
+	secondaryCta: {label: 'View the Gallery', href: '/gallery'},
+	primaryCta: {label: 'Explore Commissions', href: '/commissions'},
+};
+
+/** Blocks rendered when no homepage document exists — matches the shipped page. */
+const DEFAULT_BLOCKS: PageBuilderBlock[] = [
+	{_key: 'selected-work', _type: 'selectedWork'},
+	{_key: 'commissions', _type: 'commissions'},
+];
 
 /**
  * Landing page — composition.
  *
- * Each band lives in its own file under `src/app/sections` (with its own CSS
- * module), so copy and layout can be edited without wading through the rest of
- * the page. The hero is the shared <Hero> from the UI library, so its
- * Home-specific copy is supplied here as props; add or reorder a band here,
- * edit its content there.
+ * Hero copy and the ordered page bands come from the `homepage` document in
+ * Sanity. Every field falls back to the designed default, so an unseeded or
+ * half-filled document still renders the shipped page. Each band lives in its
+ * own file under `src/app/sections` (with its own CSS module); add or reorder a
+ * band in Sanity, edit its content there.
  */
-export default function LandingPage() {
+export default async function LandingPage() {
+	const homepage = await getHomepage();
+
+	const heroBackground = homepage?.heroBackgroundUrl ?? HERO_FALLBACK.background;
+	const heroTitle = homepage?.heroTitle ?? HERO_FALLBACK.title;
+	const heroTitleLine2 = homepage?.heroTitleLine2 ?? HERO_FALLBACK.titleLine2;
+	const heroCopy = homepage?.heroCopy ?? HERO_FALLBACK.copy;
+	const secondaryCta = homepage?.heroSecondaryCta ?? HERO_FALLBACK.secondaryCta;
+	const primaryCta = homepage?.heroPrimaryCta ?? HERO_FALLBACK.primaryCta;
+
+	// No document yet → show the shipped bands; a document with no bands → show none.
+	const blocks = homepage ? homepage.sections : DEFAULT_BLOCKS;
+
 	return (
 		<>
 			<NavBar items={NAV_ITEMS} />
 
 			<main>
 				<Hero
-					background='/high-priestess.jpg'
+					background={heroBackground}
 					align='center'
-					accentTitle
+					accentTitle={Boolean(heroTitleLine2)}
 					title={
 						<>
-							Magic and Might,
-							<br /> Painted to Life.
+							{heroTitle}
+							{heroTitleLine2 ? (
+								<>
+									<br /> {heroTitleLine2}
+								</>
+							) : null}
 						</>
 					}
-					copy='Commission a custom piece, or browse the gallery of finished models by Alexander Reyne.'
+					copy={heroCopy}
 					actions={
 						<>
-							<ButtonLink href='/gallery' variant='secondary' size='lg'>
-								View the Gallery
+							<ButtonLink href={secondaryCta.href} variant='secondary' size='lg'>
+								{secondaryCta.label}
 							</ButtonLink>
-							<ButtonLink href='/commissions' variant='primary' size='lg'>
-								Explore Commissions
+							<ButtonLink href={primaryCta.href} variant='primary' size='lg'>
+								{primaryCta.label}
 							</ButtonLink>
 						</>
 					}
 				/>
-				<SelectedWork />
-				<Commissions />
+
+				<PageBuilder blocks={blocks} />
 			</main>
 
 			<Footer />
