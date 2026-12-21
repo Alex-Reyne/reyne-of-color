@@ -5,6 +5,7 @@ import {
 	Button,
 	ButtonLink,
 	Clipboard,
+	ContentBox,
 	Footer,
 	Hero,
 	NavBar,
@@ -232,9 +233,9 @@ export default function CommissionsPage() {
 					</section>
 
 					{/* CTA — invitation + actions on the left, intake checklist on the right. */}
-					<section
+					<ContentBox
+						as='section'
 						id='request'
-						className={styles.cta}
 						aria-labelledby='cta-title'
 					>
 						<div className={styles.ctaGrid}>
@@ -276,7 +277,7 @@ export default function CommissionsPage() {
 								</ul>
 							</div>
 						</div>
-					</section>
+					</ContentBox>
 				</div>
 			</main>
 
