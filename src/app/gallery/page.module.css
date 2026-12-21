@@ -5,6 +5,11 @@
   - Oxblood red (#8b0000) for CTAs and states, salmon (#f5b3ae) as the accent
   - Warmer neutral text (#ede8e2)
   - Serif headlines over a sans body (--font-headline / --font-body)
+
+  Only the chrome that stays with this page lives here: the page wash, the two
+  header rails, the lightbox navigation and the footer line. The grid, search,
+  filters, cards, badges and zoom overlay are now components in
+  @/components/ui, each owning its own skin.
 */
 
 /* ─── Page ─────────────────────────────────────────────── */
@@ -138,377 +143,7 @@
 	margin-top: 0.1rem;
 }
 
-/* ─── Gallery ───────────────────────────────────────────── */
-
-.main {
-	flex: 1;
-	position: relative;
-	z-index: 1;
-	padding: 2.5rem 2rem;
-	max-width: 1400px;
-	margin: 0 auto;
-	width: 100%;
-}
-
-/* ─── Search bar ────────────────────────────────────────── */
-
-.searchWrapper {
-	position: relative;
-	display: flex;
-	align-items: center;
-	/* Grows to fill the bar but caps at its original length; the toggle + sort
-	   keep their intrinsic width and sit beside it. */
-	flex: 1 1 240px;
-	max-width: 420px;
-	min-width: 0;
-}
-
-.searchIcon {
-	position: absolute;
-	left: 0.85rem;
-	color: rgba(245, 179, 174, 0.5);
-	font-size: 1.2rem;
-	pointer-events: none;
-	line-height: 1;
-}
-
-.searchInput {
-	width: 100%;
-	background: rgba(26, 26, 27, 0.6);
-	border: 1px solid rgba(245, 179, 174, 0.25);
-	border-radius: 100px;
-	color: #ede8e2;
-	font-family: var(--font-headline);
-	font-size: 0.82rem;
-	letter-spacing: 0.08em;
-	padding: 0.55rem 2.5rem 0.55rem 2.4rem;
-	outline: none;
-	transition:
-		border-color 0.2s ease,
-		box-shadow 0.2s ease,
-		background 0.2s ease;
-	/* remove native search cancel button */
-	-webkit-appearance: none;
-	appearance: none;
-}
-
-.searchInput::placeholder {
-	color: rgba(185, 179, 172, 0.7);
-}
-
-.searchInput:focus {
-	border-color: rgba(245, 179, 174, 0.6);
-	background: rgba(26, 26, 27, 0.8);
-	box-shadow: 0 0 16px rgba(245, 179, 174, 0.08);
-}
-
-/* hide the native × on type=search in webkit */
-.searchInput::-webkit-search-cancel-button {
-	-webkit-appearance: none;
-}
-
-.searchClear {
-	position: absolute;
-	right: 0.6rem;
-	background: transparent;
-	border: none;
-	color: rgba(245, 179, 174, 0.5);
-	font-size: 0.7rem;
-	cursor: pointer;
-	padding: 0.25rem 0.4rem;
-	line-height: 1;
-	transition: color 0.2s ease;
-}
-
-.searchClear:hover {
-	color: #f5b3ae;
-}
-
-.noResults {
-	text-align: center;
-	color: rgba(185, 179, 172, 0.5);
-	font-size: 0.85rem;
-	letter-spacing: 0.1em;
-	padding: 3rem 0;
-}
-
-/* Category chips — centred beneath the bar, wrapping as needed. */
-.categoryFilters {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	justify-content: center;
-	/* Rhythm below the open panel; clipped to nothing while collapsed. */
-	margin-bottom: 2rem;
-}
-
-/* Sort control */
-.sortWrapper {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	flex-shrink: 0;
-}
-
-.sortSelect {
-	background: rgba(26, 26, 27, 0.6);
-	border: 1px solid rgba(245, 179, 174, 0.25);
-	border-radius: 100px;
-	color: #b9b3ac;
-	font-family: var(--font-headline);
-	font-size: 0.78rem;
-	letter-spacing: 0.08em;
-	padding: 0.45rem 2rem 0.45rem 1rem;
-	outline: none;
-	cursor: pointer;
-	appearance: none;
-	-webkit-appearance: none;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23f5b3ae' fill-opacity='0.45'/%3E%3C/svg%3E");
-	background-repeat: no-repeat;
-	background-position: right 0.75rem center;
-	transition:
-		border-color 0.2s ease,
-		color 0.2s ease,
-		background-color 0.2s ease,
-		box-shadow 0.2s ease;
-}
-
-.sortSelect:hover {
-	border-color: rgba(245, 179, 174, 0.45);
-	color: #d7d1ca;
-}
-
-.sortSelect:focus {
-	border-color: rgba(245, 179, 174, 0.6);
-	background-color: rgba(26, 26, 27, 0.8);
-	box-shadow: 0 0 16px rgba(245, 179, 174, 0.08);
-	color: #f5b3ae;
-}
-
-.sortSelect option {
-	background: #1a1a1b;
-	color: #ede8e2;
-}
-
-.filterBtn {
-	background: transparent;
-	border: 1px solid rgba(245, 179, 174, 0.2);
-	color: #b9b3ac;
-	padding: 0.45rem 1.2rem;
-	border-radius: 100px;
-	font-family: var(--font-headline);
-	font-size: 0.78rem;
-	letter-spacing: 0.12em;
-	cursor: pointer;
-	text-transform: uppercase;
-	transition: all 0.2s ease;
-}
-
-.filterBtn:hover {
-	border-color: rgba(245, 179, 174, 0.45);
-	color: #d7d1ca;
-}
-
-.filterBtnActive {
-	background: rgba(245, 179, 174, 0.1);
-	border-color: rgba(245, 179, 174, 0.65);
-	color: #f5b3ae;
-	box-shadow: 0 0 14px rgba(245, 179, 174, 0.1);
-}
-
-/* ─── Search + controls bar ─────────────────────────────── */
-
-/* One bar: the search grows, the filter toggle and sort ride beside it, and all
-   three wrap onto a second line on narrow screens. The group is centred so the
-   capped search does not leave the bar looking lopsided. */
-.controlsBar {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin-bottom: 1.25rem;
-}
-
-.filtersToggle {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.55rem;
-	flex: 0 0 auto;
-	padding: 0.5rem 1.3rem;
-	background: rgba(26, 26, 27, 0.6);
-	border: 1px solid rgba(245, 179, 174, 0.25);
-	border-radius: 100px;
-	color: #f5b3ae;
-	font-family: var(--font-headline);
-	font-size: 0.78rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition:
-		border-color 0.2s ease,
-		background 0.2s ease,
-		color 0.2s ease;
-}
-
-.filtersToggle:hover {
-	border-color: rgba(245, 179, 174, 0.5);
-	background: rgba(26, 26, 27, 0.8);
-	color: #ffd9d5;
-}
-
-.filtersToggle:focus-visible {
-	outline: 2px solid #f5b3ae;
-	outline-offset: 2px;
-}
-
-.filtersChevron {
-	font-size: 0.8rem;
-	line-height: 1;
-	transition: transform 0.25s ease;
-}
-
-/* Points down when closed, flips up when open. */
-.filtersChevronOpen {
-	transform: rotate(180deg);
-}
-
-/* Height animation without a hard-coded max-height — the row eases 0fr → 1fr
-   and the inner clips the overflow while collapsed. */
-.filtersCollapse {
-	display: grid;
-	grid-template-rows: 0fr;
-	transition: grid-template-rows 0.3s ease;
-}
-
-.filtersCollapseOpen {
-	grid-template-rows: 1fr;
-}
-
-.filtersCollapseInner {
-	overflow: hidden;
-	min-height: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.filtersCollapse {
-		transition: none;
-	}
-}
-
-.gallery {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 16px;
-}
-
-.galleryItem {
-	position: relative;
-	aspect-ratio: 1 / 1;
-	border: 1px solid rgba(245, 179, 174, 0.2);
-	border-radius: 4px;
-	overflow: hidden;
-	cursor: pointer;
-	background: rgba(26, 26, 27, 0.7);
-	padding: 0;
-	transition:
-		border-color 0.3s ease,
-		transform 0.3s ease,
-		box-shadow 0.3s ease;
-}
-
-.galleryItem:hover {
-	border-color: rgba(245, 179, 174, 0.65);
-	transform: scale(1.025);
-	box-shadow:
-		0 0 28px rgba(245, 179, 174, 0.12),
-		0 8px 24px rgba(0, 0, 0, 0.7);
-}
-
-.galleryItem:hover .galleryOverlay {
-	opacity: 1;
-}
-
-.galleryItem:hover .galleryImage {
-	transform: scale(1.06);
-}
-
-.galleryImage {
-	object-fit: cover;
-	transition: transform 0.45s ease;
-}
-
-.galleryOverlay {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		to top,
-		rgba(18, 18, 19, 0.88) 0%,
-		rgba(18, 18, 19, 0.35) 45%,
-		transparent 100%
-	);
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	justify-content: flex-end;
-	padding: 1rem;
-	gap: 0.25rem;
-	opacity: 0;
-	transition: opacity 0.3s ease;
-}
-
-.galleryTitle {
-	color: #f5b3ae;
-	font-size: 0.9rem;
-	letter-spacing: 0.06em;
-	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-}
-
-.galleryPrice {
-	color: rgba(245, 179, 174, 0.85);
-	font-size: 0.75rem;
-	letter-spacing: 0.1em;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-	background: rgba(18, 18, 19, 0.55);
-	border: 1px solid rgba(245, 179, 174, 0.25);
-	border-radius: 100px;
-	padding: 0.1rem 0.55rem;
-	line-height: 1.6;
-}
-
-.galleryPriceSold {
-	text-decoration: line-through;
-	color: rgba(245, 179, 174, 0.4);
-}
-
-/* Always-visible Sold badge — top-left corner of the card */
-.soldBadge {
-	position: absolute;
-	top: 0.55rem;
-	left: 0.55rem;
-	z-index: 2;
-	background: rgba(139, 0, 0, 0.9);
-	border: 1px solid rgba(245, 179, 174, 0.6);
-	color: #ffd9d5;
-	font-family: var(--font-headline);
-	font-size: 0.65rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	padding: 0.15rem 0.6rem;
-	border-radius: 100px;
-	backdrop-filter: blur(4px);
-	-webkit-backdrop-filter: blur(4px);
-	pointer-events: none;
-}
-
-/* ─── Footer ────────────────────────────────────────────── */
-
-.footer {
-	position: relative;
-	z-index: 1;
-	text-align: center;
-	padding: 1.25rem 2rem;
-}
+/* ─── Rail links ────────────────────────────────────────── */
 
 .link {
 	color: #f5b3ae;
@@ -550,12 +185,35 @@
 	text-shadow: none;
 }
 
+/* ─── Gallery ───────────────────────────────────────────── */
+
+.main {
+	flex: 1;
+	position: relative;
+	z-index: 1;
+	padding: 2.5rem 2rem;
+	max-width: 1400px;
+	margin: 0 auto;
+	width: 100%;
+}
+
+/* ─── Footer ────────────────────────────────────────────── */
+
+.footer {
+	position: relative;
+	z-index: 1;
+	text-align: center;
+	padding: 1.25rem 2rem;
+}
+
 .copyright {
 	font-size: 0.72rem;
 	color: rgba(185, 179, 172, 0.45);
 	letter-spacing: 0.1em;
 	margin-top: 0.25rem;
 }
+
+/* ─── Lightbox ──────────────────────────────────────────── */
 
 /* Modal image area — responsive to viewport; click to zoom */
 .modalImageWrapper {
@@ -625,37 +283,6 @@
 	margin: 0;
 }
 
-.modalPrice {
-	color: #f5b3ae;
-	font-size: 0.85rem;
-	letter-spacing: 0.12em;
-	background: rgba(245, 179, 174, 0.08);
-	border: 1px solid rgba(245, 179, 174, 0.35);
-	border-radius: 100px;
-	padding: 0.15rem 0.75rem;
-	white-space: nowrap;
-}
-
-.modalPriceSold {
-	text-decoration: line-through;
-	color: rgba(245, 179, 174, 0.38);
-	border-color: rgba(245, 179, 174, 0.15);
-	background: transparent;
-}
-
-.modalSoldBadge {
-	background: rgba(139, 0, 0, 0.85);
-	border: 1px solid rgba(245, 179, 174, 0.55);
-	color: #ffd9d5;
-	font-family: var(--font-headline);
-	font-size: 0.72rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	padding: 0.15rem 0.75rem;
-	border-radius: 100px;
-	white-space: nowrap;
-}
-
 .imageCounter {
 	color: rgba(185, 179, 172, 0.65);
 	font-size: 0.78rem;
@@ -697,142 +324,7 @@
 	color: #f5b3ae;
 }
 
-/* ─── Zoom overlay ──────────────────────────────────────── */
-
-.zoomOverlay {
-	position: fixed;
-	inset: 0;
-	background: rgba(18, 18, 19, 0.92);
-	z-index: 1100;
-	animation: fadeIn 0.2s ease-out;
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	/* visual only — container handles all pointer events */
-	pointer-events: none;
-}
-
-.zoomContainer {
-	position: fixed;
-	inset: 0;
-	z-index: 1101;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden;
-	animation: fadeIn 0.2s ease-out;
-	/* cursor is set via inline style (grab / grabbing) */
-	user-select: none;
-	-webkit-user-select: none;
-}
-
-.zoomImage {
-	/* Fit within viewport at natural aspect ratio, then scaled 1.5× via inline style */
-	max-width: 90vw;
-	max-height: 90vh;
-	object-fit: contain;
-	border-radius: 3px;
-	box-shadow:
-		0 0 80px rgba(139, 0, 0, 0.6),
-		0 30px 60px rgba(0, 0, 0, 0.9);
-	border: 1px solid rgba(245, 179, 174, 0.25);
-	/* let the container capture drag events */
-	pointer-events: none;
-	user-select: none;
-	-webkit-user-drag: none;
-}
-
-.zoomCloseBtn {
-	position: fixed;
-	top: 1.25rem;
-	right: 1.25rem;
-	background: rgba(26, 26, 27, 0.9);
-	border: 1px solid rgba(245, 179, 174, 0.5);
-	color: #f5b3ae;
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 50%;
-	cursor: pointer;
-	font-size: 1rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: all 0.2s ease;
-	z-index: 1102;
-	line-height: 1;
-}
-
-.zoomCloseBtn:hover {
-	background: rgba(245, 179, 174, 0.2);
-	border-color: rgba(245, 179, 174, 0.9);
-	transform: scale(1.1);
-	color: #ffd9d5;
-}
-
-/* ─── Back to top ───────────────────────────────────────── */
-
-.backToTop {
-	position: fixed;
-	bottom: 2rem;
-	right: 2rem;
-	z-index: 500;
-	width: 2.75rem;
-	height: 2.75rem;
-	border-radius: 50%;
-	background: rgba(26, 26, 27, 0.85);
-	border: 1px solid rgba(245, 179, 174, 0.45);
-	color: #f5b3ae;
-	font-size: 1.3rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	cursor: pointer;
-	opacity: 0;
-	pointer-events: none;
-	transform: translateY(12px);
-	transition:
-		opacity 0.3s ease,
-		transform 0.3s ease,
-		background 0.2s ease,
-		border-color 0.2s ease,
-		box-shadow 0.2s ease;
-	box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
-	backdrop-filter: blur(4px);
-	-webkit-backdrop-filter: blur(4px);
-}
-
-.backToTopVisible {
-	opacity: 1;
-	pointer-events: auto;
-	transform: translateY(0);
-}
-
-.backToTop:hover {
-	background: rgba(245, 179, 174, 0.18);
-	border-color: rgba(245, 179, 174, 0.8);
-	box-shadow:
-		0 0 18px rgba(245, 179, 174, 0.2),
-		0 6px 20px rgba(0, 0, 0, 0.7);
-	color: #ffd9d5;
-}
-
-/* ─── Animations ────────────────────────────────────────── */
-
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
 /* ─── Responsive ────────────────────────────────────────── */
-
-@media (max-width: 1100px) {
-	.gallery {
-		grid-template-columns: repeat(3, 1fr);
-	}
-}
 
 @media (max-width: 700px) {
 	.header {
@@ -852,11 +344,6 @@
 	.link {
 		font-size: 0.78rem;
 		letter-spacing: 0.08em;
-	}
-
-	.gallery {
-		grid-template-columns: repeat(2, 1fr);
-		gap: 12px;
 	}
 
 	.main {
@@ -894,28 +381,8 @@
 		padding: 1.25rem 1rem;
 	}
 
-	.controlsBar {
-		gap: 0.6rem;
-	}
-
-	/* Search takes its own line; the toggle + sort wrap beneath it. */
-	.searchWrapper {
-		flex-basis: 100%;
-	}
-
-	/* One column — each thumbnail gets the full width to be legible + tappable. */
-	.gallery {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 12px;
-	}
-
 	.modalImageWrapper {
 		width: min(92vw, min(70vh, 520px));
 		height: min(92vw, min(70vh, 520px));
-	}
-
-	.backToTop {
-		bottom: 1.25rem;
-		right: 1.25rem;
 	}
 }

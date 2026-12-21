@@ -1,5 +1,6 @@
 import {ButtonLink, Footer, Hero, NavBar} from '@/components/ui';
 import {NAV_ITEMS} from '@/lib/site';
+import {getGallery} from '@/lib/sanity/gallery';
 import {getHomepage} from '@/lib/sanity/homepage';
 import type {PageBuilderBlock} from '@/lib/sanity/types';
 import {PageBuilder} from './sections';
@@ -30,7 +31,7 @@ const DEFAULT_BLOCKS: PageBuilderBlock[] = [
  * band in Sanity, edit its content there.
  */
 export default async function LandingPage() {
-	const homepage = await getHomepage();
+	const [homepage, gallery] = await Promise.all([getHomepage(), getGallery()]);
 
 	const heroBackground = homepage?.heroBackgroundUrl ?? HERO_FALLBACK.background;
 	const heroTitle = homepage?.heroTitle ?? HERO_FALLBACK.title;
@@ -74,7 +75,7 @@ export default async function LandingPage() {
 					}
 				/>
 
-				<PageBuilder blocks={blocks} />
+				<PageBuilder blocks={blocks} galleryItems={gallery.items} />
 			</main>
 
 			<Footer />

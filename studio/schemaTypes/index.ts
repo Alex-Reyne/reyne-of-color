@@ -3,6 +3,9 @@ import {featureCards} from './blocks/featureCards'
 import {notificationBlock} from './blocks/notificationBlock'
 import {sectionHead} from './blocks/sectionHead'
 import {commissions} from './commissions'
+import {gallery} from './gallery'
+import {galleryCategory} from './galleryCategory'
+import {galleryPiece} from './galleryPiece'
 import {homepage} from './homepage'
 import {pageBuilder} from './pageBuilder'
 import {selectedWork} from './selectedWork'
@@ -15,6 +18,9 @@ import {serviceTier} from './serviceTier'
  */
 export const schemaTypes = [
   homepage,
+  gallery,
+  galleryCategory,
+  galleryPiece,
   pageBuilder,
   selectedWork,
   commissions,
