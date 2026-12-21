@@ -11,6 +11,12 @@ const compat = new FlatCompat({
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  {
+    // The Sanity Studio is a standalone app with its own toolchain and
+    // node_modules; the app's config cannot resolve `sanity`/`@sanity/vision`,
+    // so keep app linting scoped away from studio/.
+    ignores: ["studio/**"],
+  },
 ];
 
 export default eslintConfig;

@@ -1,0 +1,115 @@
+/**
+ * Content shapes shared by the Sanity fetch layer and the band components.
+ *
+ * Kept free of runtime imports so a client component can import these types
+ * without dragging the Sanity client into the browser bundle.
+ */
+
+/** A label + destination pair — the hero CTAs. */
+export interface CtaContent {
+	label: string;
+	href: string;
+}
+
+/** One card in the Selected Work showcase row. */
+export interface ShowcaseCardContent {
+	title: string;
+	meta?: string;
+	/** Path under `/public`, e.g. `/display-feature-image.jpg`. */
+	imageUrl: string;
+	alt: string;
+	/** Gallery set name — matches an entry in the gallery so the lightbox opens. */
+	gallerySetName: string;
+}
+
+/** The full-width featured piece beneath the showcase row. */
+export interface FeaturedPieceContent {
+	title: string;
+	description?: string;
+	imageUrl: string;
+	alt: string;
+	gallerySetName: string;
+}
+
+/** Content for the Selected Work band. */
+export interface SelectedWorkContent {
+	eyebrow: string;
+	headline: string;
+	intro: string;
+	cards: ShowcaseCardContent[];
+	featuredPiece: FeaturedPieceContent;
+}
+
+/** Icon keys the Commissions band maps to UI icons. */
+export type ServiceTierIcon = 'potion' | 'brush' | 'dice';
+
+/** One of the three service tiers. */
+export interface ServiceTierContent {
+	icon?: ServiceTierIcon;
+	title: string;
+	description: string;
+	startingPrice: string;
+}
+
+/** Content for the Commissions band. */
+export interface CommissionsContent {
+	eyebrow: string;
+	headline: string;
+	intro: string;
+	serviceTiers: ServiceTierContent[];
+	pricingNote: string;
+	scopeNote: string;
+	ctaLabel: string;
+}
+
+/* ─── page-builder block content ─── */
+
+/** A standalone eyebrow / headline / copy band. */
+export interface SectionHeadBlockContent {
+	eyebrow?: string;
+	headline?: string;
+	copy?: string;
+}
+
+/** A standalone call-to-action button. */
+export interface CtaBlockContent {
+	variant?: 'primary' | 'secondary';
+	label?: string;
+	href?: string;
+}
+
+/** A standalone note / aside. */
+export interface NotificationBlockContent {
+	label?: string;
+	text?: string;
+}
+
+/** A row of icon-led feature cards. */
+export interface FeatureCardsBlockContent {
+	cards?: ServiceTierContent[];
+}
+
+/**
+ * A page-body block as it arrives from Sanity — a discriminated union keyed by
+ * `_type`. Fields are partial because a block may be unfilled; the renderer and
+ * each band fall back to their designed defaults.
+ */
+export type PageBuilderBlock =
+	| ({_key: string; _type: 'selectedWork'; enabled?: boolean} & Partial<SelectedWorkContent>)
+	| ({_key: string; _type: 'commissions'; enabled?: boolean} & Partial<CommissionsContent>)
+	| ({_key: string; _type: 'sectionHead'; enabled?: boolean} & SectionHeadBlockContent)
+	| ({_key: string; _type: 'ctaButton'; enabled?: boolean} & CtaBlockContent)
+	| ({_key: string; _type: 'notificationBlock'; enabled?: boolean} & NotificationBlockContent)
+	| ({_key: string; _type: 'featureCards'; enabled?: boolean} & FeatureCardsBlockContent);
+
+/** Everything the landing page needs, resolved from Sanity. */
+export interface HomepageContent {
+	heroBackgroundUrl: string | null;
+	heroTitle: string | null;
+	heroTitleLine2: string | null;
+	heroCopy: string | null;
+	heroPrimaryCta: CtaContent | null;
+	heroSecondaryCta: CtaContent | null;
+	/** The ordered page body — bands and atomic blocks. */
+	sections: PageBuilderBlock[];
+}
