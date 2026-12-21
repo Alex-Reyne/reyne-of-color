@@ -92,6 +92,12 @@ const previewToken = isProduction ? undefined : process.env.SANITY_API_READ_TOKE
 - **Production:** no token → `published` + CDN; a leaked token is still gated by `NODE_ENV`.
 - **Lifecycle:** mint with `sanity tokens create --role viewer --expires-at …`; rotate before expiry.
 
+#### Document IDs
+
+- **Never put a dot in a document `_id`.** Sanity serves only **dot-free** IDs to unauthenticated requests; any dotted ID (e.g. `galleryPiece.<slug>`) is permanently private and invisible to the production (token-less) client — it shows locally only because the reader token is present. Let Sanity generate UUIDs; don't build slug-derived IDs.
+- A migration that needs a stable id should use a **dot-free** form (`gallery-piece-elf-rogue`) or a generated UUID — never `type.slug`.
+- `studio/migrations/gallery-public-ids` rebuilds the imported gallery under UUIDs after `gallery-import` shipped dotted IDs.
+
 #### CLI Quick Reference
 
 ```bash

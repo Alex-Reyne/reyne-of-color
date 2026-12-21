@@ -17,7 +17,9 @@ const GALLERY_QUERY = defineQuery(`{
     label,
     price
   },
-  "pieces": *[_type == "galleryPiece"] | order(featured desc, sold asc, _createdAt desc) {
+  // Re-created pieces share a `_createdAt`, so `name asc` is the deterministic
+  // tiebreaker that keeps the grid order stable (see migrations/gallery-public-ids).
+  "pieces": *[_type == "galleryPiece"] | order(featured desc, sold asc, _createdAt desc, name asc) {
     _id,
     name,
     "categories": categories[]->key,
@@ -110,7 +112,8 @@ const ALL_CATEGORY: GalleryCategoryContent = {key: 'all', label: 'All'};
  *
  * Categories and pieces come from their own documents: categories in their
  * drag-and-drop Studio order (`orderRank`), pieces auto-sorted so featured comes
- * first, available before sold, then newest. Each piece's category reference is
+ * first, available before sold, then newest (then `name` as a stable tiebreak).
+ * Each piece's category reference is
  * dereferenced to its key, and every image asset is resolved to a sized CDN URL.
  * The `gallery` singleton supplies the search placeholder. Always returns a
  * usable shape — an empty dataset yields just the synthesized "All" chip, never
