@@ -17,7 +17,7 @@ const GALLERY_QUERY = defineQuery(`{
     label,
     price
   },
-  // Re-created pieces share a `_createdAt`, so `name asc` is the deterministic
+  // Re-created pieces share a _createdAt, so name asc is the deterministic
   // tiebreaker that keeps the grid order stable (see migrations/gallery-public-ids).
   "pieces": *[_type == "galleryPiece"] | order(featured desc, sold asc, _createdAt desc, name asc) {
     _id,
