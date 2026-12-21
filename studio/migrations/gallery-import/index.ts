@@ -55,6 +55,12 @@ function assetClient(context: MigrationContext) {
  * - Cleans the legacy `gallery` singleton: page metadata in, old arrays out.
  *
  * Idempotent: deterministic ids + `createOrReplace` make re-runs safe.
+ *
+ * ⚠️ Retirement note: the deterministic IDs below contain a dot
+ * (`galleryCategory.<key>` / `galleryPiece.<category>-<slug>`), and Sanity only
+ * serves dot-free IDs to unauthenticated requests — so these documents are
+ * invisible to the production client. Don't re-run this import; use
+ * `gallery-public-ids` to rebuild the gallery under UUIDs instead.
  */
 export default defineMigration({
   title: 'Import gallery categories, pieces and images',
