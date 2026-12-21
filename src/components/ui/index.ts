@@ -6,6 +6,7 @@
 export * from './Button';
 export * from './Card';
 export * from './Clipboard';
+export * from './ContentBox';
 export * from './Footer';
 export * from './Hero';
 export * from './Icon';
@@ -15,4 +16,5 @@ export * from './NavBar';
 export * from './NavLink';
 export * from './Notification';
 export * from './SectionHead';
+export * from './ThumbnailStrip';
 export * from './Tooltip';

@@ -39,20 +39,25 @@
 		sans-serif;
 }
 
-html,
-body {
-	max-width: 100vw;
-	/* `clip` (not `hidden`) — `hidden` makes this a scroll container, which
-	   silently disables `position: sticky` on the navbar. */
-	overflow-x: clip;
-}
-
 body {
 	color: var(--foreground);
 	background-color: var(--background);
 	font-family: var(--font-body);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ── App shell ──
+   Guards the Next.js app against horizontal overflow. Kept off `body` and
+   `html` on purpose: Storybook imports this same sheet into its preview
+   iframe, and an overflow value on the root/body hijacks the iframe's scroll
+   container so nothing scrolls vertically. On a plain wrapper div it stays
+   scoped to the app.
+   `clip` (not `hidden`) so the wrapper never becomes a scroll container, which
+   would silently disable `position: sticky` on the navbar. */
+.app-shell {
+	max-width: 100vw;
+	overflow-x: clip;
 }
 
 * {

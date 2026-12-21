@@ -42,12 +42,14 @@ export default function RootLayout({
 	return (
 		<html lang='en'>
 			<body className={metamorphous.variable}>
-				<StyledComponentsRegistry>
-					<ThemeProvider>
-						{children}
-						<Analytics />
-					</ThemeProvider>
-				</StyledComponentsRegistry>
+				<div className='app-shell'>
+					<StyledComponentsRegistry>
+						<ThemeProvider>
+							{children}
+							<Analytics />
+						</ThemeProvider>
+					</StyledComponentsRegistry>
+				</div>
 			</body>
 		</html>
 	);

@@ -35,6 +35,8 @@ const meta = {
 					'the centrepiece out. Callers pass their own CTAs as `actions`.',
 				].join('\n'),
 			},
+			// The band is full-bleed and tall, so it needs more than the default.
+			story: {height: '700px'},
 		},
 	},
 	argTypes: {

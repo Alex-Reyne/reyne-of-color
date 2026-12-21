@@ -178,6 +178,16 @@ export function SelectedWork() {
 						onClose={closeModal}
 						aria-label={modalSet.name}
 						footer={<p className={styles.modalCaption}>{modalSet.name}</p>}
+						thumbnails={
+							modalSet.images.length > 1
+								? {
+										images: modalSet.images,
+										activeIndex: imageIndex,
+										onSelect: setImageIndex,
+										label: `${modalSet.name} images`,
+									}
+								: undefined
+						}
 					>
 						{modalSet.images.length > 1 && (
 							<button

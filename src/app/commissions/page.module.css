@@ -325,22 +325,8 @@
 
 /* ─── CTA ───────────────────────────────────────────────── */
 
-/* Original Iron & Ichor CTA card — dark surface with a warm crimson halo at the
-   top, soft salmon-tinged border, and rounded corners. The two-column split
-   interior fills it. */
-.cta {
-	padding: 3.25rem 2rem;
-	border: 1px solid rgba(245, 179, 174, 0.2);
-	border-radius: 6px;
-	background:
-		radial-gradient(
-			ellipse at 50% 0%,
-			rgba(139, 0, 0, 0.28) 0%,
-			transparent 70%
-		),
-		rgba(26, 26, 27, 0.7);
-}
-
+/* The box surface itself now lives in the <ContentBox> primitive; this module
+   styles only the two-column split that fills it. */
 .ctaGrid {
 	display: grid;
 	grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -554,10 +540,6 @@
 		box-shadow: 0 0 0 6px rgba(20, 20, 21, 0.9);
 	}
 
-	.cta {
-		padding: 2.5rem 1.5rem;
-	}
-
 	.ctaChecklist {
 		padding: 1.5rem 1.6rem;
 	}
@@ -595,10 +577,6 @@
 	}
 
 	/* Stack the CTA buttons so neither overflows the narrow column. */
-	.cta {
-		padding: 2rem 1.25rem;
-	}
-
 	.ctaGrid {
 		gap: 1.5rem;
 	}

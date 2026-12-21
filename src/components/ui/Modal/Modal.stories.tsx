@@ -37,6 +37,20 @@ const artFrame: CSSProperties = {
 	border: '1px solid var(--color-border)',
 };
 
+const SAMPLE_IMAGES = [
+	'/high-priestess.jpg',
+	'/2b-feature-image.jpg',
+	'/kirby-feature-image.jpg',
+];
+
+const caption: CSSProperties = {
+	fontFamily: 'var(--font-body)',
+	fontSize: '0.82rem',
+	letterSpacing: '0.12em',
+	textTransform: 'uppercase',
+	color: 'var(--color-accent)',
+};
+
 /** Plain copy body — the shell around it is what the component owns. */
 function SampleBody() {
 	return (
@@ -94,6 +108,49 @@ function Harness({
 }
 
 /**
+ * Stateful demo of the built-in filmstrip: the thumbnails drive the photo on
+ * the panel, exactly as a real page wires `activeIndex` / `onSelect`.
+ */
+function ThumbnailHarness() {
+	const [isOpen, setIsOpen] = useState(true);
+	const [activeIndex, setActiveIndex] = useState(0);
+
+	return (
+		<>
+			<Button size='sm' onClick={() => setIsOpen(true)}>
+				Open viewer
+			</Button>
+			<Modal
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				aria-label='High Priestess'
+				footer={
+					<span style={caption}>
+						High Priestess · {activeIndex + 1} / {SAMPLE_IMAGES.length}
+					</span>
+				}
+				thumbnails={{
+					images: SAMPLE_IMAGES,
+					activeIndex,
+					onSelect: setActiveIndex,
+					label: 'High Priestess images',
+				}}
+			>
+				<div style={artFrame}>
+					<Image
+						src={SAMPLE_IMAGES[activeIndex]}
+						alt={`High Priestess — photo ${activeIndex + 1}`}
+						fill
+						sizes='(max-width: 768px) 90vw, 30rem'
+						style={{objectFit: 'cover'}}
+					/>
+				</div>
+			</Modal>
+		</>
+	);
+}
+
+/**
  * The dialog shell: a blurred scrim, a bordered panel and a close button.
  * It is deliberately dumb — the panel holds only what you pass it, and an
  * optional `footer` runs beneath it — so a gallery lightbox, a form and a
@@ -119,6 +176,7 @@ const meta = {
 					'| `hideCloseButton` | boolean | drop the built-in ✕ |',
 					'| `className` | string | forwarded to the panel |',
 					'| `footer` | node | content *beneath* the panel, still centred |',
+					'| `thumbnails` | `ModalThumbnails` | optional photo filmstrip beneath the footer |',
 					'',
 					'**Behaviour** — while open the shell locks page scroll and closes on',
 					'the scrim, the ✕ and `Escape`. It renders a `role="dialog"` /',
@@ -134,6 +192,8 @@ const meta = {
 					'fixed width. Compose whatever else you need inside `children`.',
 				].join('\n'),
 			},
+			// The scrim and centred panel need more room than the default canvas.
+			story: {height: '600px'},
 		},
 	},
 	argTypes: {
@@ -165,6 +225,11 @@ const meta = {
 		footer: {
 			control: false,
 			description: 'Content beneath the panel, inside the centred column.',
+			table: {category: 'Content'},
+		},
+		thumbnails: {
+			control: false,
+			description: 'Filmstrip data rendered beneath the panel and footer.',
 			table: {category: 'Content'},
 		},
 		children: {
@@ -310,6 +375,20 @@ export const EscapeAndOverlay: Story = {
 			description: {
 				story:
 					'Press `Escape` or click the dark scrim and the dialog closes; reopen it with the button. Both routes (and the ✕) call `onClose`, so the page keeps a single source of truth for dismissal.',
+			},
+		},
+	},
+};
+
+/** The built-in filmstrip — a set's photos as clickable frames. */
+export const WithThumbnails: Story = {
+	render: () => <ThumbnailHarness />,
+	parameters: {
+		controls: {exclude: ['thumbnails', 'isOpen', 'onClose']},
+		docs: {
+			description: {
+				story:
+					'Pass `thumbnails` and the shell renders the filmstrip beneath the panel *and* `footer`. The page keeps the current index and hands it in via `activeIndex`; the strip reports picks through `onSelect`. Click a frame to swap the photo.',
 			},
 		},
 	},
