@@ -33,8 +33,15 @@ Each page-level document is a singleton — wired in `sanity.config.ts` so it op
 | `homepage` | `/` | `src/lib/sanity/homepage.ts` | `src/app/page.tsx` + `src/app/sections/` |
 | `commissionsPage` | `/commissions` | `src/lib/sanity/commissionsPage.ts` | `src/app/commissions/` |
 | `gallery` | `/gallery` | `src/lib/sanity/gallery.ts` | `src/app/gallery/` |
+| `archivePage` | `/archive` | `src/lib/sanity/archivePage.ts` | `src/app/archive/` |
 
 Every field is optional: the page (or its client view) owns a designed default per field, so an unseeded or half-filled document still renders the shipped page. To fill a page's document with the shipped copy, run its seed migration (see **Adding a New Page Singleton**).
+
+### Archive Pieces
+
+Archived-work pieces are **standalone `archivePiece` documents** — a library you create, edit and delete freely in the **Archive Pieces** Studio list. The `archivePage` singleton then holds an ordered **`pieces` reference array**: add the pieces you want on the page and drag to set the grid order (and each case study's numeral). Pieces not added stay off the page. The singleton also holds the hero, work-heading and CTA copy.
+
+Each piece's `mainImage` / `detailImages` are Sanity assets; `fallbackImage` / `fallbackDetailImages` are shipped `/public` paths shown until an editor uploads real media. `studio/migrations/archive-pieces-to-documents/` moves the old inline pieces into documents and points the page at them (and seeds the shipped set when the singleton is empty).
 
 ## Page-Builder Renderer (`src/app/sections/PageBuilder.tsx`)
 
