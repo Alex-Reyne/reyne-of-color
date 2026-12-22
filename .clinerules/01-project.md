@@ -31,11 +31,7 @@ Marketing + design-system site ("Iron & Ichor" dark theme).
 - Keep responses brief and scannable (3–6 bullets max). Skip step-by-step narration, line-number breakdowns, and repeated context. Never include a `Verification` section or suggest running checks. End with at most one short question.
 - When asked "where were we" or for a status refresher, read `.cline/progress.md` first and summarize in 3–5 bullets.
 
-```
-
 #### Discovery & Search Order
 * Before reading file contents or running broad searches, inspect only directory/file names at the top level and in the most relevant folders (`src/app`, `src/components/ui`, `src/components/theme`).
 * Choose target files from those names alone; read full files only if small, otherwise read targeted line ranges.
 * Only expand to broader `grep`/search or adjacent folders if the file/folder names do not identify where the symbol, route, or style lives.
-
-```

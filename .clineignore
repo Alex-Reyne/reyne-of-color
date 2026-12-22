@@ -59,6 +59,11 @@ src/components/ui/icons/data.ts
 *.log
 npm-debug.log*
 *.pem
-# Accidental curl cookie-jar dumps at the repo root (safe to delete).
-/200
-/ThemeProvider|ColorPalette|Card
+
+# ── Sanity local artifacts ──
+studio/.sanity/
+studio/dist/
+
+# ── Local certs ──
+*.key
+*.p12

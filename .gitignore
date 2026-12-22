@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Cline personal session state
 .cline/progress.md
+# ── Local certs ──
+*.key
+*.p12

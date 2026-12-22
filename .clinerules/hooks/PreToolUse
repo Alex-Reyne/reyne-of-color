@@ -2,6 +2,10 @@
 # Cline Hook: PreToolUse (.clineignore guard)
 set -eu
 
+# Fail open: a broken guard must never block a tool. Any unexpected error emits
+# the allow response instead of a non-zero exit Cline reports as a hook failure.
+trap 'echo "{\"cancel\": false}"; exit 0' ERR
+
 input=$(cat)
 
 tool=$(echo "$input" | jq -r '.tool_call.name // .preToolUse.toolName // ""')
@@ -58,10 +62,8 @@ case "$tool" in
     esac
 
     paths=$(printf '%s\n' "$raw_cmd" \
-
       | tr -s '[:space:];|&()<>' '\n' \
       | sed -e "s/^[\"']*//" -e "s/[\"']*\$//" \
-
       | grep -v '^-' | grep -v '^$' || true)
     ;;
   *)
@@ -124,7 +126,26 @@ if [ -z "$rel_paths" ]; then
   exit 0
 fi
 
-if [ "$tool" != "read_files" ] && printf '%s' "$rel_paths" | grep -qx '\.clineignore'; then
+# .clineignore is guarded against *modification* only. Naming it in a read-only
+# command (grep/ls/echo) must not cancel the tool, or routine inspection trips
+# the hook and surfaces as a failed tool call.
+modifying=1
+if [ "$tool" = "run_commands" ]; then
+  modifying=0
+  # Check each `;`/`|`/`&`-separated segment on its own, so an unrelated writer
+  # elsewhere in the line (e.g. `rm /tmp/x`) can't block a read-only mention.
+  while IFS= read -r seg; do
+    case "$seg" in *clineignore*) ;; *) continue ;; esac
+    if printf '%s' "$seg" | grep -Eq '(>>?|2>>?)[[:space:]]*[^[:space:]]*clineignore' \
+      || printf '%s' "$seg" | grep -Eq '(^|[[:space:]])(rm|mv|cp|tee|truncate|touch|chmod|chown|dd|patch|node|ruby|python[0-9.]*|git[[:space:]]+(checkout|restore|rm|mv))([[:space:]]|$)' \
+      || printf '%s' "$seg" | grep -Eq '(sed|perl)[[:space:]][^[:space:]]*-[a-zA-Z]*i'; then
+      modifying=1
+      break
+    fi
+  done <<< "$(printf '%s' "$raw_cmd" | tr ';|&' '\n\n\n')"
+fi
+
+if [ "$tool" != "read_files" ] && [ "$modifying" = 1 ] && printf '%s' "$rel_paths" | grep -qx '\.clineignore'; then
   jq -n --arg tool "$tool" \
     '{cancel: true, errorMessage: "Blocked \($tool): modifying .clineignore is not allowed. Update it yourself if a file should be un-ignored."}'
   exit 0
