@@ -2,6 +2,10 @@ import {ctaButton} from './blocks/ctaButton'
 import {featureCards} from './blocks/featureCards'
 import {notificationBlock} from './blocks/notificationBlock'
 import {sectionHead} from './blocks/sectionHead'
+import {archiveFallbackImage} from './archiveFallbackImage'
+import {archiveImage} from './archiveImage'
+import {archivePage} from './archivePage'
+import {archivePiece} from './archivePiece'
 import {checklistItem} from './checklistItem'
 import {commissions} from './commissions'
 import {commissionsPage} from './commissionsPage'
@@ -24,6 +28,7 @@ import {studioPage} from './studioPage'
  * this list.
  */
 export const schemaTypes = [
+  archivePage,
   homepage,
   commissionsPage,
   studioPage,
@@ -31,6 +36,9 @@ export const schemaTypes = [
   galleryCategory,
   galleryPiece,
   pageBuilder,
+  archivePiece,
+  archiveImage,
+  archiveFallbackImage,
   selectedWork,
   commissions,
   sectionHead,

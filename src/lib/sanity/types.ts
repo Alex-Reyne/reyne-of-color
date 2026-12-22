@@ -281,3 +281,65 @@ export interface GalleryContent {
 	/** Search field placeholder from the `gallery` singleton. */
 	searchPlaceholder?: string;
 }
+
+/* ─── archive page ─── */
+
+/** How an archive card spans the grid. */
+export type ArchiveCardSize =
+	| 'feature'
+	| 'square'
+	| 'portrait'
+	| 'wide'
+	| 'landscape';
+
+/** One framed photo in a case study — resolved URL plus its alt text. */
+export interface ArchiveImageContent {
+	imageUrl: string | null;
+	alt: string;
+}
+
+/**
+ * One piece in the archive: the grid card plus its build-notes case study. The
+ * modal numeral is derived from the piece's order, so it is not stored here.
+ */
+export interface ArchivePieceContent {
+	title: string;
+	/** Case-study tag shown in the modal header. */
+	tag: string;
+	/** Optional category pill on the grid card. */
+	badge: string;
+	/** Short line under the card title. */
+	meta: string;
+	size: ArchiveCardSize;
+	description: string;
+	quote: string;
+	notes: string[];
+	mainImageUrl: string | null;
+	mainImageAlt: string;
+	detailImages: ArchiveImageContent[];
+}
+
+/**
+ * Everything the archive page needs, resolved from Sanity.
+ *
+ * The page owns a designed default for every field, so each value is nullable
+ * and each list may be empty — the page falls back rather than rendering blank.
+ */
+export interface ArchivePageContent {
+	heroBackgroundUrl: string | null;
+	heroEyebrow: string | null;
+	heroTitle: string | null;
+	heroTitleAccent: string | null;
+	heroCopy: string | null;
+
+	workEyebrow: string | null;
+	workTitle: string | null;
+	workHint: string | null;
+	pieces: ArchivePieceContent[];
+
+	ctaEyebrow: string | null;
+	ctaTitle: string | null;
+	ctaCopy: string | null;
+	ctaPrimary: CtaContent | null;
+	ctaSecondary: CtaContent | null;
+}

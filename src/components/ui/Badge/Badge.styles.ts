@@ -4,8 +4,8 @@ import styled, {css} from 'styled-components';
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 
-/** Pill treatments — a quiet outline, a price tag, or the sold stamp. */
-export type BadgeVariant = 'default' | 'price' | 'sold';
+/** Pill treatments — a quiet outline, a status pill, a price tag, or the sold stamp. */
+export type BadgeVariant = 'default' | 'status' | 'price' | 'sold';
 
 /** Transient props ($-prefixed) are consumed here and never hit the DOM. */
 export interface StyledBadgeProps {
@@ -21,6 +21,21 @@ const variantStyles = {
 		border-color: ${({theme}) => theme.colors.border};
 		background-color: transparent;
 		color: ${({theme}) => theme.colors.textMuted};
+	`,
+	/**
+	 * Status pill — a raised surface with a strong hairline and the salmon label.
+	 * Sits over artwork (the archive card's category badge), so it carries its
+	 * own surface rather than inheriting whatever it is placed on.
+	 */
+	status: css`
+		border-color: ${({theme}) => theme.colors.borderStrong};
+		background-color: ${({theme}) => theme.colors.surfaceHigh};
+		color: ${({theme}) => theme.colors.accent};
+		font-family: ${({theme}) => theme.fonts.label};
+		font-size: 0.66rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 	`,
 	/** Salmon tag — the price on a piece. */
 	price: css`
