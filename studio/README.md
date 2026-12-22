@@ -89,11 +89,17 @@ const previewToken = isProduction ? undefined : process.env.SANITY_API_READ_TOKE
 - **Production:** no token → `published` + CDN; a leaked token is still gated by `NODE_ENV`.
 - **Lifecycle:** mint with `sanity tokens create --role viewer --expires-at …`; rotate before expiry.
 
+## Publishing Everything
+
+`npm run publish:all` publishes every draft document in the dataset in one pass (the `bulk-publish` migration). `npm run seed:all` writes the shipped copy into the page singletons and the archive-piece library, in dependency order — run it first on a fresh dataset so the pages open pre-filled. Both skip the dry run, so preview with the `npx` forms below.
+
 ## CLI Quick Reference
 
 ```bash
 cd studio
 npm run dev                                                  # Local Studio (3333)
+npm run publish:all                                          # Publish every draft document
+npm run seed:all                                             # Seed page singletons (commissions, studio, archive) + archive pieces
 npx sanity@latest schemas validate                           # Validate schema (expect 0 errors)
 npx sanity@latest documents create <file.json> [--replace]   # Seed / migrate docs
 npx sanity migration run <name> [--no-dry-run]               # Run a scripted migration / seed

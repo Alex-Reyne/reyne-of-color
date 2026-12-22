@@ -9,6 +9,8 @@
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
+    "publish:all": "sanity migration run bulk-publish --no-dry-run",
+    "seed:all": "sanity migration run seed-commissions-page --no-dry-run && sanity migration run seed-studio-page --no-dry-run && sanity migration run seed-archive-page --no-dry-run && sanity migration run archive-pieces-to-documents --no-dry-run",
     "start": "sanity start"
   },
   "keywords": [
