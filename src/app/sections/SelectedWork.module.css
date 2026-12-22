@@ -52,63 +52,6 @@
 	outline-offset: 2px;
 }
 
-/* ─── Lightbox ────────────────────────────────────────────── */
-
-/* Image area — sized to the viewport so tall and wide shots both fit. */
-.modalImageWrapper {
-	position: relative;
-	width: min(80vw, min(80vh, 760px));
-	height: min(80vw, min(80vh, 760px));
-}
-
-.modalImage {
-	object-fit: contain;
-	border-radius: 2px;
-}
-
-/* Prev / Next chevrons — overlayed on the panel edges. */
-.navBtn {
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	z-index: 10;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
-	border-radius: 50%;
-	background: color-mix(in srgb, var(--color-surface) 75%, transparent);
-	color: var(--color-accent);
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
-
-.navBtnPrev {
-	left: 0.5rem;
-}
-
-.navBtnNext {
-	right: 0.5rem;
-}
-
-.navBtn:hover {
-	border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
-	background: color-mix(in srgb, var(--color-accent) 15%, transparent);
-	color: var(--color-accent-bright);
-}
-
-/* Model name — sits beneath the panel, in the Modal's footer slot. */
-.modalCaption {
-	margin: 0;
-	color: var(--color-accent);
-	font-family: var(--font-headline);
-	font-size: 1rem;
-	letter-spacing: 0.1em;
-	text-align: center;
-}
-
 /* ─── Responsive ──────────────────────────────────────────── */
 
 @media (max-width: 700px) {

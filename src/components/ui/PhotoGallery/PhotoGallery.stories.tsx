@@ -5,7 +5,6 @@ import type {Meta, StoryObj} from '@storybook/nextjs-vite';
 import {PhotoGallery} from './PhotoGallery';
 import type {GalleryCategory, PhotoGalleryProps} from './PhotoGallery';
 import type {GalleryItem} from '../GalleryCard';
-import {ImageViewer} from '../ImageViewer';
 import {Modal} from '../Modal';
 
 const CATEGORIES: GalleryCategory[] = [
@@ -225,14 +224,13 @@ export const FewItems: Story = {
 };
 
 /* ─── Lightbox demo ──────────────────────────────────────────────────────────
-   A stateful harness that wires PhotoGallery's `onItemClick` to the same Modal
-   + ImageViewer lightbox the gallery page uses. */
+   A stateful harness that wires PhotoGallery's `onItemClick` to a `Modal`
+   lightbox, mirroring the gallery page's viewer. */
 
 const lightboxImage: CSSProperties = {
 	position: 'relative',
 	width: 'min(600px, 90vw)',
 	aspectRatio: '1 / 1',
-	cursor: 'zoom-in',
 };
 
 const metaRow: CSSProperties = {
@@ -293,21 +291,15 @@ function GalleryWithLightbox({
 }: GalleryDemoProps) {
 	const [active, setActive] = useState<GalleryItem | null>(null);
 	const [index, setIndex] = useState(0);
-	const [zoomed, setZoomed] = useState(false);
 
 	const open = (item: GalleryItem) => {
 		setActive(item);
 		setIndex(0);
-		setZoomed(false);
 	};
-	const close = () => {
-		setActive(null);
-		setZoomed(false);
-	};
+	const close = () => setActive(null);
 	const step = (delta: number) => {
 		if (!active) return;
 		setIndex(i => (i + delta + active.images.length) % active.images.length);
-		setZoomed(false);
 	};
 
 	const price = active && getPrice ? getPrice(active) : undefined;
@@ -324,60 +316,52 @@ function GalleryWithLightbox({
 				/>
 			</div>
 			{active ? (
-				<>
-					<Modal
-						isOpen
-						onClose={close}
-						aria-label={active.name}
-						footer={
-							<div style={metaRow}>
-								<p style={caption}>{active.name}</p>
-								{price !== undefined ? (
-									<span style={caption}>${price}</span>
-								) : null}
-								{active.images.length > 1 ? (
-									<span style={counter}>
-										{index + 1} / {active.images.length}
-									</span>
-								) : null}
-							</div>
-						}
-					>
-						{active.images.length > 1 ? (
-							<button
-								style={navBtn('left')}
-								onClick={() => step(-1)}
-								aria-label='Previous photo'
-							>
-								‹
-							</button>
-						) : null}
-						<div style={lightboxImage} onClick={() => setZoomed(true)}>
-							<Image
-								src={active.images[index]}
-								alt={`${active.name} — photo ${index + 1}`}
-								fill
-								sizes='(max-width: 768px) 90vw, 80vw'
-								style={{objectFit: 'contain'}}
-							/>
+				<Modal
+					isOpen
+					onClose={close}
+					aria-label={active.name}
+					footer={
+						<div style={metaRow}>
+							<p style={caption}>{active.name}</p>
+							{price !== undefined ? (
+								<span style={caption}>${price}</span>
+							) : null}
+							{active.images.length > 1 ? (
+								<span style={counter}>
+									{index + 1} / {active.images.length}
+								</span>
+							) : null}
 						</div>
-						{active.images.length > 1 ? (
-							<button
-								style={navBtn('right')}
-								onClick={() => step(1)}
-								aria-label='Next photo'
-							>
-								›
-							</button>
-						) : null}
-					</Modal>
-					<ImageViewer
-						isOpen={zoomed}
-						src={active.images[index]}
-						alt={`${active.name} (zoomed)`}
-						onClose={() => setZoomed(false)}
-					/>
-				</>
+					}
+				>
+					{active.images.length > 1 ? (
+						<button
+							style={navBtn('left')}
+							onClick={() => step(-1)}
+							aria-label='Previous photo'
+						>
+							‹
+						</button>
+					) : null}
+					<div style={lightboxImage}>
+						<Image
+							src={active.images[index]}
+							alt={`${active.name} — photo ${index + 1}`}
+							fill
+							sizes='(max-width: 768px) 90vw, 80vw'
+							style={{objectFit: 'contain'}}
+						/>
+					</div>
+					{active.images.length > 1 ? (
+						<button
+							style={navBtn('right')}
+							onClick={() => step(1)}
+							aria-label='Next photo'
+						>
+							›
+						</button>
+					) : null}
+				</Modal>
 			) : null}
 		</>
 	);

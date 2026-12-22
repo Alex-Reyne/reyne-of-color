@@ -1,18 +1,11 @@
 'use client';
 
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {KeyboardEvent, ReactNode} from 'react';
-import Image from 'next/image';
-import {createPortal} from 'react-dom';
-import {
-	Card,
-	ChevronLeft,
-	ChevronRight,
-	Modal,
-	SectionHead,
-} from '@/components/ui';
+import {Card, GalleryLightbox, SectionHead} from '@/components/ui';
 import type {
 	FeaturedPieceContent,
+	GalleryCategoryContent,
 	GalleryItemContent,
 	SelectedWorkContent,
 	ShowcaseCardContent,
@@ -101,32 +94,69 @@ export interface SelectedWorkProps {
 	content?: Partial<SelectedWorkContent> | null;
 	/** Resolved gallery pieces, matched by name when a card is opened. */
 	galleryItems?: GalleryItemContent[];
+	/** Gallery categories, so the lightbox can label a set's tag and price. */
+	galleryCategories?: GalleryCategoryContent[];
 }
 
 /**
  * Landing band 2 — three recent pieces plus a full-width feature.
  *
- * Each card opens the matching gallery set in the shared `Modal` lightbox
- * rather than navigating away, so the band stays a self-contained sampler.
- * Copy and cards come from Sanity; each field falls back to the shipped default.
+ * Each card opens the matching gallery set in the shared `GalleryLightbox`
+ * rather than navigating away, so the band stays a self-contained sampler. The
+ * lightbox's set navigation steps through the pieces this band shows. Copy and
+ * cards come from Sanity; each field falls back to the shipped default.
  */
-export function SelectedWork({content, galleryItems = []}: SelectedWorkProps) {
+export function SelectedWork({
+	content,
+	galleryItems = [],
+	galleryCategories = [],
+}: SelectedWorkProps) {
 	const cards = content?.cards?.length ? content.cards : DEFAULT_CARDS;
 	const featured = content?.featuredPiece ?? DEFAULT_FEATURED;
 
 	const [modalSet, setModalSet] = useState<ImageSet | null>(null);
 	const [imageIndex, setImageIndex] = useState(0);
-	// Portals need a live DOM node, so the dialog waits for the client mount.
-	const [mounted, setMounted] = useState(false);
+
+	// The band's own sets, in card order then the feature — deduped and resolved
+	// against the gallery, so set navigation steps through what this band shows.
+	const bandSets = useMemo(() => {
+		const names = [...cards.map(c => c.gallerySetName), featured.gallerySetName];
+		const seen = new Set<string>();
+		return names
+			.map(name => {
+				if (seen.has(name)) return undefined;
+				seen.add(name);
+				return galleryItems.find(s => s.name === name);
+			})
+			.filter((set): set is ImageSet => Boolean(set));
+	}, [cards, featured, galleryItems]);
+
+	// Position of the open set inside the band's list
+	const modalSetPos = useMemo(
+		() => (modalSet ? bandSets.indexOf(modalSet) : -1),
+		[modalSet, bandSets],
+	);
+
+	// Resolve a piece's price: explicit override, else the highest category default.
+	const getPrice = useCallback(
+		(set: ImageSet) => {
+			if (set.price !== undefined) return set.price;
+			const defaults = set.categories
+				.map(key => galleryCategories.find(c => c.key === key)?.price)
+				.filter((price): price is number => price !== undefined);
+			return defaults.length ? Math.max(...defaults) : undefined;
+		},
+		[galleryCategories],
+	);
 
 	const openSet = useCallback(
 		(name: string) => {
-			const set = galleryItems.find(s => s.name === name);
+			const set = bandSets.find(s => s.name === name);
 			if (!set) return;
 			setModalSet(set);
 			setImageIndex(0);
 		},
-		[galleryItems],
+		[bandSets],
 	);
 
 	const closeModal = useCallback(() => setModalSet(null), []);
@@ -143,9 +173,19 @@ export function SelectedWork({content, galleryItems = []}: SelectedWorkProps) {
 		setImageIndex(i => (i + 1) % len);
 	}, [modalSet]);
 
-	useEffect(() => setMounted(true), []);
+	const goToPrevSet = useCallback(() => {
+		if (bandSets.length === 0) return;
+		const prevPos = (modalSetPos - 1 + bandSets.length) % bandSets.length;
+		openSet(bandSets[prevPos].name);
+	}, [modalSetPos, bandSets, openSet]);
 
-	// ← / → walk the open set's photos. Closing is the Modal's concern.
+	const goToNextSet = useCallback(() => {
+		if (bandSets.length === 0) return;
+		const nextPos = (modalSetPos + 1) % bandSets.length;
+		openSet(bandSets[nextPos].name);
+	}, [modalSetPos, bandSets, openSet]);
+
+	// ← / → walk the open set's photos. Closing is the lightbox's concern.
 	useEffect(() => {
 		if (!modalSet) return;
 		const onKey = (e: globalThis.KeyboardEvent) => {
@@ -206,60 +246,31 @@ export function SelectedWork({content, galleryItems = []}: SelectedWorkProps) {
 				/>
 			</WorkTrigger>
 
-			{/* Portal to <body> so the dialog escapes the section's stacking
-			    context and paints above the fixed header. */}
-			{mounted &&
-				modalSet &&
-				createPortal(
-					<Modal
-						isOpen
-						onClose={closeModal}
-						aria-label={modalSet.name}
-						footer={<p className={styles.modalCaption}>{modalSet.name}</p>}
-						thumbnails={
-							modalSet.images.length > 1
-								? {
-										images: modalSet.images,
-										activeIndex: imageIndex,
-										onSelect: setImageIndex,
-										label: `${modalSet.name} images`,
-									}
-								: undefined
-						}
-					>
-						{modalSet.images.length > 1 && (
-							<button
-								type='button'
-								className={`${styles.navBtn} ${styles.navBtnPrev}`}
-								onClick={goToPrevImage}
-								aria-label='Previous photo'
-							>
-								<ChevronLeft size='1.15rem' />
-							</button>
-						)}
-						<div className={styles.modalImageWrapper}>
-							<Image
-								src={modalSet.images[imageIndex]}
-								alt={`${modalSet.name} — photo ${imageIndex + 1}`}
-								fill
-								sizes='(max-width: 768px) 90vw, 80vw'
-								className={styles.modalImage}
-								priority
-							/>
-						</div>
-						{modalSet.images.length > 1 && (
-							<button
-								type='button'
-								className={`${styles.navBtn} ${styles.navBtnNext}`}
-								onClick={goToNextImage}
-								aria-label='Next photo'
-							>
-								<ChevronRight size='1.15rem' />
-							</button>
-						)}
-					</Modal>,
-					document.body,
-				)}
+			{/* Gallery viewer — the lightbox portals itself to <body>, so it
+			    escapes the section's stacking context and paints above the
+			    fixed header. Click a photo to zoom it in place. */}
+			{modalSet && (
+				<GalleryLightbox
+					isOpen
+					onClose={closeModal}
+					images={modalSet.images.map((src, i) => ({
+						src,
+						alt: `${modalSet.name} — photo ${i + 1}`,
+					}))}
+					imageIndex={imageIndex}
+					onPrevImage={goToPrevImage}
+					onNextImage={goToNextImage}
+					index={String(Math.max(modalSetPos, 0) + 1).padStart(2, '0')}
+					tag={galleryCategories.find(c => c.key === modalSet.categories[0])?.label ?? ''}
+					title={modalSet.name}
+					price={getPrice(modalSet) !== undefined ? `$${getPrice(modalSet)}` : undefined}
+					sold={modalSet.sold}
+					setPosition={Math.max(modalSetPos, 0) + 1}
+					setCount={bandSets.length}
+					onPrevSet={goToPrevSet}
+					onNextSet={goToNextSet}
+				/>
+			)}
 		</section>
 	);
 }

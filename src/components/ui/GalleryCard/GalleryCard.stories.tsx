@@ -4,7 +4,6 @@ import Image from 'next/image';
 import type {Meta, StoryObj} from '@storybook/nextjs-vite';
 import {GalleryCard} from './GalleryCard';
 import type {GalleryItem} from './GalleryCard';
-import {ImageViewer} from '../ImageViewer';
 import {Modal} from '../Modal';
 
 /* ─── Sample pieces ──────────────────────────────────────────────────────────
@@ -59,7 +58,6 @@ const lightboxImage: CSSProperties = {
 	position: 'relative',
 	width: 'min(600px, 90vw)',
 	aspectRatio: '1 / 1',
-	cursor: 'zoom-in',
 };
 
 const caption: CSSProperties = {
@@ -101,8 +99,8 @@ const meta = {
 					'piece has sold.',
 					'',
 					'**Clicking.** The tile is a button that reports its whole `item` back —',
-					'the **Lightbox** story wires that up to a `Modal` + `ImageViewer` so the',
-					'press opens the artwork, exactly as the gallery page does.',
+					'each story below wires that up to a `Modal` so the press opens the',
+					'artwork, the way the gallery page does.',
 				].join('\n'),
 			},
 		},
@@ -139,9 +137,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Render-prop harness that opens the pressed tile in a lightbox — the same
- * `Modal` + `ImageViewer` pairing the gallery page uses. Every story below runs
- * through it, so pressing any tile opens the model and clicking the image zooms.
+ * Render-prop harness that opens the pressed tile in a lightbox — a `Modal`
+ * demo of the gallery page's viewer. Every story below runs through it, so
+ * pressing any tile opens the model.
  */
 function CardLightbox({
 	children,
@@ -149,41 +147,29 @@ function CardLightbox({
 	children: (open: (item: GalleryItem) => void) => ReactNode;
 }) {
 	const [active, setActive] = useState<GalleryItem | null>(null);
-	const [zoomed, setZoomed] = useState(false);
 
-	const close = () => {
-		setActive(null);
-		setZoomed(false);
-	};
+	const close = () => setActive(null);
 
 	return (
 		<>
 			{children(setActive)}
 			{active ? (
-				<>
-					<Modal
-						isOpen
-						onClose={close}
-						aria-label={active.name}
-						footer={<p style={caption}>{active.name}</p>}
-					>
-						<div style={lightboxImage} onClick={() => setZoomed(true)}>
-							<Image
-								src={active.images[0]}
-								alt={active.name}
-								fill
-								sizes='(max-width: 768px) 90vw, 80vw'
-								style={{objectFit: 'contain'}}
-							/>
-						</div>
-					</Modal>
-					<ImageViewer
-						isOpen={zoomed}
-						src={active.images[0]}
-						alt={`${active.name} (zoomed)`}
-						onClose={() => setZoomed(false)}
-					/>
-				</>
+				<Modal
+					isOpen
+					onClose={close}
+					aria-label={active.name}
+					footer={<p style={caption}>{active.name}</p>}
+				>
+					<div style={lightboxImage}>
+						<Image
+							src={active.images[0]}
+							alt={active.name}
+							fill
+							sizes='(max-width: 768px) 90vw, 80vw'
+							style={{objectFit: 'contain'}}
+						/>
+					</div>
+				</Modal>
 			) : null}
 		</>
 	);
