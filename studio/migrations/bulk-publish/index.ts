@@ -46,7 +46,8 @@ function readClient(context: MigrationContext) {
 /* ─── migration ─── */
 
 /**
- * Publish every draft document in one pass.
+ * Publish every draft document in one pass — the repo's "publish everything"
+ * entry point (`npm run publish:all`).
  *
  * - Reads every `drafts.**` document in a single query, using
  *   `perspective: 'raw'` so drafts come back whatever the API version's default
@@ -58,15 +59,27 @@ function readClient(context: MigrationContext) {
  * *published* dataset, which never contains drafts, so the drafts are read
  * directly. A document with no changes still gets its draft cleared.
  *
+ * `documentTypes` only shapes the runner's export (also ignored): the query
+ * below is type-agnostic, so drafts of every type publish — including
+ * `studioPage`, `archivePage` and `archivePiece`.
+ *
  * Run (from `studio/`):
  *   npx sanity migration run bulk-publish                 # dry run — preview only
  *   npx sanity migration run bulk-publish --no-dry-run    # execute
+ *   npm run publish:all                                   # the same, in one word
  */
 export default defineMigration({
   title: 'Publish every draft document',
-  // Only shapes the runner's export (which we ignore); the drafts we act on are
-  // whatever the query below returns.
-  documentTypes: ['homepage', 'commissionsPage', 'gallery', 'galleryCategory', 'galleryPiece'],
+  documentTypes: [
+    'homepage',
+    'commissionsPage',
+    'studioPage',
+    'archivePage',
+    'archivePiece',
+    'gallery',
+    'galleryCategory',
+    'galleryPiece',
+  ],
   async *migrate(_documents, context) {
     const client = readClient(context)
     const drafts = await client.fetch<DraftDocument[]>(`*[_id in path("drafts.**")]`, {}, {
