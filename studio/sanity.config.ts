@@ -30,6 +30,10 @@ export default defineConfig({
               .id('commissionsPage')
               .child(S.document().schemaType('commissionsPage').documentId('commissionsPage')),
             S.listItem()
+              .title('Studio Page')
+              .id('studioPage')
+              .child(S.document().schemaType('studioPage').documentId('studioPage')),
+            S.listItem()
               .title('Gallery')
               .id('gallery')
               .child(S.document().schemaType('gallery').documentId('gallery')),
@@ -43,7 +47,7 @@ export default defineConfig({
               const id = item.getId()
               return (
                 id === undefined ||
-                !['homepage', 'commissionsPage', 'gallery', 'galleryCategory'].includes(id)
+                !['homepage', 'commissionsPage', 'studioPage', 'gallery', 'galleryCategory'].includes(id)
               )
             }),
           ]),

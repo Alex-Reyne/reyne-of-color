@@ -66,15 +66,9 @@ export function GalleryHeader() {
 					Home
 				</Link>
 				<span className={styles.linkDot}>·</span>
-				{/* Not built yet — disabled, with the shared under-construction hint. */}
-				<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
-					<span
-						className={`${styles.link} ${styles.linkDisabled}`}
-						aria-disabled='true'
-					>
-						Ledger
-					</span>
-				</Tooltip>
+				<Link href='/studio' className={styles.link}>
+					Studio
+				</Link>
 				<span className={styles.linkDot}>·</span>
 				<Link
 					href='/gallery'

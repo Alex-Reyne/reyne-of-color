@@ -175,6 +175,73 @@ export interface CommissionsPageContent {
 	ctaChecklist: ChecklistItemContent[];
 }
 
+/* ─── studio page ─── */
+
+/** Icon keys the Studio approach pillars map to UI icons. */
+export type StudioPillarIcon = 'paintbrush' | 'flame' | 'shield';
+
+/** One card in the Studio story's focus row (Display & Contest / Small Batches). */
+export interface StudioFocusCardContent {
+	title: string;
+	label: string;
+	description: string;
+}
+
+/** One pillar in the Studio approach strip. */
+export interface StudioPillarContent {
+	icon?: StudioPillarIcon;
+	title: string;
+	description: string;
+}
+
+/** One card in the Studio competition showcase — a featured or showcase-row card. */
+export interface StudioShowcaseCardContent {
+	/** Resolved CDN URL for the card artwork, or `null` when none is uploaded. */
+	imageUrl: string | null;
+	alt: string;
+	badgeLabel: string;
+	/** Optional right-aligned label (featured cards only). */
+	label?: string;
+	title: string;
+	description: string;
+}
+
+/**
+ * Everything the Studio page needs, resolved from Sanity.
+ *
+ * The page owns a designed default for every field, so each value is nullable
+ * and each list may be empty — the page falls back rather than rendering blank.
+ * Headline pairs split the leading text (`…Title`) from its italic accent tail
+ * (`…TitleAccent`).
+ */
+export interface StudioPageContent {
+	heroBackgroundUrl: string | null;
+	heroEyebrow: string | null;
+	heroTitle: string | null;
+	heroTitleAccent: string | null;
+	heroCopy: string | null;
+
+	painterEyebrow: string | null;
+	painterName: string | null;
+	painterPortraitUrl: string | null;
+	painterPortraitAlt: string | null;
+	storyQuote: string | null;
+	storyParagraphs: string[];
+	focusCards: StudioFocusCardContent[];
+
+	approachEyebrow: string | null;
+	approachTitle: string | null;
+	approachTitleAccent: string | null;
+	approachPillars: StudioPillarContent[];
+
+	competitionEyebrow: string | null;
+	competitionTitle: string | null;
+	competitionTitleAccent: string | null;
+	competitionCta: CtaContent | null;
+	competitionFeatured: StudioShowcaseCardContent[];
+	competitionShowcase: StudioShowcaseCardContent[];
+}
+
 /* ─── gallery ─── */
 
 /**

@@ -18,7 +18,7 @@ export const CONTACT_EMAIL = 'creativereyne@gmail.com';
  */
 export const NAV_ITEMS = [
 	{href: '/', label: 'Home', disabled: false},
-	{href: '/ledger', label: 'Ledger', disabled: true},
+	{href: '/studio', label: 'Studio', disabled: false},
 	{href: '/gallery', label: 'Gallery', disabled: false},
 	{href: '/commissions', label: 'Commissions', disabled: false},
 	{href: '/vault', label: 'Vault', disabled: true},
