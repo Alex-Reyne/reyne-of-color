@@ -114,6 +114,67 @@ export interface HomepageContent {
 	sections: PageBuilderBlock[];
 }
 
+/* ─── commissions page ─── */
+
+/** One starting-price card in the Commissions pricing grid. */
+export interface PricingTierContent {
+	tier: string;
+	price: string;
+	detail: string;
+}
+
+/** One node in the Commissions process timeline. */
+export interface ProcessStepContent {
+	step: string;
+	title: string;
+	copy: string;
+}
+
+/** One bullet in the Commissions request checklist — a bold label plus its detail. */
+export interface ChecklistItemContent {
+	label: string;
+	detail: string;
+}
+
+/**
+ * Everything the commissions page needs, resolved from Sanity.
+ *
+ * The page owns a designed default for every field, so each value is nullable
+ * and each list may be empty — the page falls back rather than rendering blank.
+ */
+export interface CommissionsPageContent {
+	heroBackgroundUrl: string | null;
+	heroEyebrow: string | null;
+	heroTitle: string | null;
+	heroCopy: string | null;
+	heroPrimaryCta: CtaContent | null;
+	heroSecondaryCta: CtaContent | null;
+
+	pricingEyebrow: string | null;
+	pricingTitle: string | null;
+	pricingCopy: string | null;
+	pricingTiers: PricingTierContent[];
+	pricingNote: string | null;
+
+	scopeEyebrow: string | null;
+	scopeTitle: string | null;
+	scopeCopy: string | null;
+	scopeAccepted: string[];
+	scopeDeclined: string[];
+
+	processEyebrow: string | null;
+	processTitle: string | null;
+	processCopy: string | null;
+	processSteps: ProcessStepContent[];
+
+	ctaTitle: string | null;
+	ctaCopy: string | null;
+	ctaPrimary: CtaContent | null;
+	ctaSecondary: CtaContent | null;
+	ctaChecklistLabel: string | null;
+	ctaChecklist: ChecklistItemContent[];
+}
+
 /* ─── gallery ─── */
 
 /**

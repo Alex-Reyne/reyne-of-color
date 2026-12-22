@@ -66,7 +66,7 @@ export default defineMigration({
   title: 'Publish every draft document',
   // Only shapes the runner's export (which we ignore); the drafts we act on are
   // whatever the query below returns.
-  documentTypes: ['homepage', 'gallery', 'galleryCategory', 'galleryPiece'],
+  documentTypes: ['homepage', 'commissionsPage', 'gallery', 'galleryCategory', 'galleryPiece'],
   async *migrate(_documents, context) {
     const client = readClient(context)
     const drafts = await client.fetch<DraftDocument[]>(`*[_id in path("drafts.**")]`, {}, {
