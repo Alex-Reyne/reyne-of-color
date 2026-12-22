@@ -75,7 +75,11 @@ export default async function LandingPage() {
 					}
 				/>
 
-				<PageBuilder blocks={blocks} galleryItems={gallery.items} />
+				<PageBuilder
+					blocks={blocks}
+					galleryItems={gallery.items}
+					galleryCategories={gallery.categories}
+				/>
 			</main>
 
 			<Footer />

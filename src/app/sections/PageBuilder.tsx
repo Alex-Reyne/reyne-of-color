@@ -1,5 +1,9 @@
 import {ButtonLink, Card, Notification, SectionHead} from '@/components/ui';
-import type {GalleryItemContent, PageBuilderBlock} from '@/lib/sanity/types';
+import type {
+	GalleryCategoryContent,
+	GalleryItemContent,
+	PageBuilderBlock,
+} from '@/lib/sanity/types';
 import {Commissions, TIER_ICONS} from './Commissions';
 import {SelectedWork} from './SelectedWork';
 import styles from './PageBuilder.module.css';
@@ -9,6 +13,8 @@ export interface PageBuilderProps {
 	blocks?: PageBuilderBlock[] | null;
 	/** Resolved gallery pieces, so the Selected Work band can open a set lightbox. */
 	galleryItems?: GalleryItemContent[];
+	/** Gallery categories, so the band's lightbox can label a set's tag. */
+	galleryCategories?: GalleryCategoryContent[];
 }
 
 /**
@@ -19,7 +25,7 @@ export interface PageBuilderProps {
  * cards — are placed here in the shared site rhythm. Dragging a block in the
  * Studio reorders this list; switching one off drops it.
  */
-export function PageBuilder({blocks, galleryItems}: PageBuilderProps) {
+export function PageBuilder({blocks, galleryItems, galleryCategories}: PageBuilderProps) {
 	if (!blocks?.length) return null;
 
 	return (
@@ -34,6 +40,7 @@ export function PageBuilder({blocks, galleryItems}: PageBuilderProps) {
 								key={block._key}
 								content={block}
 								galleryItems={galleryItems}
+								galleryCategories={galleryCategories}
 							/>
 						);
 
