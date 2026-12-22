@@ -15,6 +15,8 @@ import {pricingTier} from './pricingTier'
 import {processStep} from './processStep'
 import {selectedWork} from './selectedWork'
 import {serviceTier} from './serviceTier'
+import {studioShowcaseCard} from './showcaseCard'
+import {studioPage} from './studioPage'
 
 /**
  * Document and object types registered with the Studio. Bands and page-builder
@@ -24,6 +26,7 @@ import {serviceTier} from './serviceTier'
 export const schemaTypes = [
   homepage,
   commissionsPage,
+  studioPage,
   gallery,
   galleryCategory,
   galleryPiece,
@@ -35,6 +38,7 @@ export const schemaTypes = [
   notificationBlock,
   featureCards,
   serviceTier,
+  studioShowcaseCard,
   ctaLink,
   pricingTier,
   processStep,

@@ -5,7 +5,7 @@ description: Generate a ready-to-paste conventional commit message and a markdow
 
 # Commit Message + PR Description
 
-Read the staged changes, then emit **one** conventional commit message and **one** markdown PR description. Output both as fenced code blocks so they can be copy/pasted. Do not commit, stage, or push anything — the user copies the text themselves.
+Read the staged changes, then emit **one** conventional commit message, **one** markdown PR description, and **one** ready-to-run `git commit` command. Output all three as fenced code blocks so they can be copy/pasted. **Never execute the commit, stage anything, or push** — the user runs the command themselves.
 
 ## 1. Read the staged changes
 
@@ -70,11 +70,24 @@ Use exactly this markdown structure (fill in real content — never leave the an
 
 Group "What's Included" bullets by area, top-to-bottom in importance. Reference new UI primitives by name, new Sanity schema/types by name, and pages by route.
 
-## 5. Output
+## 5. Commit command
 
-Present the two fenced blocks in this order, each preceded by a one-line heading:
+Emit a ready-to-run commit command using a heredoc so the subject and body stay intact. **Do not run it** — output it for the user to paste:
 
-1. `### Commit message` — a `bash` block containing the full message (so it can be pasted into `git commit`).
+```bash
+git commit -F - <<'EOF'
+<full commit message — subject line, blank line, then body bullets>
+EOF
+```
+
+Note that it must be run from the repo root after `git add`. Never push.
+
+## 6. Output
+
+Present the three fenced blocks in this order, each preceded by a one-line heading:
+
+1. `### Commit message` — a `bash` block containing the full message.
 2. `### PR description` — a `markdown` block containing the description body only.
+3. `### Commit command` — a `bash` block containing the ready-to-run `git commit -F - <<'EOF' … EOF` command.
 
 Skip narration between blocks; the user wants to copy/paste fast. End with at most one short question (e.g. confirm the inferred type/scope).
