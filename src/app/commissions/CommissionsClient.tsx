@@ -32,7 +32,6 @@ const HERO_FALLBACK = {
 	copy: 'Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.',
 	primaryCtaLabel: 'Start Your Request',
 	secondaryCtaLabel: 'Jump to Rates',
-	secondaryCtaHref: '#starting-prices',
 };
 
 /** Starting prices per tier — the note below qualifies them. */
@@ -132,10 +131,16 @@ export interface CommissionsClientProps {
  * `content`, so a half-filled document still renders the shipped copy.
  */
 export function CommissionsClient({content}: CommissionsClientProps) {
-	// Hero CTA jumps to the intake section at the foot of the page — that is
-	// where the brief is actually sent, so it does not copy the address.
+	// Hero primary CTA jumps to the intake section at the foot of the page — that
+	// is where the brief is actually sent, so it does not copy the address.
 	const scrollToRequest = useCallback(() => {
 		document.getElementById('request')?.scrollIntoView({behavior: 'smooth'});
+	}, []);
+
+	// Hero secondary CTA eases down to the pricing grid the same way the primary
+	// eases to the request box.
+	const scrollToRates = useCallback(() => {
+		document.getElementById('starting-prices')?.scrollIntoView({behavior: 'smooth'});
 	}, []);
 
 	const pricingTiers = content?.pricingTiers?.length ? content.pricingTiers : DEFAULT_PRICING;
@@ -176,13 +181,15 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 									{heroPrimaryCta?.label ?? HERO_FALLBACK.primaryCtaLabel}
 								</Button>
 							)}
-							<ButtonLink
-								href={heroSecondaryCta?.href ?? HERO_FALLBACK.secondaryCtaHref}
-								variant='secondary'
-								size='lg'
-							>
-								{heroSecondaryCta?.label ?? HERO_FALLBACK.secondaryCtaLabel}
-							</ButtonLink>
+							{heroSecondaryCta?.href ? (
+								<ButtonLink href={heroSecondaryCta.href} variant='secondary' size='lg'>
+									{heroSecondaryCta.label}
+								</ButtonLink>
+							) : (
+								<Button type='button' variant='secondary' size='lg' onClick={scrollToRates}>
+									{heroSecondaryCta?.label ?? HERO_FALLBACK.secondaryCtaLabel}
+								</Button>
+							)}
 						</>
 					}
 				/>

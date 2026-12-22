@@ -34,7 +34,8 @@ export default defineMigration({
         'Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.',
       // No href → keeps the page's scroll-to-request behaviour.
       heroPrimaryCta: {label: 'Start Your Request'},
-      heroSecondaryCta: {label: 'Jump to Rates', href: '#starting-prices'},
+      // No href → keeps the page's smooth-scroll-to-rates behaviour.
+      heroSecondaryCta: {label: 'Jump to Rates'},
 
       /* ─── Pricing ─── */
       pricingEyebrow: 'Investment',
