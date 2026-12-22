@@ -2,12 +2,17 @@ import {ctaButton} from './blocks/ctaButton'
 import {featureCards} from './blocks/featureCards'
 import {notificationBlock} from './blocks/notificationBlock'
 import {sectionHead} from './blocks/sectionHead'
+import {checklistItem} from './checklistItem'
 import {commissions} from './commissions'
+import {commissionsPage} from './commissionsPage'
+import {ctaLink} from './ctaLink'
 import {gallery} from './gallery'
 import {galleryCategory} from './galleryCategory'
 import {galleryPiece} from './galleryPiece'
 import {homepage} from './homepage'
 import {pageBuilder} from './pageBuilder'
+import {pricingTier} from './pricingTier'
+import {processStep} from './processStep'
 import {selectedWork} from './selectedWork'
 import {serviceTier} from './serviceTier'
 
@@ -18,6 +23,7 @@ import {serviceTier} from './serviceTier'
  */
 export const schemaTypes = [
   homepage,
+  commissionsPage,
   gallery,
   galleryCategory,
   galleryPiece,
@@ -29,4 +35,8 @@ export const schemaTypes = [
   notificationBlock,
   featureCards,
   serviceTier,
+  ctaLink,
+  pricingTier,
+  processStep,
+  checklistItem,
 ]

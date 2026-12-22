@@ -24,6 +24,18 @@ The client reads with `perspective: 'drafts'` when the token is present and `NOD
 | `types.ts` | **Dependency-free** content shapes — safe to `import type` from client components |
 | `<page>.ts` | One file per page: `defineQuery` GROQ string + `Content` type + typed `getPage()` async fetch |
 
+## Page Singletons
+
+Each page-level document is a singleton — wired in `sanity.config.ts` so it opens the one document directly, with no create/list flow:
+
+| Document | Route | Fetcher | Renderer |
+|---|---|---|---|
+| `homepage` | `/` | `src/lib/sanity/homepage.ts` | `src/app/page.tsx` + `src/app/sections/` |
+| `commissionsPage` | `/commissions` | `src/lib/sanity/commissionsPage.ts` | `src/app/commissions/` |
+| `gallery` | `/gallery` | `src/lib/sanity/gallery.ts` | `src/app/gallery/` |
+
+Every field is optional: the page (or its client view) owns a designed default per field, so an unseeded or half-filled document still renders the shipped page. To fill a page's document with the shipped copy, run its seed migration (see **Adding a New Page Singleton**).
+
 ## Page-Builder Renderer (`src/app/sections/PageBuilder.tsx`)
 
 - **Server Component** that switches on `block._type`.
@@ -47,6 +59,17 @@ The client reads with `perspective: 'drafts'` when the token is present and `NOD
 ## Adding a New Composite Band
 
 Same as an atomic block, **plus** create the band component in `src/app/sections/` (`.tsx` + `.module.css`), export it and its props from `src/app/sections/index.ts`, and accept an optional `content` prop with per-field defaults.
+
+## Adding a New Page Singleton
+
+1. Create `studio/schemaTypes/<name>.ts` with `defineType({name, title, type: 'document', fields: […]})` — group the fields if the form is long.
+2. Register the export in `studio/schemaTypes/index.ts`.
+3. Wire it in `sanity.config.ts`: add an `S.listItem().child(S.document().schemaType('<name>').documentId('<name>'))` entry and add `<name>` to the `documentTypeListItems()` filter.
+4. Add the content interface to `src/lib/sanity/types.ts` (dependency-free).
+5. Create `src/lib/sanity/<name>.ts` — the `defineQuery` GROQ string + typed `get<Name>()` fetch (copy `homepage.ts` for the ISR / `no-store` split).
+6. Render it: a Server Component page that fetches and passes content down; keep any interactivity in a co-located `'use client'` view (as `/gallery` and `/commissions` do). Own a designed default per field.
+7. Optionally seed it with a migration — see `studio/migrations/seed-commissions-page/`.
+8. Validate: `cd studio && npx sanity@latest schemas validate`.
 
 ## Images
 
@@ -73,6 +96,7 @@ cd studio
 npm run dev                                                  # Local Studio (3333)
 npx sanity@latest schemas validate                           # Validate schema (expect 0 errors)
 npx sanity@latest documents create <file.json> [--replace]   # Seed / migrate docs
+npx sanity migration run <name> [--no-dry-run]               # Run a scripted migration / seed
 npx sanity@latest tokens create --role viewer --expires-at … # Mint preview token
 npx sanity cors add https://… --credentials                  # Add production CORS origin
 npx sanity manage                                            # Project dashboard

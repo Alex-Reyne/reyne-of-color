@@ -13,10 +13,10 @@ export default defineConfig({
 
   plugins: [
     structureTool({
-      // Homepage and Gallery are singletons: they open the one document
-      // directly, with no create/list flow, so there is never a second copy to
-      // pick from. Gallery categories get a drag-and-drop orderable list so the
-      // chip order is set by dragging rather than a manual number.
+      // Homepage, Commissions Page and Gallery are singletons: they open the one
+      // document directly, with no create/list flow, so there is never a second
+      // copy to pick from. Gallery categories get a drag-and-drop orderable list
+      // so the chip order is set by dragging rather than a manual number.
       structure: (S, context) =>
         S.list()
           .title('Content')
@@ -25,6 +25,10 @@ export default defineConfig({
               .title('Homepage')
               .id('homepage')
               .child(S.document().schemaType('homepage').documentId('homepage')),
+            S.listItem()
+              .title('Commissions Page')
+              .id('commissionsPage')
+              .child(S.document().schemaType('commissionsPage').documentId('commissionsPage')),
             S.listItem()
               .title('Gallery')
               .id('gallery')
@@ -37,7 +41,10 @@ export default defineConfig({
             }),
             ...S.documentTypeListItems().filter(item => {
               const id = item.getId()
-              return id === undefined || !['homepage', 'gallery', 'galleryCategory'].includes(id)
+              return (
+                id === undefined ||
+                !['homepage', 'commissionsPage', 'gallery', 'galleryCategory'].includes(id)
+              )
             }),
           ]),
     }),
