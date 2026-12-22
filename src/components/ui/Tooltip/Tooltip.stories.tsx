@@ -109,7 +109,7 @@ const meta = {
 	args: {
 		label: UNDER_CONSTRUCTION,
 		placement: 'bottom',
-		children: 'Vault',
+		children: 'Ledger',
 	},
 } satisfies Meta<typeof Tooltip>;
 
@@ -129,7 +129,7 @@ export const Default: Story = {
 		docs: {
 			description: {
 				story:
-					'The rail link is muted and does not navigate; the hint explains why. Hover the label to reveal it. The same treatment wraps `/ledger` and `/vault` in the header and the two page rails.',
+					'The rail link is muted and does not navigate; the hint explains why. Hover the label to reveal it. The same treatment wraps `/ledger` in the header and the two page rails.',
 			},
 		},
 	},

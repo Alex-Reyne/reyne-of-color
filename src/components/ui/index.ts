@@ -7,6 +7,7 @@ export * from './BackToTop';
 export * from './Badge';
 export * from './Button';
 export * from './Card';
+export * from './CaseStudyModal';
 export * from './Clipboard';
 export * from './ContentBox';
 export * from './FilterChips';

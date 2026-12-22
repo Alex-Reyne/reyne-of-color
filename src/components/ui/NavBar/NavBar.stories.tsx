@@ -139,7 +139,7 @@ export const LongRail: Story = {
 			{href: '/gallery', label: 'Gallery'},
 			{href: '/commissions', label: 'Commissions'},
 			{href: '/ledger', label: 'Ledger', disabled: true},
-			{href: '/vault', label: 'Vault', disabled: true},
+			{href: '/archive', label: 'Archive'},
 			{href: '/about', label: 'About'},
 			{href: '/contact', label: 'Contact'},
 		],

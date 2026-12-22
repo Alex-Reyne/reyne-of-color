@@ -38,7 +38,7 @@ const meta = {
 					'',
 					'| Prop | Values | Notes |',
 					'| --- | --- | --- |',
-					'| `variant` | `default` · `price` · `sold` | quiet hairline · salmon tag · oxblood stamp |',
+					'| `variant` | `default` · `status` · `price` · `sold` | quiet hairline · raised status pill · salmon tag · oxblood stamp |',
 					'| `struck` | boolean | line-through + dim (a price on a sold piece) |',
 					'',
 					'**Sold prices.** Pass `struck` alongside `variant="price"` once a piece',
@@ -51,7 +51,7 @@ const meta = {
 	argTypes: {
 		variant: {
 			control: 'inline-radio',
-			options: ['default', 'price', 'sold'],
+			options: ['default', 'status', 'price', 'sold'],
 			description: 'Pill treatment.',
 			table: {category: 'Appearance', defaultValue: {summary: 'default'}},
 		},
@@ -95,6 +95,9 @@ export const Variants: Story = {
 			<Badge {...args} variant='default'>
 				Draft
 			</Badge>
+			<Badge {...args} variant='status'>
+				Competition Entry
+			</Badge>
 			<Badge {...args} variant='price'>
 				$150
 			</Badge>
@@ -107,7 +110,20 @@ export const Variants: Story = {
 		docs: {
 			description: {
 				story:
-					'`default` is the quiet hairline, `price` the salmon tag, `sold` the uppercase oxblood stamp.',
+					'`default` is the quiet hairline, `status` the raised category pill, `price` the salmon tag, `sold` the uppercase oxblood stamp.',
+			},
+		},
+	},
+};
+
+/** The raised status pill — a category label sitting over artwork. */
+export const Status: Story = {
+	args: {variant: 'status', children: 'Spooky Spectacular · 2025'},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The `status` variant carries its own raised surface and strong hairline so it stays legible over an image — the archive grid uses it for a piece’s category badge.',
 			},
 		},
 	},

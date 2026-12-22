@@ -21,5 +21,5 @@ export const NAV_ITEMS = [
 	{href: '/studio', label: 'Studio', disabled: false},
 	{href: '/gallery', label: 'Gallery', disabled: false},
 	{href: '/commissions', label: 'Commissions', disabled: false},
-	{href: '/vault', label: 'Vault', disabled: true},
+	{href: '/archive', label: 'Archive', disabled: false},
 ] as const;

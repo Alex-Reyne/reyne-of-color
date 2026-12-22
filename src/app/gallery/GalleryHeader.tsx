@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import {Clipboard, Tooltip, UNDER_CONSTRUCTION_NOTE} from '@/components/ui';
+import {Clipboard} from '@/components/ui';
 import {CONTACT_EMAIL} from '@/lib/site';
 import styles from './page.module.css';
 
@@ -82,15 +82,9 @@ export function GalleryHeader() {
 					Commissions
 				</Link>
 				<span className={styles.linkDot}>·</span>
-				{/* Not built yet — disabled, with the shared under-construction hint. */}
-				<Tooltip label={UNDER_CONSTRUCTION_NOTE}>
-					<span
-						className={`${styles.link} ${styles.linkDisabled}`}
-						aria-disabled='true'
-					>
-						Vault
-					</span>
-				</Tooltip>
+				<Link href='/archive' className={styles.link}>
+					Archive
+				</Link>
 			</nav>
 		</header>
 	);
