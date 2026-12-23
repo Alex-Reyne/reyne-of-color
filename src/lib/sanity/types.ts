@@ -25,10 +25,15 @@ export interface ShowcaseCardContent {
 /** The full-width featured piece beneath the showcase row. */
 export interface FeaturedPieceContent {
 	title: string;
+	/** Eyebrow above the title, e.g. `Featured Build · Archive`. */
+	meta?: string;
 	description?: string;
 	imageUrl: string;
 	alt: string;
 	gallerySetName: string;
+	/** Underlined link at the foot of the card. */
+	actionLabel?: string;
+	actionHref?: string;
 }
 
 /** Content for the Selected Work band. */
@@ -36,6 +41,9 @@ export interface SelectedWorkContent {
 	eyebrow: string;
 	headline: string;
 	intro: string;
+	/** Link beside the headline — through to the gallery. */
+	ctaLabel: string;
+	ctaHref: string;
 	cards: ShowcaseCardContent[];
 	featuredPiece: FeaturedPieceContent;
 }
@@ -57,9 +65,36 @@ export interface CommissionsContent {
 	headline: string;
 	intro: string;
 	serviceTiers: ServiceTierContent[];
-	pricingNote: string;
+	/** "See Pricing & Details" link beside the headline. */
+	headCta?: CtaContent;
+	scopeLabel: string;
 	scopeNote: string;
+	scopeFootnote: string;
 	ctaLabel: string;
+	closingTitle: string;
+	closingCopy: string;
+	closingPrimary?: CtaContent;
+	closingSecondary?: CtaContent;
+}
+
+/** Icon keys the Competition Record band maps to UI icons. */
+export type AwardIcon = 'crown' | 'crest' | 'sparkles' | 'gem';
+
+/** One award card in the Competition Record strip. */
+export interface AwardItemContent {
+	icon?: AwardIcon;
+	label: string;
+	title: string;
+	copy: string;
+}
+
+/** Content for the Competition Record band. */
+export interface CompetitionRecordContent {
+	eyebrow: string;
+	headline: string;
+	ctaLabel: string;
+	ctaHref: string;
+	awards: AwardItemContent[];
 }
 
 /* ─── page-builder block content ─── */
@@ -97,6 +132,7 @@ export interface FeatureCardsBlockContent {
 export type PageBuilderBlock =
 	| ({_key: string; _type: 'selectedWork'; enabled?: boolean} & Partial<SelectedWorkContent>)
 	| ({_key: string; _type: 'commissions'; enabled?: boolean} & Partial<CommissionsContent>)
+	| ({_key: string; _type: 'competitionRecord'; enabled?: boolean} & Partial<CompetitionRecordContent>)
 	| ({_key: string; _type: 'sectionHead'; enabled?: boolean} & SectionHeadBlockContent)
 	| ({_key: string; _type: 'ctaButton'; enabled?: boolean} & CtaBlockContent)
 	| ({_key: string; _type: 'notificationBlock'; enabled?: boolean} & NotificationBlockContent)
@@ -105,6 +141,7 @@ export type PageBuilderBlock =
 /** Everything the landing page needs, resolved from Sanity. */
 export interface HomepageContent {
 	heroBackgroundUrl: string | null;
+	heroEyebrow: string | null;
 	heroTitle: string | null;
 	heroTitleLine2: string | null;
 	heroCopy: string | null;
@@ -116,9 +153,13 @@ export interface HomepageContent {
 
 /* ─── commissions page ─── */
 
+/** Icon keys the Commissions pricing grid maps to UI icons. */
+export type PricingTierIcon = 'dice' | 'gem' | 'brush';
+
 /** One starting-price card in the Commissions pricing grid. */
 export interface PricingTierContent {
 	tier: string;
+	icon?: PricingTierIcon;
 	price: string;
 	detail: string;
 }
@@ -146,6 +187,8 @@ export interface CommissionsPageContent {
 	heroBackgroundUrl: string | null;
 	heroEyebrow: string | null;
 	heroTitle: string | null;
+	/** Italic salmon tail rendered inline after `heroTitle`. */
+	heroTitleAccent: string | null;
 	heroCopy: string | null;
 	heroPrimaryCta: CtaContent | null;
 	heroSecondaryCta: CtaContent | null;
@@ -240,6 +283,12 @@ export interface StudioPageContent {
 	competitionCta: CtaContent | null;
 	competitionFeatured: StudioShowcaseCardContent[];
 	competitionShowcase: StudioShowcaseCardContent[];
+
+	ctaEyebrow: string | null;
+	ctaTitle: string | null;
+	ctaCopy: string | null;
+	ctaPrimary: CtaContent | null;
+	ctaSecondary: CtaContent | null;
 }
 
 /* ─── gallery ─── */
@@ -255,6 +304,9 @@ export interface GalleryCategoryContent {
 	/** Default price for pieces in this category (in CAD). */
 	price?: number;
 }
+
+/** A piece's availability state, rendered as the card's corner stamp. */
+export type GalleryItemStatus = 'available' | 'sold' | 'medalists';
 
 /**
  * One gallery piece in its resolved form. `id` is derived at transform time
@@ -272,6 +324,12 @@ export interface GalleryItemContent {
 	price?: number;
 	/** Mark the piece as sold / out of stock. */
 	sold?: boolean;
+	/** Category / scale line under the title, e.g. `CONTEST ENTRY · 32MM`. */
+	label?: string;
+	/** Corner stamp on the gallery card. */
+	status?: GalleryItemStatus;
+	/** Collection tag shown in place of a price on a sold / archived piece. */
+	tag?: string;
 }
 
 /** Everything the gallery page needs, resolved from Sanity. */
@@ -280,6 +338,20 @@ export interface GalleryContent {
 	items: GalleryItemContent[];
 	/** Search field placeholder from the `gallery` singleton. */
 	searchPlaceholder?: string;
+	/** Hero artwork URL, or `null` when none is uploaded. */
+	heroBackgroundUrl: string | null;
+	heroEyebrow: string | null;
+	heroTitle: string | null;
+	/** Italic salmon tail rendered inline after `heroTitle`. */
+	heroTitleAccent: string | null;
+	heroCopy: string | null;
+	/** Total pieces in the collection — the count readout tail. */
+	collectionCount: number | null;
+	ctaEyebrow: string | null;
+	ctaTitle: string | null;
+	ctaCopy: string | null;
+	ctaPrimary: CtaContent | null;
+	ctaSecondary: CtaContent | null;
 }
 
 /* ─── archive page ─── */

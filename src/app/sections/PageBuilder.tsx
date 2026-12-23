@@ -5,6 +5,7 @@ import type {
 	PageBuilderBlock,
 } from '@/lib/sanity/types';
 import {Commissions, TIER_ICONS} from './Commissions';
+import {CompetitionRecord} from './CompetitionRecord';
 import {SelectedWork} from './SelectedWork';
 import styles from './PageBuilder.module.css';
 
@@ -46,6 +47,9 @@ export function PageBuilder({blocks, galleryItems, galleryCategories}: PageBuild
 
 					case 'commissions':
 						return <Commissions key={block._key} content={block} />;
+
+					case 'competitionRecord':
+						return <CompetitionRecord key={block._key} content={block} />;
 
 					case 'sectionHead': {
 						if (!block.eyebrow && !block.headline && !block.copy) return null;

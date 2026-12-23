@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import type {KeyboardEvent, ReactNode} from 'react';
-import {Card, GalleryLightbox, SectionHead} from '@/components/ui';
+import {ButtonLink, Card, GalleryLightbox, SectionHead} from '@/components/ui';
 import type {
 	FeaturedPieceContent,
 	GalleryCategoryContent,
@@ -43,12 +43,18 @@ const DEFAULT_CARDS: ShowcaseCardContent[] = [
 /** Shipped featured piece — used when Sanity supplies none. */
 const DEFAULT_FEATURED: FeaturedPieceContent = {
 	title: 'Beyond The Wall',
+	meta: 'Featured Build · Archive',
 	description:
-		'I combined mutiple 3d printed, casted models, and a hand sculpted base to create this piece for the 2025 spooky spectacular contest at Red Claw Gaming.',
+		'I combined multiple 3D-printed and cast models with a hand-sculpted base to build this piece for the 2025 Spooky Spectacular contest at Red Claw Gaming.',
 	imageUrl: '/beyond-the-wall-case-study.jpg',
 	alt: 'Beyond the Wall — competition model',
 	gallerySetName: 'Beyond the Wall',
+	actionLabel: 'Read Build Notes',
+	actionHref: '/archive',
 };
+
+/** The link beside the band heading — through to the full gallery. */
+const DEFAULT_HEAD_CTA = {label: 'Open Gallery', href: '/gallery'};
 
 /**
  * Clickable shell around a `Card`.
@@ -113,6 +119,8 @@ export function SelectedWork({
 }: SelectedWorkProps) {
 	const cards = content?.cards?.length ? content.cards : DEFAULT_CARDS;
 	const featured = content?.featuredPiece ?? DEFAULT_FEATURED;
+	const ctaLabel = content?.ctaLabel ?? DEFAULT_HEAD_CTA.label;
+	const ctaHref = content?.ctaHref || DEFAULT_HEAD_CTA.href;
 
 	const [modalSet, setModalSet] = useState<ImageSet | null>(null);
 	const [imageIndex, setImageIndex] = useState(0);
@@ -198,15 +206,21 @@ export function SelectedWork({
 
 	return (
 		<section className={styles.work} aria-labelledby='selected-work'>
-			<SectionHead
-				id='selected-work'
-				eyebrow={content?.eyebrow ?? 'Selected Work'}
-				title={content?.headline ?? 'Recently off the desk'}
-				copy={
-					content?.intro ??
-					'A few pieces straight from the gallery — competition entries and display models, each photographed from every angle.'
-				}
-			/>
+			<div className={styles.headRow}>
+				<SectionHead
+					id='selected-work'
+					eyebrow={content?.eyebrow ?? 'Selected Work'}
+					title={content?.headline ?? 'Recently off the desk'}
+					copy={
+						content?.intro ??
+						'A few pieces straight from the gallery — competition entries and display models, each photographed from every angle.'
+					}
+				/>
+				<ButtonLink href={ctaHref} variant='secondary' size='sm'>
+					{ctaLabel}
+					<span aria-hidden='true'>→</span>
+				</ButtonLink>
+			</div>
 
 			<div className={styles.workGrid}>
 				{cards.map(card => (
@@ -219,7 +233,7 @@ export function SelectedWork({
 						<Card
 							variant='media'
 							ratio='square'
-							insetMedia
+							rule
 							title={card.title}
 							meta={card.meta}
 							media={{src: card.imageUrl, alt: card.alt}}
@@ -238,7 +252,17 @@ export function SelectedWork({
 					variant='split'
 					ratio='landscape'
 					title={featured.title}
+					eyebrow={featured.meta}
 					description={featured.description}
+					action={
+						featured.actionLabel
+							? {
+									label: featured.actionLabel,
+									href: featured.actionHref ?? '/archive',
+									arrow: true,
+								}
+							: undefined
+					}
 					media={{
 						src: featured.imageUrl,
 						alt: featured.alt,

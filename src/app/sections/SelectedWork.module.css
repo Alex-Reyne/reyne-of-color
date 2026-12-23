@@ -6,11 +6,11 @@
 	position: relative;
 	z-index: 1;
 	width: 100%;
-	max-width: 1240px;
+	/* Design container: `max-w-6xl` (72rem) — a rem token, so it scales with
+	   the root and tightens on small screens. */
+	max-width: 72rem;
 	margin: 0 auto;
-	/* Padding trimmed so the band sits in the same rhythm as the /commissions
-	   sections it mirrors. */
-	padding: 4.5rem 2.5rem 5rem;
+	padding: 5rem 2rem;
 }
 
 .workGrid {
@@ -18,6 +18,21 @@
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1.5rem;
 	margin-bottom: 1.5rem;
+}
+
+/* Heading row — the shared <SectionHead> on the left, the gallery link on the right. */
+.headRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	margin-bottom: 2.5rem;
+}
+
+/* The <SectionHead> brings its own bottom margin; the row owns the rhythm. */
+.headRow header {
+	margin-bottom: 0;
 }
 
 /* ─── Card trigger ────────────────────────────────────────── */
@@ -56,7 +71,7 @@
 
 @media (max-width: 700px) {
 	.work {
-		padding: 3.5rem 1.25rem 4rem;
+		padding: 3.5rem 1.5rem;
 	}
 
 	.workGrid {
@@ -68,7 +83,7 @@
 
 @media (max-width: 420px) {
 	.work {
-		padding: 3rem 1rem 3.5rem;
+		padding: 3rem 1rem;
 	}
 
 	.workGrid {

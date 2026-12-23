@@ -7,6 +7,7 @@ import type {
 	CommissionsPageContent,
 	CtaContent,
 	PricingTierContent,
+	PricingTierIcon,
 	ProcessStepContent,
 } from './types';
 
@@ -16,13 +17,14 @@ const COMMISSIONS_PAGE_QUERY = defineQuery(`*[_type == "commissionsPage"][0]{
   heroBackground,
   heroEyebrow,
   heroTitle,
+  heroTitleAccent,
   heroCopy,
   heroPrimaryCta{label, href},
   heroSecondaryCta{label, href},
   pricingEyebrow,
   pricingTitle,
   pricingCopy,
-  pricingTiers[]{tier, price, detail},
+  pricingTiers[]{tier, icon, price, detail},
   pricingNote,
   scopeEyebrow,
   scopeTitle,
@@ -61,6 +63,7 @@ const HERO_IMAGE_WIDTH = 2400;
 
 interface RawPricingTier {
 	tier?: string | null;
+	icon?: string | null;
 	price?: string | null;
 	detail?: string | null;
 }
@@ -81,6 +84,7 @@ interface RawCommissionsPage {
 	heroBackground?: SanityImageSource | null;
 	heroEyebrow?: string | null;
 	heroTitle?: string | null;
+	heroTitleAccent?: string | null;
 	heroCopy?: string | null;
 	heroPrimaryCta?: CtaContent | null;
 	heroSecondaryCta?: CtaContent | null;
@@ -108,9 +112,14 @@ interface RawCommissionsPage {
 
 /* ─── transform ─── */
 
+function isPricingIcon(value: string | undefined): value is PricingTierIcon {
+	return value === 'dice' || value === 'gem' || value === 'brush';
+}
+
 function toPricingTier(raw: RawPricingTier): PricingTierContent {
 	return {
 		tier: raw.tier ?? '',
+		icon: isPricingIcon(raw.icon ?? undefined) ? (raw.icon as PricingTierIcon) : undefined,
 		price: raw.price ?? '',
 		detail: raw.detail ?? '',
 	};
@@ -158,6 +167,7 @@ export async function getCommissionsPage(): Promise<CommissionsPageContent | nul
 			: null,
 		heroEyebrow: raw.heroEyebrow ?? null,
 		heroTitle: raw.heroTitle ?? null,
+		heroTitleAccent: raw.heroTitleAccent ?? null,
 		heroCopy: raw.heroCopy ?? null,
 		heroPrimaryCta: raw.heroPrimaryCta ?? null,
 		heroSecondaryCta: raw.heroSecondaryCta ?? null,

@@ -109,7 +109,7 @@ const meta = {
 	argTypes: {
 		variant: {
 			control: 'inline-radio',
-			options: ['media', 'split', 'feature'],
+			options: ['media', 'split', 'feature', 'tier'],
 			description: 'Layout archetype.',
 			table: {category: 'Layout', defaultValue: {summary: 'media'}},
 		},
@@ -133,6 +133,11 @@ const meta = {
 		meta: {
 			control: 'text',
 			description: 'Uppercase, letter-spaced line under the title.',
+			table: {category: 'Content'},
+		},
+		eyebrow: {
+			control: 'text',
+			description: 'Uppercase kicker above the title (the split card’s eyebrow).',
 			table: {category: 'Content'},
 		},
 		description: {
@@ -159,6 +164,11 @@ const meta = {
 			control: 'text',
 			description: 'Extra content appended to the body (prices, tags, badges).',
 			table: {category: 'Content'},
+		},
+		rule: {
+			control: 'boolean',
+			description: 'Draw a short oxblood rule at the foot of the body (`media`).',
+			table: {category: 'Appearance', defaultValue: {summary: 'false'}},
 		},
 		insetMedia: {
 			control: 'boolean',
@@ -434,6 +444,67 @@ export const ExtraContent: Story = {
 			description: {
 				story:
 					'`children` is the text arg (editable in the Controls panel); the chip styling around it is sample markup.',
+			},
+		},
+	},
+};
+
+/* ─── Tier card ──────────────────────────────────────────────────────────────
+   The three-up service row: head row (label + emblem), price, copy, rule. */
+
+const tierGrid: CSSProperties = {
+	display: 'grid',
+	gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+	gap: '1.5rem',
+	width: 'min(100%, 900px)',
+	margin: '0 auto',
+	padding: '2rem',
+};
+
+const tierPrice: CSSProperties = {
+	fontFamily: 'var(--font-headline)',
+	fontSize: '1.6rem',
+	lineHeight: 1,
+	color: 'var(--color-text)',
+};
+
+/** A tier card — the head row, price, copy and closing rule. */
+export const Tier: Story = {
+	render: () => (
+		<div style={tierGrid}>
+			<Card
+				variant='tier'
+				icon={<DiceD20 />}
+				title='Tabletop Gaming'
+				description='Single heroes, characters, and RPG figures painted to a crisp, table-ready standard.'
+			>
+				<span style={tierPrice}>$50</span>
+			</Card>
+			<Card
+				variant='tier'
+				icon={<MagicPotion />}
+				title='Artisanal Objects'
+				description='Dice jails, terrain, custom keycaps, and painted desk buddies or chibi models.'
+			>
+				<span style={tierPrice}>$75</span>
+			</Card>
+			<Card
+				variant='tier'
+				emphasis
+				accent='accent'
+				icon={<Brush />}
+				title='Display Grade'
+				description='Showcase and competition pieces featuring NMM, OSL, and custom basing.'
+			>
+				<span style={tierPrice}>$200</span>
+			</Card>
+		</div>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`variant="tier"` reads top-down: a head row (label left, emblem right), the price passed as `children`, the copy, and a closing oxblood rule. The emphasised card carries the raised surface.',
 			},
 		},
 	},

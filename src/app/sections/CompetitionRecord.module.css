@@ -1,0 +1,135 @@
+/* ── Competition Record ─────────────────────────────────────────
+   The "Judged & Awarded" strip: a heading row with a showcase link, then a
+   three-up row of award cards. Sits on the raised surface with a hairline above
+   and below, so it reads as its own band between the work grid and commissions. */
+
+.record {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	padding: 3.5rem 2rem 4rem;
+	background-color: var(--color-surface);
+	border-top: 1px solid var(--color-border);
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* Inner content column — the section owns its full-bleed surface, this caps the
+   content to the design's container (`max-w-6xl` = 72rem). */
+.headRow,
+.awards {
+	max-width: 72rem;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Heading row — the shared <SectionHead> on the left, the link on the right. */
+.headRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+	margin-bottom: 2rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* The <SectionHead> brings its own bottom margin; the row owns the rhythm. */
+.headRow header {
+	margin-bottom: 0;
+}
+
+/* ─── Award cards ─────────────────────────────────────────── */
+
+.awards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+}
+
+.award {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	padding: 1.5rem;
+	background-color: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+}
+
+.awardTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.awardLabel {
+	color: var(--color-text-muted);
+	font-family: var(--font-body);
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+}
+
+.awardIcon {
+	flex-shrink: 0;
+	display: inline-flex;
+	width: 1.15rem;
+	height: 1.15rem;
+	color: var(--color-accent);
+}
+
+.awardIcon svg {
+	width: 100%;
+	height: 100%;
+}
+
+.awardTitle {
+	color: var(--color-text);
+	font-family: var(--font-headline);
+	font-size: 1.15rem;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.awardCopy {
+	color: var(--color-text-muted);
+	font-family: var(--font-body);
+	font-size: 0.85rem;
+	line-height: 1.7;
+}
+
+/* Short oxblood rule that closes the card. */
+.awardRule {
+	display: block;
+	width: 2rem;
+	height: 2px;
+	margin-top: auto;
+	background-color: var(--color-primary);
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+	.awards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+}
+
+@media (max-width: 700px) {
+	.record {
+		padding: 3rem 1.5rem;
+	}
+}
+
+@media (max-width: 420px) {
+	.record {
+		padding: 2.5rem 1rem;
+	}
+
+	.awards {
+		gap: 1rem;
+	}
+}

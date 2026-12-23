@@ -4,8 +4,19 @@ import styled, {css} from 'styled-components';
 
 /* ─── Types ─────────────────────────────────────────────────────────────── */
 
-/** Pill treatments — a quiet outline, a status pill, a price tag, or the sold stamp. */
-export type BadgeVariant = 'default' | 'status' | 'price' | 'sold';
+/**
+ * Pill treatments — a quiet outline, a status pill, a price tag, or a piece's
+ * state stamp. `available` / `medalists` are the accented gallery-card states;
+ * `muted` is the neutral "sold" stamp that sits over artwork.
+ */
+export type BadgeVariant =
+	| 'default'
+	| 'status'
+	| 'price'
+	| 'sold'
+	| 'available'
+	| 'medalists'
+	| 'muted';
 
 /** Transient props ($-prefixed) are consumed here and never hit the DOM. */
 export interface StyledBadgeProps {
@@ -14,6 +25,22 @@ export interface StyledBadgeProps {
 }
 
 /* ─── Designs ───────────────────────────────────────────────────────────── */
+
+/** Accented state stamp — shared by the `available` and `medalists` states. */
+const accentStamp = css`
+	border-color: ${({theme}) => theme.colors.borderStrong};
+	background-color: color-mix(
+		in srgb,
+		${({theme}) => theme.colors.background} 88%,
+		transparent
+	);
+	color: ${({theme}) => theme.colors.accent};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+`;
 
 const variantStyles = {
 	/** Quiet hairline — a neutral status or tag. */
@@ -65,6 +92,25 @@ const variantStyles = {
 		);
 		color: ${({theme}) => theme.colors.accentBright};
 		font-size: 0.66rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	`,
+	/** Accented stamp — a piece that is available for purchase. */
+	available: accentStamp,
+	/** Accented stamp — a piece that has placed in a competition. */
+	medalists: accentStamp,
+	/** Neutral stamp — a sold piece, set apart without shouting. */
+	muted: css`
+		border-color: ${({theme}) => theme.colors.border};
+		background-color: color-mix(
+			in srgb,
+			${({theme}) => theme.colors.background} 88%,
+			transparent
+		);
+		color: ${({theme}) => theme.colors.textMuted};
+		font-family: ${({theme}) => theme.fonts.label};
+		font-size: 0.66rem;
+		font-weight: 500;
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
 	`,

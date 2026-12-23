@@ -89,8 +89,9 @@ const meta = {
 					'',
 					'| Prop | Values | Notes |',
 					'| --- | --- | --- |',
-					'| `item` | `GalleryItem` | the piece (name, category, images, price?, sold?) |',
+					'| `item` | `GalleryItem` | the piece (name, categories, images, price?, sold?, label?, status?, tag?) |',
 					'| `price` | number | resolved price to show; omit to hide the tag |',
+					'| `variant` | `tile` · `editorial` | hover tile (default) · always-on caption card |',
 					'| `onClick` | `(item) => void` | fired when the tile is pressed |',
 					'| `onMouseEnter` | `(item) => void` | fired on pointer-enter — for prefetch |',
 					'',
@@ -125,6 +126,12 @@ const meta = {
 			control: false,
 			description: 'Fired on pointer-enter.',
 			table: {category: 'Events'},
+		},
+		variant: {
+			control: 'inline-radio',
+			options: ['tile', 'editorial'],
+			description: 'Layout — the hover tile or the always-on editorial card.',
+			table: {category: 'Appearance', defaultValue: {summary: 'tile'}},
 		},
 	},
 	args: {
@@ -264,6 +271,64 @@ export const Grid: Story = {
 			description: {
 				story:
 					'`PhotoGallery` places these in a responsive grid; press any tile to open its model in the lightbox.',
+			},
+		},
+	},
+};
+
+/* ─── Editorial card ─────────────────────────────────────────────────────────
+   The gallery page's card: a square photo with a corner state stamp, an
+   always-on caption band and an Inspect action. */
+
+const EDITORIAL: GalleryItem[] = [
+	{...NAMELESS, label: 'Silver Medal · Large Scale', status: 'available', tag: 'Collection'},
+	{...LINK, label: 'Display Model · 75mm', status: 'sold', tag: 'Commission'},
+	{...BLAIDD, label: 'Contest Entry · 32mm', status: 'medalists', tag: 'Showcase'},
+];
+
+/** The editorial card — an always-on caption band and Inspect action. */
+export const Editorial: Story = {
+	args: {variant: 'editorial', item: EDITORIAL[0], price: 240},
+	render: args => (
+		<CardLightbox>
+			{open => (
+				<div style={frame}>
+					<div style={cell}>
+						<GalleryCard {...args} onClick={open} />
+					</div>
+				</div>
+			)}
+		</CardLightbox>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`variant="editorial"` shows the caption band at rest — the corner state stamp, the name with its price (or a collection tag), the category/scale line, and the Inspect footer. Press it to open the model.',
+			},
+		},
+	},
+};
+
+/** The editorial cards as the gallery grid lays them out. */
+export const EditorialGrid: Story = {
+	args: {variant: 'editorial'},
+	render: args => (
+		<CardLightbox>
+			{open => (
+				<div style={grid}>
+					<GalleryCard {...args} item={EDITORIAL[0]} price={240} onClick={open} />
+					<GalleryCard {...args} item={EDITORIAL[1]} onClick={open} />
+					<GalleryCard {...args} item={EDITORIAL[2]} onClick={open} />
+				</div>
+			)}
+		</CardLightbox>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'An available piece shows its price; a sold piece falls back to its collection tag. `PhotoGallery` lays these out three-up.',
 			},
 		},
 	},

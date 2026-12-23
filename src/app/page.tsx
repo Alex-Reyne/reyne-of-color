@@ -8,6 +8,7 @@ import {PageBuilder} from './sections';
 /** Copy and artwork used when Sanity has no homepage document yet. */
 const HERO_FALLBACK = {
 	background: '/high-priestess.jpg',
+	eyebrow: 'Reyne of Color',
 	title: 'Magic and Might,',
 	titleLine2: 'Painted to Life.',
 	copy: 'Commission a custom piece, or browse the gallery of finished models by Alexander Reyne.',
@@ -18,6 +19,7 @@ const HERO_FALLBACK = {
 /** Blocks rendered when no homepage document exists — matches the shipped page. */
 const DEFAULT_BLOCKS: PageBuilderBlock[] = [
 	{_key: 'selected-work', _type: 'selectedWork'},
+	{_key: 'competition-record', _type: 'competitionRecord'},
 	{_key: 'commissions', _type: 'commissions'},
 ];
 
@@ -34,6 +36,7 @@ export default async function LandingPage() {
 	const [homepage, gallery] = await Promise.all([getHomepage(), getGallery()]);
 
 	const heroBackground = homepage?.heroBackgroundUrl ?? HERO_FALLBACK.background;
+	const heroEyebrow = homepage?.heroEyebrow ?? HERO_FALLBACK.eyebrow;
 	const heroTitle = homepage?.heroTitle ?? HERO_FALLBACK.title;
 	const heroTitleLine2 = homepage?.heroTitleLine2 ?? HERO_FALLBACK.titleLine2;
 	const heroCopy = homepage?.heroCopy ?? HERO_FALLBACK.copy;
@@ -50,8 +53,9 @@ export default async function LandingPage() {
 			<main>
 				<Hero
 					background={heroBackground}
-					align='center'
+					align='left'
 					accentTitle={Boolean(heroTitleLine2)}
+					eyebrow={heroEyebrow}
 					title={
 						<>
 							{heroTitle}
@@ -65,11 +69,11 @@ export default async function LandingPage() {
 					copy={heroCopy}
 					actions={
 						<>
-							<ButtonLink href={secondaryCta.href} variant='secondary' size='lg'>
-								{secondaryCta.label}
-							</ButtonLink>
 							<ButtonLink href={primaryCta.href} variant='primary' size='lg'>
 								{primaryCta.label}
+							</ButtonLink>
+							<ButtonLink href={secondaryCta.href} variant='secondary' size='lg'>
+								{secondaryCta.label}
 							</ButtonLink>
 						</>
 					}

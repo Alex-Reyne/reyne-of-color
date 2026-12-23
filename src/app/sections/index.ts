@@ -2,6 +2,7 @@
  * Landing-page sections — one file per band of `src/app/page.tsx`.
  *
  *   <SelectedWork />  recent pieces, plus the gallery teaser
+ *   <CompetitionRecord />  the "Judged & Awarded" award strip
  *   <Commissions />   the three services and the scope note
  *
  * Each band ships its own CSS module next to it, so a change to one band never
@@ -20,5 +21,6 @@
  * `'use client'` boundary.
  */
 export * from './Commissions';
+export * from './CompetitionRecord';
 export * from './PageBuilder';
 export * from './SelectedWork';

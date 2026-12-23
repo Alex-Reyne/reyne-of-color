@@ -21,6 +21,12 @@ export const homepage = defineType({
       description: 'Full-bleed opening artwork. Falls back to the shipped image when empty.',
     }),
     defineField({
+      name: 'heroEyebrow',
+      title: 'Hero eyebrow',
+      type: 'string',
+      description: 'Uppercase kicker above the title — e.g. “Reyne of Color”.',
+    }),
+    defineField({
       name: 'heroTitle',
       title: 'Hero title — first line',
       type: 'string',

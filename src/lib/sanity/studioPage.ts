@@ -35,7 +35,12 @@ const STUDIO_PAGE_QUERY = defineQuery(`*[_type == "studioPage"][0]{
   competitionTitleAccent,
   competitionCta{label, href},
   competitionFeatured[]{image, alt, badgeLabel, label, title, description},
-  competitionShowcase[]{image, alt, badgeLabel, label, title, description}
+  competitionShowcase[]{image, alt, badgeLabel, label, title, description},
+  ctaEyebrow,
+  ctaTitle,
+  ctaCopy,
+  ctaPrimary{label, href},
+  ctaSecondary{label, href}
 }`);
 
 /** ISR window — content edits land within a minute without a redeploy. */
@@ -107,6 +112,11 @@ interface RawStudioPage {
 	competitionCta?: CtaContent | null;
 	competitionFeatured?: RawShowcaseCard[] | null;
 	competitionShowcase?: RawShowcaseCard[] | null;
+	ctaEyebrow?: string | null;
+	ctaTitle?: string | null;
+	ctaCopy?: string | null;
+	ctaPrimary?: CtaContent | null;
+	ctaSecondary?: CtaContent | null;
 }
 
 /* ─── transform ─── */
@@ -191,5 +201,11 @@ export async function getStudioPage(): Promise<StudioPageContent | null> {
 		competitionCta: raw.competitionCta ?? null,
 		competitionFeatured: (raw.competitionFeatured ?? []).map(toShowcaseCard),
 		competitionShowcase: (raw.competitionShowcase ?? []).map(toShowcaseCard),
+
+		ctaEyebrow: raw.ctaEyebrow ?? null,
+		ctaTitle: raw.ctaTitle ?? null,
+		ctaCopy: raw.ctaCopy ?? null,
+		ctaPrimary: raw.ctaPrimary ?? null,
+		ctaSecondary: raw.ctaSecondary ?? null,
 	};
 }

@@ -38,7 +38,7 @@ const meta = {
 					'',
 					'| Prop | Values | Notes |',
 					'| --- | --- | --- |',
-					'| `variant` | `default` · `status` · `price` · `sold` | quiet hairline · raised status pill · salmon tag · oxblood stamp |',
+					'| `variant` | `default` · `status` · `price` · `sold` · `available` · `medalists` · `muted` | quiet hairline · raised status pill · salmon tag · oxblood stamp · accented state · accented state · neutral state |',
 					'| `struck` | boolean | line-through + dim (a price on a sold piece) |',
 					'',
 					'**Sold prices.** Pass `struck` alongside `variant="price"` once a piece',
@@ -51,7 +51,7 @@ const meta = {
 	argTypes: {
 		variant: {
 			control: 'inline-radio',
-			options: ['default', 'status', 'price', 'sold'],
+			options: ['default', 'status', 'price', 'sold', 'available', 'medalists', 'muted'],
 			description: 'Pill treatment.',
 			table: {category: 'Appearance', defaultValue: {summary: 'default'}},
 		},
@@ -104,13 +104,22 @@ export const Variants: Story = {
 			<Badge {...args} variant='sold'>
 				Sold
 			</Badge>
+			<Badge {...args} variant='available'>
+				Available
+			</Badge>
+			<Badge {...args} variant='medalists'>
+				Medalists
+			</Badge>
+			<Badge {...args} variant='muted'>
+				Sold (muted)
+			</Badge>
 		</div>
 	),
 	parameters: {
 		docs: {
 			description: {
 				story:
-					'`default` is the quiet hairline, `status` the raised category pill, `price` the salmon tag, `sold` the uppercase oxblood stamp.',
+					'`default` is the quiet hairline, `status` the raised category pill, `price` the salmon tag, `sold` the uppercase oxblood stamp. `available` and `medalists` are the accented gallery-card states; `muted` is the neutral "sold" stamp.',
 			},
 		},
 	},
@@ -149,6 +158,34 @@ export const StruckPrice: Story = {
 			description: {
 				story:
 					'Once a piece sells, its price is struck through and dimmed while the `sold` stamp stays legible — the pairing the gallery uses on a card and in the caption.',
+			},
+		},
+	},
+};
+
+/**
+ * The three gallery-card states side by side — the corner stamp an editorial
+ * `GalleryCard` renders over its photo.
+ */
+export const GalleryStates: Story = {
+	render: args => (
+		<div style={row}>
+			<Badge {...args} variant='available'>
+				Available
+			</Badge>
+			<Badge {...args} variant='muted'>
+				Sold
+			</Badge>
+			<Badge {...args} variant='medalists'>
+				Medalists
+			</Badge>
+		</div>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The gallery card’s corner stamp: an available piece and a medalist wear the accented state, while a sold piece wears the neutral `muted` stamp — set apart without shouting.',
 			},
 		},
 	},

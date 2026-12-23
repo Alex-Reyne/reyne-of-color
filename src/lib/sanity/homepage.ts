@@ -3,6 +3,8 @@ import type {SanityImageSource} from '@sanity/image-url';
 import {client} from './client';
 import {urlForImage} from './image';
 import type {
+	AwardIcon,
+	AwardItemContent,
 	CtaContent,
 	FeaturedPieceContent,
 	HomepageContent,
@@ -16,6 +18,7 @@ import type {
 
 const HOMEPAGE_QUERY = defineQuery(`*[_type == "homepage"][0]{
   heroBackground,
+  heroEyebrow,
   heroTitle,
   heroTitleLine2,
   heroCopy,
@@ -45,10 +48,13 @@ const HOMEPAGE_QUERY = defineQuery(`*[_type == "homepage"][0]{
     },
     featuredPiece{
       title,
+      meta,
       description,
       imageUrl,
       alt,
-      gallerySetName
+      gallerySetName,
+      actionLabel,
+      actionHref
     },
     serviceTiers[]{
       icon,
@@ -56,9 +62,22 @@ const HOMEPAGE_QUERY = defineQuery(`*[_type == "homepage"][0]{
       description,
       startingPrice
     },
-    pricingNote,
+    headCta{label, href},
+    scopeLabel,
     scopeNote,
-    ctaLabel
+    scopeFootnote,
+    ctaLabel,
+    closingTitle,
+    closingCopy,
+    closingPrimary{label, href},
+    closingSecondary{label, href},
+    ctaHref,
+    awards[]{
+      icon,
+      label,
+      title,
+      copy
+    }
   }
 }`);
 
@@ -89,6 +108,14 @@ interface RawCard {
 	startingPrice?: string;
 }
 
+/** One award as GROQ returns it. */
+interface RawAward {
+	icon?: string | null;
+	label?: string | null;
+	title?: string | null;
+	copy?: string | null;
+}
+
 /** A page-body block as GROQ returns it: only `_type` is reliable, all else optional. */
 interface RawBlock {
 	_key?: string;
@@ -105,13 +132,22 @@ interface RawBlock {
 	cards?: RawCard[] | null;
 	featuredPiece?: FeaturedPieceContent | null;
 	serviceTiers?: ServiceTierContent[] | null;
-	pricingNote?: string | null;
+	headCta?: CtaContent | null;
+	scopeLabel?: string | null;
 	scopeNote?: string | null;
+	scopeFootnote?: string | null;
 	ctaLabel?: string | null;
+	closingTitle?: string | null;
+	closingCopy?: string | null;
+	closingPrimary?: CtaContent | null;
+	closingSecondary?: CtaContent | null;
+	ctaHref?: string | null;
+	awards?: RawAward[] | null;
 }
 
 interface RawHomepage {
 	heroBackground?: SanityImageSource | null;
+	heroEyebrow?: string | null;
 	heroTitle?: string | null;
 	heroTitleLine2?: string | null;
 	heroCopy?: string | null;
@@ -124,6 +160,19 @@ interface RawHomepage {
 
 function isTierIcon(value: string | undefined): value is ServiceTierIcon {
 	return value === 'potion' || value === 'brush' || value === 'dice';
+}
+
+function isAwardIcon(value: string | undefined): value is AwardIcon {
+	return value === 'crown' || value === 'crest' || value === 'sparkles' || value === 'gem';
+}
+
+function toAward(award: RawAward): AwardItemContent {
+	return {
+		icon: isAwardIcon(award.icon ?? undefined) ? (award.icon as AwardIcon) : undefined,
+		label: award.label ?? '',
+		title: award.title ?? '',
+		copy: award.copy ?? '',
+	};
 }
 
 function toShowcaseCard(card: RawCard): ShowcaseCardContent {
@@ -162,6 +211,8 @@ function toBlock(block: RawBlock): PageBuilderBlock | null {
 				eyebrow: block.eyebrow ?? undefined,
 				headline: block.headline ?? undefined,
 				intro: block.intro ?? undefined,
+				ctaLabel: block.ctaLabel ?? undefined,
+				ctaHref: block.ctaHref ?? undefined,
 				cards: (block.cards ?? []).map(toShowcaseCard),
 				featuredPiece: block.featuredPiece ?? undefined,
 			};
@@ -174,9 +225,26 @@ function toBlock(block: RawBlock): PageBuilderBlock | null {
 				headline: block.headline ?? undefined,
 				intro: block.intro ?? undefined,
 				serviceTiers: block.serviceTiers ?? undefined,
-				pricingNote: block.pricingNote ?? undefined,
+				headCta: block.headCta ?? undefined,
+				scopeLabel: block.scopeLabel ?? undefined,
 				scopeNote: block.scopeNote ?? undefined,
+				scopeFootnote: block.scopeFootnote ?? undefined,
 				ctaLabel: block.ctaLabel ?? undefined,
+				closingTitle: block.closingTitle ?? undefined,
+				closingCopy: block.closingCopy ?? undefined,
+				closingPrimary: block.closingPrimary ?? undefined,
+				closingSecondary: block.closingSecondary ?? undefined,
+			};
+
+		case 'competitionRecord':
+			return {
+				_key: key,
+				_type: 'competitionRecord',
+				eyebrow: block.eyebrow ?? undefined,
+				headline: block.headline ?? undefined,
+				ctaLabel: block.ctaLabel ?? undefined,
+				ctaHref: block.ctaHref ?? undefined,
+				awards: (block.awards ?? []).map(toAward),
 			};
 
 		case 'sectionHead':
@@ -236,6 +304,7 @@ export async function getHomepage(): Promise<HomepageContent | null> {
 		heroBackgroundUrl: raw.heroBackground
 			? urlForImage(raw.heroBackground).width(2400).auto('format').url()
 			: null,
+		heroEyebrow: raw.heroEyebrow ?? null,
 		heroTitle: raw.heroTitle ?? null,
 		heroTitleLine2: raw.heroTitleLine2 ?? null,
 		heroCopy: raw.heroCopy ?? null,

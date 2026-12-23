@@ -3,6 +3,7 @@ import Image from 'next/image';
 import {
 	ButtonLink,
 	Card,
+	ContentBox,
 	Flame,
 	Footer,
 	Hero,
@@ -147,6 +148,15 @@ const SHOWCASE_FALLBACK: StudioShowcaseCardContent[] = [
 	},
 ];
 
+/** The closing call-to-action copy and its two actions. */
+const CTA_FALLBACK = {
+	eyebrow: 'Next Step',
+	title: 'Have a piece in mind?',
+	copy: 'Commissions are open for single heroes, display models, and custom objects. Browse finished work in the gallery or check rates to start a brief.',
+	primary: {label: 'Explore Commissions', href: '/commissions'},
+	secondary: {label: 'Open Gallery', href: '/gallery'},
+};
+
 /** Sanity icon keys mapped to the curated icons the approach pillars render. */
 const PILLAR_ICONS: Record<StudioPillarIcon, ReactNode> = {
 	paintbrush: <Paintbrush />,
@@ -253,6 +263,9 @@ export default async function StudioPage() {
 		: SHOWCASE_FALLBACK;
 
 	const recordCta = content?.competitionCta;
+
+	const ctaPrimary = content?.ctaPrimary ?? CTA_FALLBACK.primary;
+	const ctaSecondary = content?.ctaSecondary ?? CTA_FALLBACK.secondary;
 
 	return (
 		<div className={styles.page}>
@@ -427,6 +440,37 @@ export default async function StudioPage() {
 							))}
 						</div>
 					</div>
+				</section>
+
+				{/* ── Closing CTA — the shared halo box, invitation + actions. ── */}
+				<section className={styles.cta} aria-label='Start a commission'>
+					<ContentBox className={styles.ctaBox}>
+						<div className={styles.ctaGrid}>
+							<div className={styles.ctaLead}>
+								<span className={styles.ctaEyebrow}>
+									{content?.ctaEyebrow ?? CTA_FALLBACK.eyebrow}
+								</span>
+								<h2 className={styles.ctaTitle}>
+									{content?.ctaTitle ?? CTA_FALLBACK.title}
+								</h2>
+								<p className={styles.ctaCopy}>
+									{content?.ctaCopy ?? CTA_FALLBACK.copy}
+								</p>
+							</div>
+							<div className={styles.ctaActions}>
+								<ButtonLink href={ctaPrimary.href} variant='primary' size='lg'>
+									{ctaPrimary.label}
+								</ButtonLink>
+								<ButtonLink
+									href={ctaSecondary.href}
+									variant='secondary'
+									size='lg'
+								>
+									{ctaSecondary.label}
+								</ButtonLink>
+							</div>
+						</div>
+					</ContentBox>
 				</section>
 			</main>
 

@@ -8,6 +8,19 @@ export const pricingTier = defineType({
   fields: [
     defineField({name: 'tier', title: 'Tier name', type: 'string'}),
     defineField({
+      name: 'icon',
+      title: 'Icon',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'D20 (Tabletop)', value: 'dice'},
+          {title: 'Gem (Artisanal)', value: 'gem'},
+          {title: 'Brush (Display)', value: 'brush'},
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
       name: 'price',
       title: 'Starting price',
       type: 'string',

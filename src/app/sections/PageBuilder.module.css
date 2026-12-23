@@ -7,9 +7,9 @@
 	position: relative;
 	z-index: 1;
 	width: 100%;
-	max-width: 1240px;
+	max-width: 72rem;
 	margin: 0 auto;
-	padding: 0 2.5rem 3rem;
+	padding: 0 2rem 3rem;
 }
 
 /* The CTA sits centred on its own; the heading and note read left-aligned. */
@@ -30,7 +30,7 @@
 
 @media (max-width: 700px) {
 	.block {
-		padding: 0 1.25rem 2.5rem;
+		padding: 0 1.5rem 2.5rem;
 	}
 
 	.featureRow {

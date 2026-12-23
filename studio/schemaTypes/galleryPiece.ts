@@ -21,6 +21,32 @@ export const galleryPiece = defineType({
       validation: rule => rule.required(),
     }),
     defineField({
+      name: 'label',
+      title: 'Label',
+      type: 'string',
+      description: 'Category / scale line under the title — e.g. “Contest Entry · 32mm”.',
+    }),
+    defineField({
+      name: 'status',
+      title: 'Status',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Available', value: 'available'},
+          {title: 'Sold', value: 'sold'},
+          {title: 'Medalists', value: 'medalists'},
+        ],
+        layout: 'radio',
+      },
+      description: 'The corner stamp on the gallery card.',
+    }),
+    defineField({
+      name: 'tag',
+      title: 'Collection tag',
+      type: 'string',
+      description: 'Shown in place of a price on a sold / archived piece — e.g. “Collection”.',
+    }),
+    defineField({
       name: 'categories',
       title: 'Categories',
       type: 'array',

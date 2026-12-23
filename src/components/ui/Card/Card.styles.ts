@@ -14,7 +14,9 @@ export type CardVariant =
 	/** Artwork beside the copy, oxblood rail + underlined CTA. */
 	| 'split'
 	/** Icon, headline, copy and a closing rule (the three-up service row). */
-	| 'feature';
+	| 'feature'
+	/** Head row (label + emblem), price, copy and a closing rule (the tier cards). */
+	| 'tier';
 
 /** Aspect ratio applied to the artwork frame. */
 export type CardRatio = 'square' | 'portrait' | 'landscape' | 'wide';
@@ -81,7 +83,7 @@ const variantStyles = {
 		align-items: center;
 		gap: 2.25rem;
 		padding: 2.25rem;
-		border-left: 3px solid ${accentColor};
+		border-left: 4px solid ${accentColor};
 
 		/* Stack the artwork above the copy on narrow screens. */
 		@media (max-width: 700px) {
@@ -99,6 +101,21 @@ const variantStyles = {
 		display: flex;
 		flex-direction: column;
 		padding: 2.25rem 2rem;
+
+		/* Tighten the box on phones — full-bleed padding eats the viewport. */
+		@media (max-width: 700px) {
+			padding: 1.6rem 1.4rem;
+		}
+
+		@media (max-width: 420px) {
+			padding: 1.35rem 1.2rem;
+		}
+	`,
+	tier: css`
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 2rem;
 
 		/* Tighten the box on phones — full-bleed padding eats the viewport. */
 		@media (max-width: 700px) {
@@ -143,6 +160,11 @@ const bodyStyles = {
 		flex-direction: column;
 		gap: 1.25rem;
 	`,
+	tier: css`
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+	`,
 };
 
 const titleStyles = {
@@ -171,6 +193,14 @@ const titleStyles = {
 			font-size: 1.3rem;
 		}
 	`,
+	tier: css`
+		font-family: ${({theme}) => theme.fonts.label};
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: ${({theme}) => theme.colors.accent};
+	`,
 };
 
 const textStyles = {
@@ -187,6 +217,10 @@ const textStyles = {
 		max-width: 40ch;
 		font-size: 0.95rem;
 		line-height: 1.75;
+	`,
+	tier: css`
+		font-size: 0.88rem;
+		line-height: 1.7;
 	`,
 };
 
@@ -244,6 +278,9 @@ export const cardStyles = css<StyledCardProps>`
 
 /** Underlined call-to-action — a link when the card itself is inert. */
 const cardActionStyles = css`
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
 	align-self: flex-start;
 	padding-bottom: 0.45rem;
 	border-bottom: 1px solid ${({theme}) => theme.colors.borderStrong};
@@ -347,6 +384,17 @@ export const StyledCardTitle = styled.h3<StyledCardTitleProps>`
 	${({$variant}) => titleStyles[$variant]}
 `;
 
+/** Uppercase kicker above a card title — the split card's eyebrow. */
+export const StyledCardEyebrow = styled.p`
+	margin: 0;
+	color: ${({theme}) => theme.colors.accent};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.66rem;
+	font-weight: 600;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+`;
+
 export const StyledCardMeta = styled.p`
 	margin: 0;
 	font-family: ${({theme}) => theme.fonts.label};
@@ -384,4 +432,41 @@ export const StyledCardActionLink = styled.a`
 
 export const StyledCardActionText = styled.span`
 	${cardActionStyles}
+`;
+
+/* ─── Tier card ─────────────────────────────────────────────────────────── */
+
+/** Head row — the tier label on the left, its emblem on the right. */
+export const StyledCardTierHead = styled.div`
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+`;
+
+/** Inline emblem beside the tier label. */
+export const StyledCardTierIcon = styled.span`
+	flex-shrink: 0;
+	display: inline-flex;
+	width: 1.35rem;
+	height: 1.35rem;
+	color: ${({theme}) => theme.colors.accent};
+	line-height: 0;
+
+	& svg {
+		width: 100%;
+		height: 100%;
+	}
+`;
+
+/**
+ * Short oxblood rule that closes a card's body. `margin-top: auto` sinks it to
+ * the foot, so it lines up across a stretched grid row.
+ */
+export const StyledCardRule = styled.span`
+	display: block;
+	width: 2rem;
+	height: 2px;
+	margin-top: auto;
+	background-color: ${({theme}) => theme.colors.primary};
 `;
