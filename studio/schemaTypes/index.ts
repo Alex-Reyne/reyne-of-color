@@ -1,4 +1,5 @@
 import {ctaButton} from './blocks/ctaButton'
+import {competitionRecord} from './blocks/competitionRecord'
 import {featureCards} from './blocks/featureCards'
 import {notificationBlock} from './blocks/notificationBlock'
 import {sectionHead} from './blocks/sectionHead'
@@ -6,6 +7,7 @@ import {archiveFallbackImage} from './archiveFallbackImage'
 import {archiveImage} from './archiveImage'
 import {archivePage} from './archivePage'
 import {archivePiece} from './archivePiece'
+import {awardItem} from './awardItem'
 import {checklistItem} from './checklistItem'
 import {commissions} from './commissions'
 import {commissionsPage} from './commissionsPage'
@@ -41,11 +43,13 @@ export const schemaTypes = [
   archiveFallbackImage,
   selectedWork,
   commissions,
+  competitionRecord,
   sectionHead,
   ctaButton,
   notificationBlock,
   featureCards,
   serviceTier,
+  awardItem,
   studioShowcaseCard,
   ctaLink,
   pricingTier,

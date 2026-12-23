@@ -5,8 +5,8 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
  *
  * Every field is optional: each band falls back to the shipped copy, so an
  * empty or half-filled document still renders the live page rather than a blank
- * band. Fields are grouped by band (hero, story, approach, record) so the form
- * stays navigable. The headline pairs — `heroTitle` + `heroTitleAccent`, and
+ * band. Fields are grouped by band (hero, story, approach, record, cta) so the
+ * form stays navigable. The headline pairs — `heroTitle` + `heroTitleAccent`, and
  * the same shape on the approach and record headings — render the leading text
  * upright and the accent tail in the italic salmon treatment.
  */
@@ -19,6 +19,7 @@ export const studioPage = defineType({
     {name: 'story', title: 'Story'},
     {name: 'approach', title: 'Approach'},
     {name: 'record', title: 'Competition Record'},
+    {name: 'cta', title: 'Closing CTA'},
   ],
   fields: [
     /* ─── Hero ─── */
@@ -190,6 +191,25 @@ export const studioPage = defineType({
       group: 'record',
       of: [defineArrayMember({type: 'studioShowcaseCard'})],
       description: 'The smaller cards in the row beneath — numbered after the featured pair.',
+    }),
+
+    /* ─── Closing CTA ─── */
+    defineField({name: 'ctaEyebrow', title: 'Eyebrow', type: 'string', group: 'cta'}),
+    defineField({name: 'ctaTitle', title: 'Headline', type: 'string', group: 'cta'}),
+    defineField({name: 'ctaCopy', title: 'Copy', type: 'text', rows: 2, group: 'cta'}),
+    defineField({
+      name: 'ctaPrimary',
+      title: 'Primary action',
+      type: 'ctaLink',
+      group: 'cta',
+      description: 'Rendered as the filled oxblood button.',
+    }),
+    defineField({
+      name: 'ctaSecondary',
+      title: 'Secondary action',
+      type: 'ctaLink',
+      group: 'cta',
+      description: 'Rendered as the outlined button beside the primary.',
     }),
   ],
   preview: {

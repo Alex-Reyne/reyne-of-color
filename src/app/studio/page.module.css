@@ -408,9 +408,71 @@
 	line-height: 1.75;
 }
 
+/* ─── Closing CTA ─────────────────────────────────────────────────────────── */
+
+.cta {
+	padding: 5rem 2.5rem;
+	background-color: var(--color-background);
+}
+
+/* Width only — the halo <ContentBox> owns its surface; this grid lays out its
+   two halves: the invitation on the left, the actions on the right. */
+.ctaBox {
+	max-width: 1200px;
+	margin: 0 auto;
+}
+
+.ctaGrid {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 2rem;
+}
+
+.ctaLead {
+	display: flex;
+	flex-direction: column;
+	gap: 0.85rem;
+	max-width: 620px;
+}
+
+.ctaEyebrow {
+	color: var(--color-accent);
+	font-family: var(--font-body);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+}
+
+.ctaTitle {
+	color: var(--color-text);
+	font-family: var(--font-headline);
+	font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+	font-weight: 400;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+
+.ctaCopy {
+	color: var(--color-text-muted);
+	font-family: var(--font-body);
+	font-size: 0.92rem;
+	line-height: 1.8;
+}
+
+.ctaActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+
 @media (max-width: 900px) {
 	.approach,
-	.record {
+	.record,
+	.cta {
 		padding: 3.5rem 1.5rem;
 	}
 
@@ -418,6 +480,11 @@
 	.showcaseFeaturedGrid,
 	.showcaseGrid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ctaGrid {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 }
 

@@ -110,10 +110,11 @@ const meta = {
 			story: {height: '1000px'},
 			description: {
 				component: [
-					'A self-contained, filterable grid of `GalleryCard` tiles, from',
-					'`@/components/ui`: a search field, a category filter that collapses',
-					'behind a toggle, a sort control and a responsive grid. It owns the',
-					'filtering, sorting and chip state, so a page only supplies the data.',
+					'A self-contained, filterable grid of editorial `GalleryCard`s, from',
+					'`@/components/ui`: a single-row toolbar (filter tabs, search, sort), a',
+					'live count readout, a responsive grid and a "Load More Pieces" pager.',
+					'It owns the filtering, sorting and paging state, so a page only',
+					'supplies the data and handles what happens when a tile is pressed.',
 					'',
 					'| Prop | Values | Notes |',
 					'| --- | --- | --- |',
@@ -122,13 +123,16 @@ const meta = {
 					'| `getPrice` | `(item) => number \\| undefined` | resolves the price on each card |',
 					'| `onItemClick` | `(item) => void` | fired when a tile is pressed |',
 					'| `onItemHover` | `(item) => void` | fired on tile hover — for prefetching |',
-					'| `onVisibleChange` | `(items) => void` | reports the filtered + sorted view |',
+					'| `onVisibleChange` | `(items) => void` | reports the shown (filtered + paged) view |',
 					'| `searchPlaceholder` | string | placeholder for the search field |',
+					'| `pageSize` | number | pieces shown before the first "Load more" (9) |',
+					'| `loadMoreStep` | number | pieces revealed per press (6) |',
+					'| `collectionTotal` | number | appends the "· N in collection" tail |',
 					'',
-					'**Any count.** The grid reflows from four columns to one as the viewport',
+					'**Any count.** The grid reflows from three columns to one as the viewport',
 					'narrows, so the same component serves a handful of pieces or hundreds.',
-					'**Set navigation.** `onVisibleChange` lets a page drive its lightbox',
-					'prev/next from the filtered view rather than the whole set.',
+					'**Set navigation.** `onVisibleChange` reports the *shown* page, so a page',
+					'can drive its lightbox prev/next from exactly what the grid displays.',
 				].join('\n'),
 			},
 		},
@@ -169,6 +173,21 @@ const meta = {
 			description: 'Placeholder for the search field.',
 			table: {category: 'Content', defaultValue: {summary: 'Search…'}},
 		},
+		pageSize: {
+			control: 'number',
+			description: 'Pieces shown before the first "Load more" press.',
+			table: {category: 'Appearance', defaultValue: {summary: '9'}},
+		},
+		loadMoreStep: {
+			control: 'number',
+			description: 'Pieces revealed per "Load more" press.',
+			table: {category: 'Appearance', defaultValue: {summary: '6'}},
+		},
+		collectionTotal: {
+			control: 'number',
+			description: 'Total pieces in the collection — appends the "· N in collection" tail.',
+			table: {category: 'Content'},
+		},
 	},
 	args: {
 		items: ITEMS,
@@ -176,6 +195,7 @@ const meta = {
 		getPrice,
 		onItemClick: () => {},
 		searchPlaceholder: 'Search models…',
+		collectionTotal: 54,
 	},
 } satisfies Meta<typeof PhotoGallery>;
 
@@ -218,6 +238,32 @@ export const FewItems: Story = {
 			description: {
 				story:
 					'The component takes whatever `items` holds — two pieces or two hundred — and lays them out the same way.',
+			},
+		},
+	},
+};
+
+/**
+ * A paged collection — a small first page and a "Load More Pieces" pager with
+ * the progress readout beneath the grid.
+ */
+export const Paged: Story = {
+	args: {pageSize: 4, loadMoreStep: 2, collectionTotal: 54},
+	render: args => (
+		<GalleryWithLightbox
+			items={args.items}
+			categories={args.categories}
+			getPrice={args.getPrice}
+			searchPlaceholder={args.searchPlaceholder}
+			pageSize={args.pageSize}
+			collectionTotal={args.collectionTotal}
+		/>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`pageSize` sets the first page and `loadMoreStep` how many each press reveals; the progress bar tracks how much of the matched set is shown. `collectionTotal` appends the "· N in collection" tail to the count readout.',
 			},
 		},
 	},
@@ -280,7 +326,7 @@ const navBtn = (side: 'left' | 'right'): CSSProperties => ({
 /** The slice of PhotoGallery props the demo harness forwards to the gallery. */
 type GalleryDemoProps = Pick<
 	PhotoGalleryProps,
-	'items' | 'categories' | 'getPrice' | 'searchPlaceholder'
+	'items' | 'categories' | 'getPrice' | 'searchPlaceholder' | 'pageSize' | 'collectionTotal'
 >;
 
 function GalleryWithLightbox({
@@ -288,6 +334,8 @@ function GalleryWithLightbox({
 	categories,
 	getPrice,
 	searchPlaceholder,
+	pageSize,
+	collectionTotal,
 }: GalleryDemoProps) {
 	const [active, setActive] = useState<GalleryItem | null>(null);
 	const [index, setIndex] = useState(0);
@@ -313,6 +361,8 @@ function GalleryWithLightbox({
 					getPrice={getPrice}
 					onItemClick={open}
 					searchPlaceholder={searchPlaceholder}
+					pageSize={pageSize}
+					collectionTotal={collectionTotal}
 				/>
 			</div>
 			{active ? (

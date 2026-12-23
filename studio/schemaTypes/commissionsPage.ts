@@ -32,6 +32,13 @@ export const commissionsPage = defineType({
     }),
     defineField({name: 'heroEyebrow', title: 'Eyebrow', type: 'string', group: 'hero'}),
     defineField({name: 'heroTitle', title: 'Title', type: 'string', group: 'hero'}),
+    defineField({
+      name: 'heroTitleAccent',
+      title: 'Title — accent tail',
+      type: 'string',
+      group: 'hero',
+      description: 'Rendered in italic salmon after the title — e.g. “Services”.',
+    }),
     defineField({name: 'heroCopy', title: 'Copy', type: 'text', rows: 2, group: 'hero'}),
     defineField({
       name: 'heroPrimaryCta',

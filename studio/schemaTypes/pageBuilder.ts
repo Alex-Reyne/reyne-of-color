@@ -11,6 +11,7 @@ export const pageBuilder = defineType({
   of: [
     defineArrayMember({type: 'selectedWork'}),
     defineArrayMember({type: 'commissions'}),
+    defineArrayMember({type: 'competitionRecord'}),
     defineArrayMember({type: 'sectionHead'}),
     defineArrayMember({type: 'ctaButton'}),
     defineArrayMember({type: 'notificationBlock'}),

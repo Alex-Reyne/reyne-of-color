@@ -138,6 +138,14 @@ export default defineMigration({
           description: 'Hand-painted mechanical keycaps and 1–5 figure commission runs.',
         },
       ],
+
+      /* ─── Closing CTA ─── */
+      ctaEyebrow: 'Next Step',
+      ctaTitle: 'Have a piece in mind?',
+      ctaCopy:
+        'Commissions are open for single heroes, display models, and custom objects. Browse finished work in the gallery or check rates to start a brief.',
+      ctaPrimary: {label: 'Explore Commissions', href: '/commissions'},
+      ctaSecondary: {label: 'Open Gallery', href: '/gallery'},
     })
   },
 })

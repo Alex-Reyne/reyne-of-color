@@ -3,12 +3,17 @@ import {
 	Brush,
 	ButtonLink,
 	Card,
+	ContentBox,
 	DiceD20,
 	MagicPotion,
-	Notification,
 	SectionHead,
 } from '@/components/ui';
-import type {CommissionsContent, ServiceTierContent, ServiceTierIcon} from '@/lib/sanity/types';
+import type {
+	CommissionsContent,
+	CtaContent,
+	ServiceTierContent,
+	ServiceTierIcon,
+} from '@/lib/sanity/types';
 import styles from './Commissions.module.css';
 
 /** Starting estimate shown at the foot of each service card. */
@@ -29,8 +34,15 @@ export const TIER_ICONS: Record<ServiceTierIcon, ReactNode> = {
 	dice: <DiceD20 />,
 };
 
-/** Shipped tiers — used when Sanity supplies none. */
+/** Shipped tiers — used when Sanity supplies none, in the order the page reads. */
 const DEFAULT_TIERS: ServiceTierContent[] = [
+	{
+		icon: 'dice',
+		title: 'Tabletop Gaming',
+		description:
+			'Bespoke painting for your centerpiece miniatures and TTRPG campaigns. From heroic display adventurers to iconic dungeon encounters, built for the table.',
+		startingPrice: '$50',
+	},
 	{
 		icon: 'potion',
 		title: 'Artisanal Objects',
@@ -45,47 +57,85 @@ const DEFAULT_TIERS: ServiceTierContent[] = [
 			'Competition-level craftsmanship designed for showcase presentation. Hand painted metals (NMM), advanced Object Source Lighting (OSL), and custom display bases.',
 		startingPrice: '$200',
 	},
-	{
-		icon: 'dice',
-		title: 'Tabletop Gaming',
-		description:
-			'Bespoke painting for your centerpiece miniatures and TTRPG campaigns. From heroic display adventurers to iconic dungeon encounters, built to elevate your narrative at the table.',
-		startingPrice: '$50',
-	},
 ];
+
+/** The link beside the section heading — through to the pricing page. */
+const DEFAULT_HEAD_CTA: CtaContent = {
+	label: 'See Pricing & Details',
+	href: '/commissions',
+};
+
+const DEFAULT_CLOSING_TITLE = 'Have a piece in mind?';
+const DEFAULT_CLOSING_COPY =
+	'Every commission includes a firm quote before painting begins, with a 50% deposit to lock your slot. You’ll get email updates at start and milestones, with an optional final-piece review before shipping.';
+const DEFAULT_CLOSING_PRIMARY: CtaContent = {
+	label: 'Start a Commission',
+	href: '/commissions',
+};
+const DEFAULT_CLOSING_SECONDARY: CtaContent = {
+	label: 'View the Gallery',
+	href: '/gallery',
+};
+const DEFAULT_SCOPE_LABEL = 'Project Scope';
+const DEFAULT_SCOPE_NOTE =
+	'I specialize in one-off display pieces and small collections (1–5 figures). I don’t take on full-army or bulk-batch painting, or rush deadlines under two weeks.';
+const DEFAULT_SCOPE_FOOTNOTE =
+	'Prices are starting estimates in CAD. In-house 3D printing and retail sourcing are rolled into your final quote.';
 
 export interface CommissionsProps {
 	/** Band content from Sanity; any missing field falls back to the designed default. */
 	content?: Partial<CommissionsContent> | null;
 }
 
-/** Landing band 3 — the three services, the scope note and the closing CTA. */
+/**
+ * Landing band — the three services, the pricing note and the closing CTA.
+ *
+ * The heading row carries a link through to the pricing page; the three tier
+ * cards follow (the closing card carrying the raised surface and salmon accent),
+ * then the pricing rider, and finally the halo `ContentBox` pairing the
+ * invitation with a project-scope summary. Copy and tiers come from Sanity; each
+ * field falls back to the shipped default.
+ */
 export function Commissions({content}: CommissionsProps) {
 	const tiers = content?.serviceTiers?.length ? content.serviceTiers : DEFAULT_TIERS;
 
+	// `headCta` supersedes the older `ctaLabel`; either fills the heading link.
+	const headCtaLabel =
+		content?.headCta?.label ?? content?.ctaLabel ?? DEFAULT_HEAD_CTA.label;
+	const headCtaHref = content?.headCta?.href || DEFAULT_HEAD_CTA.href;
+
+	const closingPrimary = content?.closingPrimary ?? DEFAULT_CLOSING_PRIMARY;
+	const closingSecondary = content?.closingSecondary ?? DEFAULT_CLOSING_SECONDARY;
+
 	return (
 		<section className={styles.services} aria-labelledby='services'>
-			<SectionHead
-				id='services'
-				eyebrow={content?.eyebrow ?? 'Commissions'}
-				title={content?.headline ?? 'Custom Painting services'}
-				copy={
-					content?.intro ??
-					'Every project begins with your vision. Share your reference photos and concept details, and I’ll provide a firm quote for your piece.'
-				}
-			/>
+			<div className={styles.headRow}>
+				<SectionHead
+					id='services'
+					eyebrow={content?.eyebrow ?? 'Commissions'}
+					title={content?.headline ?? 'Custom Painting Services'}
+					copy={
+						content?.intro ??
+						'Every project begins with your vision. Share your reference photos and concept details, and I’ll provide a firm quote for your piece.'
+					}
+				/>
+				<ButtonLink href={headCtaHref} variant='secondary' size='sm'>
+					{headCtaLabel}
+					<span aria-hidden='true'>→</span>
+				</ButtonLink>
+			</div>
 
 			<div className={styles.featureRow}>
 				{/* Icons here are the Game Icons silhouettes — the one place on the
 				    site the fantasy set is used, which is what the footer credit
 				    covers. */}
 				{tiers.map((tier, index) => {
-					// The middle card carries the raised surface and salmon accent.
-					const emphasised = index === 1;
+					// The closing card carries the raised surface and salmon accent.
+					const emphasised = index === tiers.length - 1;
 					return (
 						<Card
 							key={tier.title}
-							variant='feature'
+							variant='tier'
 							emphasis={emphasised}
 							accent={emphasised ? 'accent' : 'primary'}
 							icon={tier.icon ? TIER_ICONS[tier.icon] : undefined}
@@ -98,26 +148,50 @@ export function Commissions({content}: CommissionsProps) {
 				})}
 			</div>
 
-			{/* Quote + deposit expectations — the same rider that sits under the
-			    /commissions pricing grid, so the two pages agree on terms. */}
-			<p className={styles.pricingNote}>
-				{content?.pricingNote ??
-					'Every commission includes a firm quote before painting begins, with a 50% deposit to lock your slot. You’ll get email updates at start and milestones, with an optional final-piece review before shipping. Prices are starting estimates in CAD.'}
-			</p>
+			{/* Closing CTA — invitation and actions on the left, project-scope card
+			    on the right, sharing the halo surface. */}
+			<ContentBox
+				as='section'
+				className={styles.closing}
+				aria-label='Start a commission'
+			>
+				<div className={styles.closingLead}>
+					<h3 className={styles.closingTitle}>
+						{content?.closingTitle ?? DEFAULT_CLOSING_TITLE}
+					</h3>
+					<p className={styles.closingCopy}>
+						{content?.closingCopy ?? DEFAULT_CLOSING_COPY}
+					</p>
+					<div className={styles.closingActions}>
+						<ButtonLink
+							href={closingPrimary.href || DEFAULT_CLOSING_PRIMARY.href}
+							variant='primary'
+							size='lg'
+						>
+							{closingPrimary.label}
+						</ButtonLink>
+						<ButtonLink
+							href={closingSecondary.href || DEFAULT_CLOSING_SECONDARY.href}
+							variant='secondary'
+							size='lg'
+						>
+							{closingSecondary.label}
+						</ButtonLink>
+					</div>
+				</div>
 
-			{/* Scope note and closing CTA share a row — the note qualifies the cards
-			    above, the CTA sits in-line with it as the section's next step. Each
-			    keeps its own look (<Notification> / <ButtonLink>); this module only
-			    places them. */}
-			<div className={styles.scopeRow}>
-				<Notification label='Project Scope' className={styles.commissionNote}>
-					{content?.scopeNote ??
-						'I specialize in one-off display pieces and small collections (1–5 figures). I don’t take on full-army or bulk-batch painting, or rush deadlines under two weeks.'}
-				</Notification>
-				<ButtonLink href='/commissions' variant='primary' size='lg'>
-					{content?.ctaLabel ?? 'See Pricing & Details'}
-				</ButtonLink>
-			</div>
+				<div className={styles.scopeCard}>
+					<p className={styles.scopeLabel}>
+						{content?.scopeLabel ?? DEFAULT_SCOPE_LABEL}
+					</p>
+					<p className={styles.scopeNote}>
+						{content?.scopeNote ?? DEFAULT_SCOPE_NOTE}
+					</p>
+					<p className={styles.scopeFootnote}>
+						{content?.scopeFootnote ?? DEFAULT_SCOPE_FOOTNOTE}
+					</p>
+				</div>
+			</ContentBox>
 		</section>
 	);
 }

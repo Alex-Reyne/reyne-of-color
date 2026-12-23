@@ -15,61 +15,39 @@ export const StyledSearchInput = styled.div`
 /** Decorative magnifier glyph, pinned inside the leading edge. */
 export const StyledSearchIcon = styled.span`
 	position: absolute;
-	left: 0.85rem;
+	left: 0.75rem;
 	display: flex;
 	align-items: center;
-	color: color-mix(in srgb, ${({theme}) => theme.colors.accent} 50%, transparent);
-	font-size: 1.2rem;
+	color: ${({theme}) => theme.colors.textMuted};
+	font-size: 1.05rem;
 	line-height: 1;
 	pointer-events: none;
 `;
 
-/** The field itself — dark glass, pill shape, salmon focus glow. */
+/** The field itself — a dark fill, squared corners and a salmon focus edge. */
 export const StyledSearchField = styled.input`
 	width: 100%;
-	padding: 0.55rem 2.5rem 0.55rem 2.4rem;
-	border: 1px solid
-		color-mix(in srgb, ${({theme}) => theme.colors.accent} 25%, transparent);
-	border-radius: ${({theme}) => theme.radii.pill};
-	background-color: color-mix(
-		in srgb,
-		${({theme}) => theme.colors.surface} 60%,
-		transparent
-	);
+	padding: 0.5rem 2.25rem 0.5rem 2.1rem;
+	border: 1px solid ${({theme}) => theme.colors.border};
+	border-radius: ${({theme}) => theme.radii.sm};
+	background-color: ${({theme}) => theme.colors.background};
 	color: ${({theme}) => theme.colors.text};
-	font-family: ${({theme}) => theme.fonts.headline};
-	font-size: 0.82rem;
-	letter-spacing: 0.08em;
+	font-family: ${({theme}) => theme.fonts.body};
+	font-size: 0.8rem;
 	outline: none;
 	transition:
 		border-color 0.2s ease,
-		box-shadow 0.2s ease,
-		background-color 0.2s ease;
+		box-shadow 0.2s ease;
 	/* remove native search chrome */
 	-webkit-appearance: none;
 	appearance: none;
 
 	&::placeholder {
-		color: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.textMuted} 70%,
-			transparent
-		);
+		color: ${({theme}) => theme.colors.textMuted};
 	}
 
 	&:focus {
-		border-color: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.accent} 60%,
-			transparent
-		);
-		background-color: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.surface} 80%,
-			transparent
-		);
-		box-shadow: 0 0 16px
-			color-mix(in srgb, ${({theme}) => theme.colors.accent} 8%, transparent);
+		border-color: ${({theme}) => theme.colors.accent};
 	}
 
 	&::-webkit-search-cancel-button {
@@ -80,14 +58,14 @@ export const StyledSearchField = styled.input`
 /** Clear affordance — mounted only while the field holds a query. */
 export const StyledSearchClear = styled.button`
 	position: absolute;
-	right: 0.6rem;
+	right: 0.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	padding: 0.25rem 0.4rem;
 	border: none;
 	background: transparent;
-	color: color-mix(in srgb, ${({theme}) => theme.colors.accent} 50%, transparent);
+	color: ${({theme}) => theme.colors.textMuted};
 	font-size: 0.7rem;
 	line-height: 1;
 	cursor: pointer;

@@ -6,13 +6,17 @@ import {
 	StyledCardActionLink,
 	StyledCardActionText,
 	StyledCardBody,
+	StyledCardEyebrow,
 	StyledCardIcon,
 	StyledCardImage,
 	StyledCardLink,
 	StyledCardMedia,
 	StyledCardMediaFrame,
 	StyledCardMeta,
+	StyledCardRule,
 	StyledCardText,
+	StyledCardTierHead,
+	StyledCardTierIcon,
 	StyledCardTitle,
 } from './Card.styles';
 import type {CardAccent, CardRatio, CardVariant} from './Card.styles';
@@ -34,6 +38,8 @@ export interface CardActionProps {
 	label: ReactNode;
 	href: string;
 	external?: boolean;
+	/** Render the call-to-action's trailing arrow glyph. */
+	arrow?: boolean;
 }
 
 /** Attributes forwarded to whichever root element the card renders. */
@@ -62,6 +68,8 @@ export interface CardProps extends CardRootAttributes {
 	grayscale?: boolean;
 	/** Icon slot — pass an SVG that paints with `currentColor` (`feature`). */
 	icon?: ReactNode;
+	/** Uppercase kicker above the title (the featured split card's eyebrow). */
+	eyebrow?: ReactNode;
 	/** Uppercase, letter-spaced line under the title (`media` variant). */
 	meta?: ReactNode;
 	/** Body copy (`split` / `feature`; optional on the others). */
@@ -78,6 +86,8 @@ export interface CardProps extends CardRootAttributes {
 	external?: boolean;
 	/** Extra content appended to the card body — prices, tags, badges… */
 	children?: ReactNode;
+	/** Draw a short oxblood rule at the foot of the body (`media` / `tier`). */
+	rule?: boolean;
 }
 
 /**
@@ -102,6 +112,7 @@ export function Card({
 	raisedCaption = false,
 	grayscale = false,
 	icon,
+	eyebrow,
 	meta,
 	description,
 	action,
@@ -109,6 +120,7 @@ export function Card({
 	accent = 'primary',
 	href,
 	external = false,
+	rule = false,
 	children,
 	...rest
 }: CardProps) {
@@ -117,35 +129,63 @@ export function Card({
 		? {target: '_blank', rel: 'noopener noreferrer'}
 		: {};
 
-	const body = (
-		<StyledCardBody $variant={variant} $raised={raisedCaption}>
-			{icon ? <StyledCardIcon $accent={accent}>{icon}</StyledCardIcon> : null}
-			<StyledCardTitle $variant={variant} as={titleAs}>
-				{title}
-			</StyledCardTitle>
-			{meta ? <StyledCardMeta>{meta}</StyledCardMeta> : null}
+	// The tier card reads top-down: head row (label + emblem), price, copy, rule.
+	const tierBody = (
+		<StyledCardBody $variant='tier' $raised={raisedCaption}>
+			<StyledCardTierHead>
+				<StyledCardTitle $variant='tier' as={titleAs}>
+					{title}
+				</StyledCardTitle>
+				{icon ? <StyledCardTierIcon>{icon}</StyledCardTierIcon> : null}
+			</StyledCardTierHead>
+			{children}
 			{description ? (
-				<StyledCardText $variant={variant} $accent={accent}>
+				<StyledCardText $variant='tier' $accent={accent}>
 					{description}
 				</StyledCardText>
 			) : null}
-			{action ? (
-				isLink ? (
-					<StyledCardActionText>{action.label}</StyledCardActionText>
-				) : (
-					<StyledCardActionLink
-						href={action.href}
-						{...(action.external
-							? {target: '_blank', rel: 'noopener noreferrer'}
-							: {})}
-					>
-						{action.label}
-					</StyledCardActionLink>
-				)
-			) : null}
-			{children}
+			<StyledCardRule aria-hidden='true' />
 		</StyledCardBody>
 	);
+
+	const body =
+		variant === 'tier' ? (
+			tierBody
+		) : (
+			<StyledCardBody $variant={variant} $raised={raisedCaption}>
+				{icon ? <StyledCardIcon $accent={accent}>{icon}</StyledCardIcon> : null}
+				{eyebrow ? <StyledCardEyebrow>{eyebrow}</StyledCardEyebrow> : null}
+				<StyledCardTitle $variant={variant} as={titleAs}>
+					{title}
+				</StyledCardTitle>
+				{meta ? <StyledCardMeta>{meta}</StyledCardMeta> : null}
+				{description ? (
+					<StyledCardText $variant={variant} $accent={accent}>
+						{description}
+					</StyledCardText>
+				) : null}
+				{action ? (
+					isLink ? (
+						<StyledCardActionText>
+							{action.label}
+							{action.arrow ? <span aria-hidden='true'>→</span> : null}
+						</StyledCardActionText>
+					) : (
+						<StyledCardActionLink
+							href={action.href}
+							{...(action.external
+								? {target: '_blank', rel: 'noopener noreferrer'}
+								: {})}
+						>
+							{action.label}
+							{action.arrow ? <span aria-hidden='true'>→</span> : null}
+						</StyledCardActionLink>
+					)
+				) : null}
+				{children}
+				{rule ? <StyledCardRule aria-hidden='true' /> : null}
+			</StyledCardBody>
+		);
 
 	const artwork = media ? (
 		<StyledCardMedia $inset={insetMedia && variant === 'media'}>

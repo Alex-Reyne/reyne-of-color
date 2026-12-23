@@ -1,13 +1,17 @@
 'use client';
 
 import {useCallback} from 'react';
+import type {ReactNode} from 'react';
 import {
 	BackToTop,
+	Brush,
 	Button,
 	ButtonLink,
 	Clipboard,
 	ContentBox,
+	DiceD20,
 	Footer,
+	Gem,
 	Hero,
 	NavBar,
 	SectionHead,
@@ -16,6 +20,7 @@ import type {
 	ChecklistItemContent,
 	CommissionsPageContent,
 	PricingTierContent,
+	PricingTierIcon,
 	ProcessStepContent,
 } from '@/lib/sanity/types';
 import {CONTACT_EMAIL, NAV_ITEMS} from '@/lib/site';
@@ -28,27 +33,38 @@ const HERO_FALLBACK = {
 	background: '/display-feature-image.jpg',
 	backgroundPosition: 'center 35%',
 	eyebrow: 'Commissions',
-	title: 'Custom Painting Services',
+	title: 'Custom Painting',
+	titleAccent: 'Services',
 	copy: 'Miniatures, display pieces, and collector objects painted to order. Check rates and scope before sending your brief.',
 	primaryCtaLabel: 'Start Your Request',
 	secondaryCtaLabel: 'Jump to Rates',
+};
+
+/** Sanity icon keys mapped to the Game Icons silhouettes the pricing cards render. */
+const PRICING_ICONS: Record<PricingTierIcon, ReactNode> = {
+	dice: <DiceD20 />,
+	gem: <Gem />,
+	brush: <Brush />,
 };
 
 /** Starting prices per tier — the note below qualifies them. */
 const DEFAULT_PRICING: PricingTierContent[] = [
 	{
 		tier: 'Tabletop Gaming',
+		icon: 'dice',
 		price: '$50',
 		detail:
 			'Single heroes, characters, and RPG figures painted to a crisp, table-ready standard.',
 	},
 	{
 		tier: 'Artisanal Objects',
+		icon: 'gem',
 		price: '$75',
 		detail: 'Dice jails, terrain, custom keycaps, and painted desk buddies or chibi models.',
 	},
 	{
 		tier: 'Display Grade',
+		icon: 'brush',
 		price: '$200',
 		detail: 'Showcase and competition pieces featuring NMM, OSL, and custom basing.',
 	},
@@ -168,7 +184,14 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 					align='left'
 					titleId='commissions-title'
 					eyebrow={content?.heroEyebrow ?? HERO_FALLBACK.eyebrow}
-					title={content?.heroTitle ?? HERO_FALLBACK.title}
+					title={
+						<>
+							{content?.heroTitle ?? HERO_FALLBACK.title}{' '}
+							<span className={styles.accent}>
+								{content?.heroTitleAccent ?? HERO_FALLBACK.titleAccent}
+							</span>
+						</>
+					}
 					copy={content?.heroCopy ?? HERO_FALLBACK.copy}
 					actions={
 						<>
@@ -198,7 +221,7 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 					{/* Starting prices */}
 					<section
 						id='starting-prices'
-						className={styles.section}
+						className={`${styles.band} ${styles.bandSurface}`}
 						aria-labelledby='pricing-title'
 					>
 						<SectionHead
@@ -214,12 +237,20 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 						<div className={styles.pricingGrid}>
 							{pricingTiers.map(tier => (
 								<article key={tier.tier} className={styles.pricingCard}>
-									<h3 className={styles.pricingTier}>{tier.tier}</h3>
+									<div className={styles.pricingHead}>
+										<h3 className={styles.pricingTier}>{tier.tier}</h3>
+										{tier.icon ? (
+											<span className={styles.pricingIcon} aria-hidden='true'>
+												{PRICING_ICONS[tier.icon]}
+											</span>
+										) : null}
+									</div>
 									<p className={styles.pricingAmount}>
 										<span className={styles.pricingFrom}>from</span>
 										{tier.price}
 									</p>
 									<p className={styles.pricingDetail}>{tier.detail}</p>
+									<span className={styles.pricingRule} aria-hidden='true' />
 								</article>
 							))}
 						</div>
@@ -228,7 +259,10 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 					</section>
 
 					{/* Scope */}
-					<section className={styles.section} aria-labelledby='scope-title'>
+					<section
+						className={`${styles.band} ${styles.bandBase}`}
+						aria-labelledby='scope-title'
+					>
 						<SectionHead
 							id='scope-title'
 							eyebrow={content?.scopeEyebrow ?? 'Project Scope'}
@@ -245,6 +279,9 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 								<ul className={styles.scopeList}>
 									{accepted.map(item => (
 										<li key={item} className={styles.scopeItem}>
+											<span className={styles.scopeMark} aria-hidden='true'>
+												✓
+											</span>
 											{item}
 										</li>
 									))}
@@ -255,6 +292,9 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 								<ul className={styles.scopeList}>
 									{declined.map(item => (
 										<li key={item} className={styles.scopeItem}>
+											<span className={styles.scopeMark} aria-hidden='true'>
+												✕
+											</span>
 											{item}
 										</li>
 									))}
@@ -264,7 +304,10 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 					</section>
 
 					{/* Process */}
-					<section className={styles.section} aria-labelledby='process-title'>
+					<section
+						className={`${styles.band} ${styles.bandSurface}`}
+						aria-labelledby='process-title'
+					>
 						<SectionHead
 							id='process-title'
 							eyebrow={content?.processEyebrow ?? 'How It Works'}
@@ -281,18 +324,22 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 									<span className={styles.processStep} aria-hidden='true'>
 										{item.step}
 									</span>
-									<div className={styles.processBody}>
-										<h3 className={styles.processTitle}>{item.title}</h3>
-										<p className={styles.processCopy}>{item.copy}</p>
-									</div>
+									<h3 className={styles.processTitle}>{item.title}</h3>
+									<p className={styles.processCopy}>{item.copy}</p>
+									<span className={styles.processRule} aria-hidden='true' />
 								</li>
 							))}
 						</ol>
 					</section>
 
 					{/* CTA — invitation + actions on the left, intake checklist on the right. */}
-					<ContentBox as='section' id='request' aria-labelledby='cta-title'>
-						<div className={styles.ctaGrid}>
+					<section
+						id='request'
+						className={`${styles.band} ${styles.bandBase}`}
+						aria-labelledby='cta-title'
+					>
+						<ContentBox>
+							<div className={styles.ctaGrid}>
 							<div className={styles.ctaLead}>
 								<h2 id='cta-title' className={styles.ctaTitle}>
 									{content?.ctaTitle ?? 'Ready to begin your project?'}
@@ -337,6 +384,7 @@ export function CommissionsClient({content}: CommissionsClientProps) {
 							</div>
 						</div>
 					</ContentBox>
+				</section>
 				</div>
 			</main>
 

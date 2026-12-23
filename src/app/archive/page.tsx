@@ -235,7 +235,7 @@ const CTA_FALLBACK = {
 	title: 'Have a project in mind?',
 	copy: 'I take on one-off display pieces, tabletop characters, and custom artisan objects in small batches. Share your concept and reference photos for a firm quote.',
 	primary: {label: 'Request a Commission', href: '/commissions'},
-	secondary: {label: 'Back to Studio', href: '/studio'},
+	secondary: {label: 'Browse the Gallery', href: '/gallery'},
 };
 
 /* ─── Component ───────────────────────────────────────────────────────────── */

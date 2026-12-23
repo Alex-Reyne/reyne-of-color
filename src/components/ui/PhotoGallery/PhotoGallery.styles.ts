@@ -4,117 +4,76 @@ import styled from 'styled-components';
 
 /* ─── Styled elements ───────────────────────────────────────────────────── */
 
-/** Root column: the control bar, the collapsing chips, then the grid. */
+/** Root column: the toolbar, the count bar, the grid and the load-more bar. */
 export const StyledPhotoGallery = styled.div`
 	display: block;
 `;
 
 /**
- * One bar: the search grows, the filter toggle and sort ride beside it, and all
- * three wrap onto a second line on narrow screens. Centred so a capped search
- * does not leave the bar looking lopsided.
+ * The single-row editorial toolbar — filter tabs on the left, search and sort on
+ * the right. Wraps onto stacked rows on narrow screens.
  */
-export const StyledControlsBar = styled.div`
+export const StyledToolbar = styled.div`
 	display: flex;
+	flex-wrap: nowrap;
 	align-items: center;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin-bottom: 1.25rem;
+	justify-content: space-between;
+	gap: 0.85rem;
+	padding: 0.85rem 1rem;
+	border: 1px solid ${({theme}) => theme.colors.border};
+	background-color: ${({theme}) => theme.colors.surface};
 
-	@media (max-width: 420px) {
-		gap: 0.6rem;
+	/* Below this the single row can no longer hold tabs + search + sort. */
+	@media (max-width: 900px) {
+		flex-wrap: wrap;
 	}
 `;
 
-/** The search field — grows to fill the bar but caps at its original length. */
-export const StyledSearchWrapper = styled.div`
-	flex: 1 1 240px;
-	max-width: 420px;
+/** Filter-tab cluster — one line; scrolls rather than wraps if space runs out. */
+export const StyledToolbarFilters = styled.div`
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0.35rem;
 	min-width: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
 
-	/* Search takes its own line on phones; the toggle + sort wrap beneath it. */
-	@media (max-width: 420px) {
-		flex-basis: 100%;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@media (max-width: 900px) {
+		flex-wrap: wrap;
+		overflow-x: visible;
 	}
 `;
 
-/** Toggle that reveals the category chips; the chevron hints the state. */
-export const StyledFiltersToggle = styled.button`
-	display: inline-flex;
+/** Search + sort cluster — pinned to the right, never wrapped. */
+export const StyledToolbarControls = styled.div`
+	display: flex;
+	flex-wrap: nowrap;
 	align-items: center;
-	gap: 0.55rem;
-	flex: 0 0 auto;
-	padding: 0.5rem 1.3rem;
-	border: 1px solid
-		color-mix(in srgb, ${({theme}) => theme.colors.accent} 25%, transparent);
-	border-radius: ${({theme}) => theme.radii.pill};
-	background: color-mix(
-		in srgb,
-		${({theme}) => theme.colors.surface} 60%,
-		transparent
-	);
-	color: ${({theme}) => theme.colors.accent};
-	font-family: ${({theme}) => theme.fonts.headline};
-	font-size: 0.78rem;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition:
-		border-color 0.2s ease,
-		background 0.2s ease,
-		color 0.2s ease;
+	gap: 0.6rem;
+	flex-shrink: 0;
 
-	&:hover {
-		border-color: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.accent} 50%,
-			transparent
-		);
-		background: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.surface} 80%,
-			transparent
-		);
-		color: ${({theme}) => theme.colors.accentBright};
-	}
-
-	&:focus-visible {
-		outline: 2px solid ${({theme}) => theme.colors.accent};
-		outline-offset: 2px;
+	@media (max-width: 900px) {
+		flex-wrap: wrap;
+		flex-shrink: 1;
 	}
 `;
 
-/** The toggle's chevron — points down when closed, flips up when open. */
-export const StyledFiltersChevron = styled.span<{$open: boolean}>`
-	font-size: 0.8rem;
-	line-height: 1;
-	transition: transform 0.25s ease;
-	transform: rotate(${({$open}) => ($open ? 180 : 0)}deg);
-`;
+/** The search field — absorbs the toolbar's slack so the row never wraps. */
+export const StyledSearchWrapper = styled.div`
+	flex: 1 1 auto;
+	min-width: 0;
+	/* Mirrors the design's sm:w-52. */
+	max-width: 13rem;
 
-/**
- * Height animation without a hard-coded max-height — the row eases 0fr → 1fr
- * and the inner clips the overflow while collapsed.
- */
-export const StyledFiltersCollapse = styled.div<{$open: boolean}>`
-	display: grid;
-	grid-template-rows: ${({$open}) => ($open ? '1fr' : '0fr')};
-	transition: grid-template-rows 0.3s ease;
-
-	@media (prefers-reduced-motion: reduce) {
-		transition: none;
+	@media (max-width: 900px) {
+		flex-basis: 100%;
+		max-width: none;
 	}
-`;
-
-export const StyledFiltersCollapseInner = styled.div`
-	overflow: hidden;
-	min-height: 0;
-`;
-
-/** The chip row, with the rhythm below the open panel. */
-export const StyledCategoryFilters = styled.div`
-	margin-bottom: 2rem;
 `;
 
 /** Sort control wrapper. */
@@ -125,21 +84,18 @@ export const StyledSortWrapper = styled.div`
 	flex-shrink: 0;
 `;
 
-/** Native select, reskinned. Its first option doubles as the label. */
+/** Native select, reskinned to the Iron & Ichor toolbar. */
 export const StyledSortSelect = styled.select`
 	padding: 0.45rem 2rem 0.45rem 1rem;
-	border: 1px solid
-		color-mix(in srgb, ${({theme}) => theme.colors.accent} 25%, transparent);
-	border-radius: ${({theme}) => theme.radii.pill};
-	background-color: color-mix(
-		in srgb,
-		${({theme}) => theme.colors.surface} 60%,
-		transparent
-	);
+	border: 1px solid ${({theme}) => theme.colors.border};
+	border-radius: ${({theme}) => theme.radii.sm};
+	background-color: ${({theme}) => theme.colors.background};
 	color: ${({theme}) => theme.colors.textMuted};
-	font-family: ${({theme}) => theme.fonts.headline};
-	font-size: 0.78rem;
-	letter-spacing: 0.08em;
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.7rem;
+	font-weight: 500;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 	outline: none;
 	cursor: pointer;
 	appearance: none;
@@ -168,11 +124,6 @@ export const StyledSortSelect = styled.select`
 			${({theme}) => theme.colors.accent} 60%,
 			transparent
 		);
-		background-color: color-mix(
-			in srgb,
-			${({theme}) => theme.colors.surface} 80%,
-			transparent
-		);
 		box-shadow: 0 0 16px
 			color-mix(in srgb, ${({theme}) => theme.colors.accent} 8%, transparent);
 		color: ${({theme}) => theme.colors.accent};
@@ -184,36 +135,145 @@ export const StyledSortSelect = styled.select`
 	}
 `;
 
-/** Empty-state copy when a search or filter matches nothing. */
-export const StyledNoResults = styled.p`
-	padding: 3rem 0;
-	color: color-mix(
-		in srgb,
-		${({theme}) => theme.colors.textMuted} 50%,
-		transparent
-	);
-	font-size: 0.85rem;
-	letter-spacing: 0.1em;
-	text-align: center;
+/** Live count readout + the "select a piece" hint. */
+export const StyledCountBar = styled.div`
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: 1.5rem;
+	padding-bottom: 0.85rem;
+	border-bottom: 1px solid ${({theme}) => theme.colors.border};
 `;
 
-/** The tile grid — four up, stepping down as the viewport narrows. */
+/** Count text — "Showing X of Y featured · N in collection". */
+export const StyledCountText = styled.span`
+	color: ${({theme}) => theme.colors.textMuted};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+`;
+
+/** Right-hand hint, in the salmon accent. */
+export const StyledInspectHint = styled.span`
+	color: ${({theme}) => theme.colors.accent};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+`;
+
+/** Empty-state panel when a search or filter matches nothing. */
+export const StyledEmpty = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 2rem;
+	padding: 3.5rem 2rem;
+	text-align: center;
+	border: 1px solid
+		color-mix(in srgb, ${({theme}) => theme.colors.accent} 12%, transparent);
+	background-color: ${({theme}) => theme.colors.surface};
+`;
+
+export const StyledEmptyTitle = styled.p`
+	margin: 0;
+	color: ${({theme}) => theme.colors.text};
+	font-family: ${({theme}) => theme.fonts.headline};
+	font-size: 1.15rem;
+`;
+
+export const StyledEmptyCopy = styled.p`
+	margin: 0;
+	max-width: 42ch;
+	color: ${({theme}) => theme.colors.textMuted};
+	font-family: ${({theme}) => theme.fonts.body};
+	font-size: 0.9rem;
+	line-height: 1.7;
+`;
+
+export const StyledEmptyReset = styled.button`
+	padding: 0.6rem 1.4rem;
+	border: 1px solid ${({theme}) => theme.colors.borderStrong};
+	border-radius: ${({theme}) => theme.radii.sm};
+	background: transparent;
+	color: ${({theme}) => theme.colors.text};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: ${({theme}) => theme.transitions.base};
+
+	&:hover {
+		border-color: ${({theme}) => theme.colors.accent};
+		color: ${({theme}) => theme.colors.accent};
+	}
+
+	&:focus-visible {
+		outline: 2px solid ${({theme}) => theme.colors.accent};
+		outline-offset: 2px;
+	}
+`;
+
+/** The card grid — three up, stepping down as the viewport narrows. */
 export const StyledGrid = styled.div`
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 16px;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	margin-top: 2rem;
 
 	@media (max-width: 1100px) {
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(2, 1fr);
 	}
 
 	@media (max-width: 700px) {
-		grid-template-columns: repeat(2, 1fr);
-		gap: 12px;
-	}
-
-	@media (max-width: 420px) {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 12px;
+		gap: 16px;
 	}
+`;
+
+/** Load-more column — progress readout, progress bar and the trigger. */
+export const StyledLoadMore = styled.div`
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 2.5rem;
+	text-align: center;
+`;
+
+/** Progress readout above the bar. */
+export const StyledProgressLabel = styled.span`
+	color: ${({theme}) => theme.colors.textMuted};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+`;
+
+/** Progress track — a slim rail the fill rides. */
+export const StyledProgressTrack = styled.div`
+	width: 100%;
+	max-width: 20rem;
+	height: 3px;
+	overflow: hidden;
+	background-color: ${({theme}) => theme.colors.surfaceHigh};
+`;
+
+/** Oxblood fill, sized to the shown/total ratio. */
+export const StyledProgressFill = styled.div<{$percent: number}>`
+	width: ${({$percent}) => $percent}%;
+	height: 100%;
+	background-color: ${({theme}) => theme.colors.primary};
+	transition: width 0.3s ease;
 `;

@@ -1,14 +1,39 @@
 'use client';
 
 import {useState, useEffect, useCallback, useMemo} from 'react';
-import {BackToTop, GalleryLightbox, PhotoGallery} from '@/components/ui';
-import type {GalleryCategoryContent, GalleryItemContent} from '@/lib/sanity/types';
-import {GalleryFooter} from './GalleryFooter';
-import {GalleryHeader} from './GalleryHeader';
+import {
+	BackToTop,
+	ButtonLink,
+	ContentBox,
+	Footer,
+	GalleryLightbox,
+	Hero,
+	NavBar,
+	PhotoGallery,
+} from '@/components/ui';
+import type {CtaContent, GalleryCategoryContent, GalleryItemContent} from '@/lib/sanity/types';
+import {NAV_ITEMS} from '@/lib/site';
 import styles from './page.module.css';
 
 /** One gallery piece, resolved from Sanity. */
 type ImageSet = GalleryItemContent;
+
+/** Copy and artwork used wherever the `gallery` singleton leaves a field empty. */
+const HERO_FALLBACK = {
+	background: '/gamecon-images/dark-souls/Malenia/AMCP3425.jpg',
+	eyebrow: 'Gallery',
+	title: 'Finished',
+	titleAccent: 'Models',
+	copy: 'Competition entries, display pieces, and collector objects off the desk. Select any piece to inspect full angles, status, and pricing.',
+};
+
+const CTA_FALLBACK = {
+	eyebrow: 'Custom Work',
+	title: 'Want a similar piece painted?',
+	copy: 'Most gallery works are one-of-one display pieces, but commissions are open for single heroes, display figures, and custom objects.',
+	primary: {label: 'Explore Commissions', href: '/commissions'},
+	secondary: {label: 'Read Build Notes', href: '/archive'},
+};
 
 export interface GalleryClientProps {
 	/** Every piece to show, unfiltered. */
@@ -17,22 +42,51 @@ export interface GalleryClientProps {
 	categories: GalleryCategoryContent[];
 	/** Search field placeholder from the `gallery` singleton. */
 	searchPlaceholder?: string;
+	/** Hero artwork URL, or `null` when none is uploaded. */
+	heroBackgroundUrl?: string | null;
+	heroEyebrow?: string | null;
+	heroTitle?: string | null;
+	heroTitleAccent?: string | null;
+	heroCopy?: string | null;
+	/** Total pieces in the collection — the count readout tail. */
+	collectionCount?: number | null;
+	ctaEyebrow?: string | null;
+	ctaTitle?: string | null;
+	ctaCopy?: string | null;
+	ctaPrimary?: CtaContent | null;
+	ctaSecondary?: CtaContent | null;
 }
 
 /**
- * The interactive gallery — grid, filter chips, lightbox and prefetching.
+ * The interactive gallery — hero, grid, filter toolbar, lightbox and prefetching.
  *
- * Split out of the page so the page can stay a Server Component that fetches
- * the gallery documents from Sanity and passes the resolved pieces down. All the
- * modal, keyboard, swipe and prefetch behaviour is unchanged from the shipped
- * page; the inputs (`items`, `categories`, `searchPlaceholder`) arrive as props.
+ * Split out of the page so the page can stay a Server Component that fetches the
+ * gallery documents from Sanity and passes the resolved pieces and page copy
+ * down. The grid, toolbar and paging live in `PhotoGallery`; this file owns the
+ * lightbox, the image prefetching and the page chrome (the shared `NavBar`,
+ * `Hero`, closing `ContentBox` and `Footer`).
  */
-export function GalleryClient({items, categories, searchPlaceholder}: GalleryClientProps) {
+export function GalleryClient({
+	items,
+	categories,
+	searchPlaceholder,
+	heroBackgroundUrl,
+	heroEyebrow,
+	heroTitle,
+	heroTitleAccent,
+	heroCopy,
+	collectionCount,
+	ctaEyebrow,
+	ctaTitle,
+	ctaCopy,
+	ctaPrimary,
+	ctaSecondary,
+}: GalleryClientProps) {
 	// ── Modal state ───────────────────────────────────────────────────────────
 	const [modalSet, setModalSet] = useState<ImageSet | null>(null);
 	const [imageIndex, setImageIndex] = useState<number>(0);
 	// The pieces currently shown in the grid — reported by PhotoGallery so the
-	// lightbox's set-navigation steps through the filtered view, not all pieces.
+	// lightbox's set-navigation steps through the paged view, not all pieces.
 	const [visibleSets, setVisibleSets] = useState<ImageSet[]>(items);
 
 	// Resolve a piece's price: explicit override, else the highest category default.
@@ -61,7 +115,7 @@ export function GalleryClient({items, categories, searchPlaceholder}: GalleryCli
 		});
 	}, []);
 
-	// Position of the open set inside the current filtered list
+	// Position of the open set inside the current visible (paged) list
 	const modalSetPos = useMemo(
 		() => (modalSet ? visibleSets.indexOf(modalSet) : -1),
 		[modalSet, visibleSets],
@@ -93,7 +147,7 @@ export function GalleryClient({items, categories, searchPlaceholder}: GalleryCli
 		setImageIndex(i => (i + 1) % modalSet.images.length);
 	}, [modalSet]);
 
-	// Navigate between sets (loops) within the filtered view
+	// Navigate between sets (loops) within the visible view
 	const goToPrevSet = useCallback(() => {
 		if (visibleSets.length === 0) return;
 		const prevPos = (modalSetPos - 1 + visibleSets.length) % visibleSets.length;
@@ -121,24 +175,77 @@ export function GalleryClient({items, categories, searchPlaceholder}: GalleryCli
 	}, [modalSet, goToPrevImage, goToNextImage]);
 
 	// ── Render ────────────────────────────────────────────────────────────────
+	const primary = ctaPrimary ?? CTA_FALLBACK.primary;
+	const secondary = ctaSecondary ?? CTA_FALLBACK.secondary;
+
 	return (
 		<div className={styles.page}>
-			<GalleryHeader />
+			{/* Shared slim navbar — same component as the Home / Commissions pages. */}
+			<NavBar items={NAV_ITEMS} />
 
-			{/* ── Gallery ── */}
 			<main className={styles.main}>
-				<PhotoGallery
-					items={items}
-					categories={categories}
-					getPrice={getPrice}
-					onItemClick={openSet}
-					onItemHover={item => prefetchImages(item.images.slice(1))}
-					onVisibleChange={setVisibleSets}
-					searchPlaceholder={searchPlaceholder ?? 'Search models…'}
+				{/* Left editorial hero — the shared <Hero>, matching the other pages. */}
+				<Hero
+					background={heroBackgroundUrl ?? HERO_FALLBACK.background}
+					align='left'
+					titleId='gallery-title'
+					eyebrow={heroEyebrow ?? HERO_FALLBACK.eyebrow}
+					title={
+						<>
+							{heroTitle ?? HERO_FALLBACK.title}{' '}
+							<span className={styles.accent}>
+								{heroTitleAccent ?? HERO_FALLBACK.titleAccent}
+							</span>
+						</>
+					}
+					copy={heroCopy ?? HERO_FALLBACK.copy}
 				/>
+
+				{/* ── Gallery ── */}
+				<section className={styles.gallerySection} aria-label='Gallery pieces'>
+					<PhotoGallery
+						items={items}
+						categories={categories}
+						getPrice={getPrice}
+						onItemClick={openSet}
+						onItemHover={item => prefetchImages(item.images.slice(1))}
+						onVisibleChange={setVisibleSets}
+						searchPlaceholder={searchPlaceholder ?? 'Search models…'}
+						collectionTotal={collectionCount ?? items.length}
+						countLabel='Featured'
+						inspectLabel='Select any piece to inspect'
+						loadMoreLabel='Load More Pieces'
+					/>
+				</section>
+
+				{/* Closing CTA — invitation on the left, actions on the right. */}
+				<section className={styles.ctaSection} aria-label='Custom work'>
+					<ContentBox>
+						<div className={styles.ctaGrid}>
+							<div className={styles.ctaLead}>
+								<span className={styles.ctaEyebrow}>
+									{ctaEyebrow ?? CTA_FALLBACK.eyebrow}
+								</span>
+								<h2 className={styles.ctaTitle}>
+									{ctaTitle ?? CTA_FALLBACK.title}
+								</h2>
+								<p className={styles.ctaCopy}>{ctaCopy ?? CTA_FALLBACK.copy}</p>
+							</div>
+							<div className={styles.ctaActions}>
+								<ButtonLink href={primary.href} variant='primary' size='lg'>
+									{primary.label}
+								</ButtonLink>
+								<ButtonLink href={secondary.href} variant='secondary' size='lg'>
+									{secondary.label}
+								</ButtonLink>
+							</div>
+						</div>
+					</ContentBox>
+				</section>
 			</main>
 
-			<GalleryFooter />
+			{/* Shared site footer — same component as the other pages. */}
+			<Footer />
 
 			<BackToTop />
 
@@ -170,4 +277,3 @@ export function GalleryClient({items, categories, searchPlaceholder}: GalleryCli
 		</div>
 	);
 }
-

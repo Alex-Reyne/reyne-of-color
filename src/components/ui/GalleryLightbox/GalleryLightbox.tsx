@@ -2,13 +2,17 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
+import {CONTACT_EMAIL} from '@/lib/site';
 import {Badge} from '../Badge';
-import {ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, ZoomIn} from '../icons';
+import {Clipboard} from '../Clipboard';
+import {ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Mail, ZoomIn} from '../icons';
 import {lockPageScroll, unlockPageScroll} from '../Modal/scrollLock';
 import {
 	StyledLightboxBackdrop,
 	StyledLightboxClose,
 	StyledLightboxCounter,
+	StyledLightboxCtaButton,
+	StyledLightboxCtaLink,
 	StyledLightboxDot,
 	StyledLightboxDots,
 	StyledLightboxFooter,
@@ -64,6 +68,11 @@ export interface GalleryLightboxProps {
 	price?: string;
 	/** Mark the price as sold — adds the Sold stamp and strikes the price. */
 	sold?: boolean;
+	/**
+	 * Destination for the footer inquiry CTA. The label and skin follow the
+	 * piece's availability; only the target changes. Defaults to `/commissions`.
+	 */
+	inquiryHref?: string;
 	/** One-based position of the set in the list, for the counter. */
 	setPosition: number;
 	/** Total sets in the list, for the counter. */
@@ -103,6 +112,7 @@ export function GalleryLightbox({
 	title,
 	price,
 	sold = false,
+	inquiryHref = '/commissions',
 	setPosition,
 	setCount,
 	onPrevSet,
@@ -271,6 +281,8 @@ export function GalleryLightbox({
 	const current = images[imageIndex];
 	const hasMultiple = images.length > 1;
 	const hasSetNav = setCount > 1 && !!onPrevSet && !!onNextSet;
+	// A piece with a live price is buyable; anything else reads as showcase.
+	const available = Boolean(price) && !sold;
 	const titleId = 'gallery-lightbox-title';
 
 	return createPortal(
@@ -363,6 +375,19 @@ export function GalleryLightbox({
 								{price}
 							</Badge>
 						) : null}
+						{available ? (
+							<Clipboard text={CONTACT_EMAIL}>
+								<StyledLightboxCtaButton type='button' $available>
+									<Mail size='0.85rem' />
+									Inquire to Buy
+								</StyledLightboxCtaButton>
+							</Clipboard>
+						) : (
+							<StyledLightboxCtaLink href={inquiryHref} $available={false}>
+								Request Similar
+								<span aria-hidden='true'>→</span>
+							</StyledLightboxCtaLink>
+						)}
 					</StyledLightboxTitleGroup>
 
 					{hasSetNav ? (

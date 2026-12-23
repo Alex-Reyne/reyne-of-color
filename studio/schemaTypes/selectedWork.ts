@@ -16,6 +16,18 @@ export const selectedWork = defineType({
     defineField({name: 'headline', title: 'Headline', type: 'string'}),
     defineField({name: 'intro', title: 'Intro copy', type: 'text', rows: 2}),
     defineField({
+      name: 'ctaLabel',
+      title: 'Link label',
+      type: 'string',
+      description: 'The “Open Gallery” link beside the headline.',
+    }),
+    defineField({
+      name: 'ctaHref',
+      title: 'Link destination',
+      type: 'string',
+      description: 'Defaults to /gallery when empty.',
+    }),
+    defineField({
       name: 'cards',
       title: 'Showcase cards',
       type: 'array',
@@ -51,10 +63,13 @@ export const selectedWork = defineType({
       type: 'object',
       fields: [
         defineField({name: 'title', title: 'Title', type: 'string'}),
+        defineField({name: 'meta', title: 'Eyebrow', type: 'string'}),
         defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
         defineField({name: 'imageUrl', title: 'Image path', type: 'string'}),
         defineField({name: 'alt', title: 'Alt text', type: 'string'}),
         defineField({name: 'gallerySetName', title: 'Gallery set', type: 'string'}),
+        defineField({name: 'actionLabel', title: 'Link label', type: 'string'}),
+        defineField({name: 'actionHref', title: 'Link destination', type: 'string'}),
       ],
     }),
   ],

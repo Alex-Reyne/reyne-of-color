@@ -49,7 +49,7 @@ export default defineMigration({
       ctaCopy:
         'I take on one-off display pieces, tabletop characters, and custom artisan objects in small batches. Share your concept and reference photos for a firm quote.',
       ctaPrimary: {label: 'Request a Commission', href: '/commissions'},
-      ctaSecondary: {label: 'Back to Studio', href: '/studio'},
+      ctaSecondary: {label: 'Browse the Gallery', href: '/gallery'},
     })
   },
 })

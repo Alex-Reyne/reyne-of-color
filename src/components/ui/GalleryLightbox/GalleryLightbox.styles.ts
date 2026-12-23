@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import styled, {keyframes} from 'styled-components';
+import Link from 'next/link';
+import styled, {css, keyframes} from 'styled-components';
 
 /* ─── Animations ────────────────────────────────────────────────────────── */
 
@@ -42,6 +43,11 @@ export interface StyledFrameProps {
 /** Transient prop for the framed photo — `$dragging` drops the pan easing. */
 export interface StyledImageProps {
 	$dragging: boolean;
+}
+
+/** Transient prop for the inquiry CTA — `$available` picks the primary / secondary skin. */
+export interface StyledCtaProps {
+	$available: boolean;
 }
 
 /* ─── Styled elements ───────────────────────────────────────────────────── */
@@ -357,6 +363,69 @@ export const StyledLightboxTitle = styled.h2`
 	font-weight: 400;
 	line-height: 1.15;
 	color: ${({theme}) => theme.colors.text};
+`;
+
+/**
+ * Shared skin for the footer inquiry CTA. An available piece gets the filled
+ * oxblood treatment (`Inquire to Buy`, a copy-to-clipboard trigger); a sold or
+ * showcase piece gets the quieter outlined one (`Request Similar`, a link).
+ * Sized to match the footer's other controls rather than a full-page button.
+ */
+const lightboxCtaStyles = css<StyledCtaProps>`
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	flex-shrink: 0;
+	padding: 0.5rem 1rem;
+	border: 1px solid;
+	border-radius: ${({theme}) => theme.radii.sm};
+	font-family: ${({theme}) => theme.fonts.label};
+	font-size: 0.68rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: ${({theme}) => theme.transitions.base};
+
+	${({theme, $available}) =>
+		$available
+			? css`
+					border-color: ${theme.colors.primary};
+					background-color: ${theme.colors.primary};
+					color: ${theme.colors.accent};
+
+					&:hover {
+						background-color: ${theme.colors.primaryBright};
+						border-color: ${theme.colors.primaryBright};
+						color: ${theme.colors.accentBright};
+					}
+				`
+			: css`
+					border-color: ${theme.colors.borderStrong};
+					background-color: ${theme.colors.surface};
+					color: ${theme.colors.accent};
+
+					&:hover {
+						border-color: ${theme.colors.accent};
+						color: ${theme.colors.accentBright};
+					}
+				`}
+
+	&:focus-visible {
+		outline: 2px solid ${({theme}) => theme.colors.accent};
+		outline-offset: 2px;
+	}
+`;
+
+/** Inquiry CTA as a button — the copy-to-clipboard trigger for an available piece. */
+export const StyledLightboxCtaButton = styled.button<StyledCtaProps>`
+	${lightboxCtaStyles}
+`;
+
+/** Inquiry CTA as a link — the destination a sold / showcase piece points at. */
+export const StyledLightboxCtaLink = styled(Link)<StyledCtaProps>`
+	${lightboxCtaStyles}
 `;
 
 /** Set-to-set cluster — the counter and the Prev / Next controls. */

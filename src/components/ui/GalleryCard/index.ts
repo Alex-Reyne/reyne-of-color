@@ -1,2 +1,2 @@
 export {GalleryCard} from './GalleryCard';
-export type {GalleryCardProps, GalleryItem} from './GalleryCard';
+export type {GalleryCardProps, GalleryCardStatus, GalleryCardVariant, GalleryItem} from './GalleryCard';
