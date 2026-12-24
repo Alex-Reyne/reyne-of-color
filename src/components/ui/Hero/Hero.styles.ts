@@ -72,18 +72,20 @@ const alignStyles = {
 		align-items: flex-start;
 		justify-content: center;
 		text-align: left;
-		padding: 4rem 2.5rem 3.5rem;
-		min-height: clamp(340px, 42vw, 420px);
+		/* Horizontal padding lives on the inner column below, so the accent rule
+		   and copy share the bands' 72rem left edge instead of hugging the edge. */
+		padding: 4rem 0 3.5rem;
+		min-height: clamp(420px, 35vw, 520px);
 
 		@media (max-width: 700px) {
-			padding: 3rem 1.5rem 2.75rem;
+			padding: 3rem 0 2.75rem;
 			min-height: 340px;
 			/* Keep the subject clear of the left text column on phones. */
 			background-position: center 30%;
 		}
 
 		@media (max-width: 420px) {
-			padding: 2.5rem 1rem 2.5rem;
+			padding: 2.5rem 0 2.5rem;
 			/* Subject shifted right, clear of the stacked text. */
 			background-position: 65% 25%;
 		}
@@ -144,7 +146,19 @@ const innerAlignStyles = {
 	`,
 	left: css`
 		align-items: flex-start;
-		max-width: 620px;
+		/* The bands' 72rem (max-w-6xl) column, so the hero copy sits on the same
+		   left edge as the sections below. */
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 0 2rem;
+
+		@media (max-width: 700px) {
+			padding: 0 1.5rem;
+		}
+
+		@media (max-width: 420px) {
+			padding: 0 1rem;
+		}
 	`,
 };
 
@@ -161,8 +175,11 @@ const titleAlignStyles = {
 		}
 	`,
 	left: css`
-		font-size: clamp(2.2rem, 4.6vw, 3.4rem);
-		margin-bottom: 1.15rem;
+		font-size: clamp(3.25rem, 6.5vw, 5.15rem);
+		/* The design's editorial measure — the copy column's width, so a long
+		   headline wraps instead of stretching across the whole container. */
+		max-width: 40rem;
+		margin-bottom: 1.5rem;
 	`,
 };
 
@@ -185,9 +202,9 @@ const copyAlignStyles = {
 		}
 	`,
 	left: css`
-		font-size: 0.98rem;
-		max-width: 520px;
-		margin-bottom: 2rem;
+		font-size: 1.05rem;
+		max-width: 27rem;
+		margin-bottom: 2.5rem;
 	`,
 };
 
@@ -265,10 +282,14 @@ export const StyledHeroInner = styled.div<StyledHeroInnerProps>`
 `;
 
 export const StyledHeroEyebrow = styled.p`
-	color: color-mix(in srgb, ${({theme}) => theme.colors.accent} 85%, transparent);
+	color: color-mix(
+		in srgb,
+		${({theme}) => theme.colors.accent} 85%,
+		transparent
+	);
 	font-family: ${({theme}) => theme.fonts.label};
 	font-size: 0.7rem;
-	font-weight: 500;
+	font-weight: 600;
 	letter-spacing: 0.26em;
 	text-transform: uppercase;
 	margin-bottom: 1rem;
@@ -276,7 +297,11 @@ export const StyledHeroEyebrow = styled.p`
 `;
 
 export const StyledHeroTitle = styled.h1<StyledHeroTitleProps>`
-	font-family: ${({theme}) => theme.fonts.headline};
+	/* Jim Nightshade — the design's display face for the opening headline. */
+	font-family: ${({theme}) => theme.fonts.display};
+	/* Jim Nightshade ships a single 400 weight, so 700 would be a
+	   browser-synthesised faux bold. The italic accent tail is synthesised too,
+	   since the family has no italic. */
 	font-weight: 400;
 	line-height: 1.1;
 	letter-spacing: -0.01em;

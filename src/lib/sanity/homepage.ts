@@ -39,7 +39,7 @@ const HOMEPAGE_QUERY = defineQuery(`*[_type == "homepage"][0]{
     cards[]{
       title,
       meta,
-      imageUrl,
+      image,
       alt,
       gallerySetName,
       icon,
@@ -50,7 +50,7 @@ const HOMEPAGE_QUERY = defineQuery(`*[_type == "homepage"][0]{
       title,
       meta,
       description,
-      imageUrl,
+      image,
       alt,
       gallerySetName,
       actionLabel,
@@ -94,13 +94,19 @@ const fetchOptions: {next?: {revalidate: number}; cache?: 'no-store'} =
 		? {next: {revalidate: REVALIDATE_SECONDS}}
 		: {cache: 'no-store'};
 
+/** Width requested for a showcase card's artwork; `auto('format')` serves WebP/AVIF per browser. */
+const CARD_IMAGE_WIDTH = 1600;
+
+/** Width requested for the full-width featured artwork. */
+const FEATURED_IMAGE_WIDTH = 2000;
+
 /* ─── raw GROQ shapes ─── */
 
 /** A card as GROQ returns it — the union of the showcase and service-tier shapes. */
 interface RawCard {
 	title?: string;
 	meta?: string;
-	imageUrl?: string;
+	image?: SanityImageSource | null;
 	alt?: string;
 	gallerySetName?: string;
 	icon?: string;
@@ -114,6 +120,18 @@ interface RawAward {
 	label?: string | null;
 	title?: string | null;
 	copy?: string | null;
+}
+
+/** The full-width featured piece as GROQ returns it — an image asset plus its copy. */
+interface RawFeaturedPiece {
+	title?: string | null;
+	meta?: string | null;
+	description?: string | null;
+	image?: SanityImageSource | null;
+	alt?: string | null;
+	gallerySetName?: string | null;
+	actionLabel?: string | null;
+	actionHref?: string | null;
 }
 
 /** A page-body block as GROQ returns it: only `_type` is reliable, all else optional. */
@@ -130,7 +148,7 @@ interface RawBlock {
 	href?: string | null;
 	text?: string | null;
 	cards?: RawCard[] | null;
-	featuredPiece?: FeaturedPieceContent | null;
+	featuredPiece?: RawFeaturedPiece | null;
 	serviceTiers?: ServiceTierContent[] | null;
 	headCta?: CtaContent | null;
 	scopeLabel?: string | null;
@@ -179,9 +197,28 @@ function toShowcaseCard(card: RawCard): ShowcaseCardContent {
 	return {
 		title: card.title ?? '',
 		meta: card.meta,
-		imageUrl: card.imageUrl ?? '',
+		// Uploaded asset resolved to a CDN URL; the band falls back to its shipped image when empty.
+		imageUrl: card.image
+			? urlForImage(card.image).width(CARD_IMAGE_WIDTH).auto('format').url()
+			: '',
 		alt: card.alt ?? '',
 		gallerySetName: card.gallerySetName ?? card.title ?? '',
+	};
+}
+
+function toFeaturedPiece(piece: RawFeaturedPiece): FeaturedPieceContent {
+	return {
+		title: piece.title ?? '',
+		meta: piece.meta ?? undefined,
+		description: piece.description ?? undefined,
+		// Uploaded asset resolved to a CDN URL; the band falls back to its shipped image when empty.
+		imageUrl: piece.image
+			? urlForImage(piece.image).width(FEATURED_IMAGE_WIDTH).auto('format').url()
+			: '',
+		alt: piece.alt ?? '',
+		gallerySetName: piece.gallerySetName ?? '',
+		actionLabel: piece.actionLabel ?? undefined,
+		actionHref: piece.actionHref ?? undefined,
 	};
 }
 
@@ -214,7 +251,7 @@ function toBlock(block: RawBlock): PageBuilderBlock | null {
 				ctaLabel: block.ctaLabel ?? undefined,
 				ctaHref: block.ctaHref ?? undefined,
 				cards: (block.cards ?? []).map(toShowcaseCard),
-				featuredPiece: block.featuredPiece ?? undefined,
+				featuredPiece: block.featuredPiece ? toFeaturedPiece(block.featuredPiece) : undefined,
 			};
 
 		case 'commissions':

@@ -29,9 +29,12 @@
 	--background: var(--color-background);
 	--foreground: var(--color-text);
 
-	/* Type stacks. next/font defines --font-newsreader / --font-work-sans once
-	   the Newsreader + Work Sans loaders are wired up; the inner fallbacks keep
-	   these declarations valid (and correctly serif/sans) until then. */
+	/* Type stacks, defined by the font loaders in src/app/layout.tsx:
+	   Jim Nightshade (hero display), Newsreader (headlines), Work Sans (body +
+	   labels). The inner fallbacks keep these declarations valid — and correctly
+	   serif/sans — if a family ever fails to load. */
+	--font-display:
+		var(--font-jim-nightshade, Georgia), Georgia, 'Times New Roman', serif;
 	--font-headline:
 		var(--font-newsreader, Georgia), Georgia, 'Times New Roman', serif;
 	--font-body:

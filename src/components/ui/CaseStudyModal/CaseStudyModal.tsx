@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {lockPageScroll, unlockPageScroll} from '../Modal/scrollLock';
 import {
@@ -8,6 +8,7 @@ import {
 	StyledCaseModalBody,
 	StyledCaseModalClose,
 	StyledCaseModalColumn,
+	StyledCaseModalFade,
 	StyledCaseModalFrame,
 	StyledCaseModalGallery,
 	StyledCaseModalGrid,
@@ -20,8 +21,11 @@ import {
 	StyledCaseModalNoteList,
 	StyledCaseModalNotes,
 	StyledCaseModalNotesLabel,
+	StyledCaseModalPane,
 	StyledCaseModalPanel,
+	StyledCaseModalProse,
 	StyledCaseModalQuote,
+	StyledCaseModalScrollHint,
 	StyledCaseModalTag,
 	StyledCaseModalText,
 	StyledCaseModalTitle,
@@ -41,6 +45,8 @@ export interface CaseStudy {
 	tag: string;
 	title: string;
 	description: string;
+	/** Extra paragraphs shown under the description. */
+	paragraphs: string[];
 	quote: string;
 	/** Build notes, one per bullet. */
 	notes: string[];
@@ -63,10 +69,12 @@ export interface CaseStudyModalProps {
  * Build-notes dialog.
  *
  * A large, fixed-height panel for reading one piece's case study: a pinned
- * header (numeral + category + close), a sticky text column (title, copy, the
- * pull quote and the build notes) and a scrolling stack of photos. It owns the
- * scrim, the scroll lock, Escape / scrim dismissal and the focus hand-off —
- * focus moves to Close on open and returns to whatever opened it on close.
+ * header (numeral + category + close), the writing (title, copy, the pull quote
+ * and the build notes) and the photo stack in two panes that scroll
+ * independently on wide screens. A gradient fade and a “Scroll” chip mark a pane
+ * that still has more to reveal. It owns the scrim, the scroll lock, Escape /
+ * scrim dismissal and the focus hand-off — focus moves to Close on open and
+ * returns to whatever opened it on close.
  *
  * Rendered through a portal so it escapes the section's stacking context and
  * paints above the sticky header, and only once mounted so the portal target
@@ -80,8 +88,11 @@ export function CaseStudyModal({
 }: CaseStudyModalProps) {
 	// Portals need a live DOM node; the dialog waits for the client mount.
 	const [mounted, setMounted] = useState(false);
+	const [more, setMore] = useState({write: false, photos: false});
 	const closeRef = useRef<HTMLButtonElement>(null);
 	const bodyRef = useRef<HTMLDivElement>(null);
+	const writeRef = useRef<HTMLDivElement>(null);
+	const photosRef = useRef<HTMLDivElement>(null);
 	const returnFocusRef = useRef<HTMLElement | null>(null);
 
 	useEffect(() => setMounted(true), []);
@@ -120,6 +131,28 @@ export function CaseStudyModal({
 		if (isOpen && bodyRef.current) bodyRef.current.scrollTop = 0;
 	}, [isOpen, study]);
 
+	// Whether each pane still has content below the fold, so the fade and the
+	// “Scroll” chip can show. Re-checked on open, after fonts settle and on
+	// resize; scroll and image load call `measure` straight from the markup.
+	const measure = useCallback(() => {
+		const hasMore = (el: HTMLDivElement | null) =>
+			el ? el.scrollHeight - el.scrollTop - el.clientHeight > 4 : false;
+		const write = hasMore(writeRef.current);
+		const photos = hasMore(photosRef.current);
+		setMore({write, photos});
+	}, []);
+
+	useEffect(() => {
+		if (!isOpen) return;
+		const frame = window.requestAnimationFrame(measure);
+		void document.fonts.ready.then(() => measure());
+		window.addEventListener('resize', measure);
+		return () => {
+			window.cancelAnimationFrame(frame);
+			window.removeEventListener('resize', measure);
+		};
+	}, [isOpen, study, measure]);
+
 	if (!isOpen || !mounted) return null;
 
 	const labelId = titleId ?? 'case-study-title';
@@ -150,47 +183,71 @@ export function CaseStudyModal({
 
 				<StyledCaseModalBody ref={bodyRef}>
 					<StyledCaseModalGrid>
-						<StyledCaseModalColumn>
-							<StyledCaseModalTitle id={labelId}>
-								{study?.title ?? ''}
-							</StyledCaseModalTitle>
-							{study?.description ? (
-								<StyledCaseModalText>{study.description}</StyledCaseModalText>
-							) : null}
-							{study?.quote ? (
-								<StyledCaseModalQuote>{study.quote}</StyledCaseModalQuote>
-							) : null}
-							{study?.notes?.length ? (
-								<StyledCaseModalNotes>
-									<StyledCaseModalNotesLabel>
-										Build Notes
-									</StyledCaseModalNotesLabel>
-									<StyledCaseModalNoteList>
-										{study.notes.map(note => (
-											<StyledCaseModalNote key={note}>
-												<StyledCaseModalNoteDot aria-hidden='true' />
-												<span>{note}</span>
-											</StyledCaseModalNote>
+						<StyledCaseModalPane>
+							<StyledCaseModalColumn ref={writeRef} onScroll={measure}>
+								<StyledCaseModalTitle id={labelId}>
+									{study?.title ?? ''}
+								</StyledCaseModalTitle>
+								{study?.description || study?.paragraphs?.length ? (
+									<StyledCaseModalProse>
+										{study?.description ? (
+											<StyledCaseModalText>{study.description}</StyledCaseModalText>
+										) : null}
+										{study?.paragraphs?.map(paragraph => (
+											<StyledCaseModalText key={paragraph}>
+												{paragraph}
+											</StyledCaseModalText>
 										))}
-									</StyledCaseModalNoteList>
-								</StyledCaseModalNotes>
-							) : null}
-						</StyledCaseModalColumn>
+									</StyledCaseModalProse>
+								) : null}
+								{study?.quote ? (
+									<StyledCaseModalQuote>{study.quote}</StyledCaseModalQuote>
+								) : null}
+								{study?.notes?.length ? (
+									<StyledCaseModalNotes>
+										<StyledCaseModalNotesLabel>
+											Build Notes
+										</StyledCaseModalNotesLabel>
+										<StyledCaseModalNoteList>
+											{study.notes.map(note => (
+												<StyledCaseModalNote key={note}>
+													<StyledCaseModalNoteDot aria-hidden='true' />
+													<span>{note}</span>
+												</StyledCaseModalNote>
+											))}
+										</StyledCaseModalNoteList>
+									</StyledCaseModalNotes>
+								) : null}
+							</StyledCaseModalColumn>
+							<StyledCaseModalFade $show={more.write} aria-hidden='true' />
+							<StyledCaseModalScrollHint $show={more.write} aria-hidden='true'>
+								<span>Scroll</span>
+								<span>↓</span>
+							</StyledCaseModalScrollHint>
+						</StyledCaseModalPane>
 
-						<StyledCaseModalGallery>
-							{(study?.images ?? []).map((photo, index) => (
-								<StyledCaseModalFrame key={`${photo.src}-${index}`}>
-									<StyledCaseModalImage
-										src={photo.src}
-										alt={photo.alt}
-										width={0}
-										height={0}
-										sizes='(max-width: 1023px) 90vw, 55vw'
-										priority={index === 0}
-									/>
-								</StyledCaseModalFrame>
-							))}
-						</StyledCaseModalGallery>
+						<StyledCaseModalPane>
+							<StyledCaseModalGallery ref={photosRef} onScroll={measure}>
+								{(study?.images ?? []).map((photo, index) => (
+									<StyledCaseModalFrame key={`${photo.src}-${index}`}>
+										<StyledCaseModalImage
+											src={photo.src}
+											alt={photo.alt}
+											width={0}
+											height={0}
+											sizes='(max-width: 1023px) 90vw, 55vw'
+											priority={index === 0}
+											onLoad={measure}
+										/>
+									</StyledCaseModalFrame>
+								))}
+							</StyledCaseModalGallery>
+							<StyledCaseModalFade $show={more.photos} aria-hidden='true' />
+							<StyledCaseModalScrollHint $show={more.photos} aria-hidden='true'>
+								<span>Scroll</span>
+								<span>↓</span>
+							</StyledCaseModalScrollHint>
+						</StyledCaseModalPane>
 					</StyledCaseModalGrid>
 				</StyledCaseModalBody>
 			</StyledCaseModalPanel>

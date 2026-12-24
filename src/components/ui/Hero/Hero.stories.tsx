@@ -1,13 +1,20 @@
+import type {CSSProperties} from 'react';
 import type {Meta, StoryObj} from '@storybook/nextjs-vite';
 import {Button, ButtonLink} from '../Button';
 import {Hero} from './Hero';
+
+/** The pages' inline accent tail — a caller-side span, so the headline stays on one line. */
+const accentStyle: CSSProperties = {
+	fontStyle: 'italic',
+	color: 'var(--color-accent)',
+};
 
 /**
  * Full-bleed opening band from `@/components/ui`. It owns the artwork, the
  * legibility scrim and the copy column; pages only pass copy and CTAs.
  *
- * `align` switches the two layouts the site uses: a centred display band
- * (Home) and a left editorial banner (inner pages). `scrim` defaults to match
+ * `align` switches the two layouts the site uses: the left editorial banner
+ * every page renders, and the centred display band. `scrim` defaults to match
  * `align`, so most callers never set it.
  */
 const meta = {
@@ -32,7 +39,9 @@ const meta = {
 					'The artwork rides on the section as a custom property (`background` +',
 					'`backgroundPosition`), so the crop can still shift per breakpoint. The',
 					'scrim is a pseudo-element, so it layers over any image without washing',
-					'the centrepiece out. Callers pass their own CTAs as `actions`.',
+					'the centrepiece out. Callers pass their own CTAs as `actions`; the',
+					'inline salmon tail is a caller-side `<span>` (as the pages do) so the',
+					'headline stays on one line.',
 				].join('\n'),
 			},
 			// The band is full-bleed and tall, so it needs more than the default.
@@ -74,7 +83,8 @@ const meta = {
 		},
 		title: {
 			control: 'text',
-			description: 'Headline (a node — pass a `<br>` for the accent split).',
+			description:
+				'Headline (a node — an inline `<span>` carries the accent tail, a `<br>` splits the centred band).',
 			table: {category: 'Content'},
 		},
 		titleAs: {
@@ -101,12 +111,11 @@ const meta = {
 	},
 	args: {
 		background: '/high-priestess.jpg',
-		align: 'center',
-		accentTitle: true,
+		align: 'left',
+		eyebrow: 'Miniature & Display Painting',
 		title: (
 			<>
-				Magic and Might,
-				<br /> Painted to Life.
+				Reyne <span style={accentStyle}>of Color</span>
 			</>
 		),
 		copy: 'Commission a custom piece, or browse the gallery of finished models by Alexander Reyne.',
@@ -116,16 +125,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The Home band — centred, accent headline and the two primary CTAs. */
+/** The Home band — left editorial, inline accent headline and the two CTAs. */
 export const Home: Story = {
 	args: {
 		actions: (
 			<>
-				<ButtonLink href='/gallery' variant='secondary' size='lg'>
-					View the Gallery
-				</ButtonLink>
 				<ButtonLink href='/commissions' variant='primary' size='lg'>
 					Explore Commissions
+				</ButtonLink>
+				<ButtonLink href='/gallery' variant='secondary' size='lg'>
+					View the Gallery
 				</ButtonLink>
 			</>
 		),
@@ -134,7 +143,40 @@ export const Home: Story = {
 		docs: {
 			description: {
 				story:
-					'`align="center"` with `accentTitle` and a pair of `ButtonLink`s — exactly what the landing page renders.',
+					'`align="left"` with the inline accent tail and a pair of `ButtonLink`s — exactly what the landing page renders.',
+			},
+		},
+	},
+};
+
+/** The centred display band — `accentTitle` splits the headline on a `<br>`. */
+export const Centered: Story = {
+	args: {
+		align: 'center',
+		accentTitle: true,
+		eyebrow: undefined,
+		title: (
+			<>
+				Magic and Might,
+				<br /> Painted to Life.
+			</>
+		),
+		actions: (
+			<>
+				<ButtonLink href='/commissions' variant='primary' size='lg'>
+					Explore Commissions
+				</ButtonLink>
+				<ButtonLink href='/gallery' variant='secondary' size='lg'>
+					View the Gallery
+				</ButtonLink>
+			</>
+		),
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'`align="center"` centres the copy column and pairs with `accentTitle` + a `<br>` for a two-line display headline.',
 			},
 		},
 	},
@@ -183,6 +225,7 @@ export const Editorial: Story = {
 export const Minimal: Story = {
 	args: {
 		scrim: 'none',
+		eyebrow: undefined,
 		accentTitle: false,
 		title: 'Painted to Order',
 		copy: 'A quiet band with no scrim and no actions.',

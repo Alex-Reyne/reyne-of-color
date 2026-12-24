@@ -29,6 +29,7 @@ const ARCHIVE_PAGE_QUERY = defineQuery(`*[_type == "archivePage"][0]{
     meta,
     size,
     description,
+    paragraphs,
     quote,
     notes,
     mainImage,
@@ -83,6 +84,7 @@ interface RawArchivePiece {
 	meta?: string | null;
 	size?: string | null;
 	description?: string | null;
+	paragraphs?: string[] | null;
 	quote?: string | null;
 	notes?: string[] | null;
 	mainImage?: SanityImageSource | null;
@@ -151,6 +153,7 @@ function toPiece(raw: RawArchivePiece): ArchivePieceContent {
 		meta: raw.meta ?? '',
 		size: isCardSize(raw.size) ? raw.size : 'square',
 		description: raw.description ?? '',
+		paragraphs: cleanStrings(raw.paragraphs),
 		quote: raw.quote ?? '',
 		notes: cleanStrings(raw.notes),
 		// An uploaded asset wins; otherwise the shipped /public path keeps the card filled.

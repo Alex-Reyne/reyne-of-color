@@ -40,10 +40,12 @@ export const selectedWork = defineType({
             defineField({name: 'title', title: 'Title', type: 'string'}),
             defineField({name: 'meta', title: 'Meta line', type: 'string'}),
             defineField({
-              name: 'imageUrl',
-              title: 'Image path',
-              type: 'string',
-              description: 'Path under /public, e.g. /display-feature-image.jpg.',
+              name: 'image',
+              title: 'Image',
+              type: 'image',
+              options: {hotspot: true},
+              description:
+                'Upload the card artwork. Until you do, this slot shows the shipped default image.',
             }),
             defineField({name: 'alt', title: 'Alt text', type: 'string'}),
             defineField({
@@ -53,6 +55,7 @@ export const selectedWork = defineType({
               description: 'Must match a set name in the gallery so the lightbox opens.',
             }),
           ],
+          preview: {select: {title: 'title', subtitle: 'meta', media: 'image'}},
         }),
       ],
       validation: rule => rule.max(3),
@@ -65,7 +68,14 @@ export const selectedWork = defineType({
         defineField({name: 'title', title: 'Title', type: 'string'}),
         defineField({name: 'meta', title: 'Eyebrow', type: 'string'}),
         defineField({name: 'description', title: 'Description', type: 'text', rows: 3}),
-        defineField({name: 'imageUrl', title: 'Image path', type: 'string'}),
+        defineField({
+          name: 'image',
+          title: 'Image',
+          type: 'image',
+          options: {hotspot: true},
+          description:
+            'Upload the featured artwork. Until you do, the band shows the shipped default image.',
+        }),
         defineField({name: 'alt', title: 'Alt text', type: 'string'}),
         defineField({name: 'gallerySetName', title: 'Gallery set', type: 'string'}),
         defineField({name: 'actionLabel', title: 'Link label', type: 'string'}),

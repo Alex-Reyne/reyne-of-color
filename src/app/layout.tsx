@@ -1,14 +1,41 @@
 import type {Metadata} from 'next';
-import {Metamorphous} from 'next/font/google';
+import {Jim_Nightshade, Newsreader, Work_Sans} from 'next/font/google';
 import {Analytics} from '@vercel/analytics/next';
 import {StyledComponentsRegistry} from '@/lib/registry';
 import {ThemeProvider} from '@/components/theme';
 import './globals.css';
 
-const metamorphous = Metamorphous({
+/**
+ * The families the theme names (see `src/components/theme/theme.ts`):
+ * Jim Nightshade for the hero display headline, Newsreader for the other
+ * headlines, Work Sans for body copy and labels.
+ *
+ * Newsreader and Work Sans are variable, so every weight the components ask for
+ * is available; Newsreader's italic is loaded too because the accent headline
+ * tail is italic. Jim Nightshade ships a single 400 weight and no italic, so the
+ * hero's accent tail is a browser-synthesised oblique.
+ *
+ * Each loader defines a `--font-*` custom property, which the type stacks in
+ * `globals.css` (and the theme) reference.
+ */
+const jimNightshade = Jim_Nightshade({
 	weight: '400',
 	subsets: ['latin'],
-	variable: '--font-metamorphous',
+	variable: '--font-jim-nightshade',
+	display: 'swap',
+});
+
+const newsreader = Newsreader({
+	subsets: ['latin'],
+	style: ['normal', 'italic'],
+	variable: '--font-newsreader',
+	display: 'swap',
+});
+
+const workSans = Work_Sans({
+	subsets: ['latin'],
+	variable: '--font-work-sans',
+	display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -41,7 +68,9 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang='en'>
-			<body className={metamorphous.variable}>
+			<body
+				className={`${jimNightshade.variable} ${newsreader.variable} ${workSans.variable}`}
+			>
 				<div className='app-shell'>
 					<StyledComponentsRegistry>
 						<ThemeProvider>

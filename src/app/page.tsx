@@ -4,13 +4,14 @@ import {getGallery} from '@/lib/sanity/gallery';
 import {getHomepage} from '@/lib/sanity/homepage';
 import type {PageBuilderBlock} from '@/lib/sanity/types';
 import {PageBuilder} from './sections';
+import styles from './page.module.css';
 
 /** Copy and artwork used when Sanity has no homepage document yet. */
 const HERO_FALLBACK = {
 	background: '/high-priestess.jpg',
-	eyebrow: 'Reyne of Color',
-	title: 'Magic and Might,',
-	titleLine2: 'Painted to Life.',
+	eyebrow: 'Miniature & Display Painting',
+	title: 'Reyne',
+	titleLine2: 'of Color',
 	copy: 'Commission a custom piece, or browse the gallery of finished models by Alexander Reyne.',
 	secondaryCta: {label: 'View the Gallery', href: '/gallery'},
 	primaryCta: {label: 'Explore Commissions', href: '/commissions'},
@@ -54,15 +55,12 @@ export default async function LandingPage() {
 				<Hero
 					background={heroBackground}
 					align='left'
-					accentTitle={Boolean(heroTitleLine2)}
 					eyebrow={heroEyebrow}
 					title={
 						<>
-							{heroTitle}
+							{heroTitle}{' '}
 							{heroTitleLine2 ? (
-								<>
-									<br /> {heroTitleLine2}
-								</>
+								<span className={styles.accent}>{heroTitleLine2}</span>
 							) : null}
 						</>
 					}

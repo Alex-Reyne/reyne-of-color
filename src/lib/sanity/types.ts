@@ -15,7 +15,10 @@ export interface CtaContent {
 export interface ShowcaseCardContent {
 	title: string;
 	meta?: string;
-	/** Path under `/public`, e.g. `/display-feature-image.jpg`. */
+	/**
+	 * Resolved CDN URL for the uploaded artwork; empty when none is uploaded, in
+	 * which case the band falls back to its shipped image.
+	 */
 	imageUrl: string;
 	alt: string;
 	/** Gallery set name — matches an entry in the gallery so the lightbox opens. */
@@ -28,6 +31,10 @@ export interface FeaturedPieceContent {
 	/** Eyebrow above the title, e.g. `Featured Build · Archive`. */
 	meta?: string;
 	description?: string;
+	/**
+	 * Resolved CDN URL for the uploaded artwork; empty when none is uploaded, in
+	 * which case the band falls back to its shipped image.
+	 */
 	imageUrl: string;
 	alt: string;
 	gallerySetName: string;
@@ -384,6 +391,8 @@ export interface ArchivePieceContent {
 	meta: string;
 	size: ArchiveCardSize;
 	description: string;
+	/** Extra paragraphs shown under the description in the case study. */
+	paragraphs: string[];
 	quote: string;
 	notes: string[];
 	mainImageUrl: string | null;

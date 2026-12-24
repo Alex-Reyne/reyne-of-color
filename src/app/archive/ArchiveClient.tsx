@@ -64,6 +64,7 @@ export function ArchiveClient({
 			tag: piece.tag,
 			title: piece.title,
 			description: piece.description,
+			paragraphs: piece.paragraphs,
 			quote: piece.quote,
 			notes: piece.notes,
 			images,
