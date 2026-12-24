@@ -41,7 +41,7 @@ Every field is optional: the page (or its client view) owns a designed default p
 
 Archived-work pieces are **standalone `archivePiece` documents** — a library you create, edit and delete freely in the **Archive Pieces** Studio list. The `archivePage` singleton then holds an ordered **`pieces` reference array**: add the pieces you want on the page and drag to set the grid order (and each case study's numeral). Pieces not added stay off the page. The singleton also holds the hero, work-heading and CTA copy.
 
-Each piece's `mainImage` / `detailImages` are Sanity assets; `fallbackImage` / `fallbackDetailImages` are shipped `/public` paths shown until an editor uploads real media. `studio/migrations/archive-pieces-to-documents/` moves the old inline pieces into documents and points the page at them (and seeds the shipped set when the singleton is empty).
+Each piece's `mainImage` / `detailImages` are Sanity assets; `fallbackImage` / `fallbackDetailImages` are shipped `/public` paths shown until an editor uploads real media. `description` is the case study's lead paragraph; the `paragraphs` array adds further body paragraphs under it. `studio/migrations/archive-pieces-to-documents/` moves the old inline pieces into documents and points the page at them (and seeds the shipped set when the singleton is empty).
 
 ## Page-Builder Renderer (`src/app/sections/PageBuilder.tsx`)
 
@@ -80,9 +80,26 @@ Same as an atomic block, **plus** create the band component in `src/app/sections
 
 ## Images
 
-- **Hero background:** Sanity `image` type with hotspot; resolved via `urlForImage()`.
-- **Card / showcase images:** `string` fields pointing to `/public/*` paths. Keep files local unless migrating the whole gallery.
-- **Future:** Sanity `image` for gallery pieces needs a `next.config.ts` domain allowlist and the `next-sanity/image` `<Image>` component.
+Every image on the site is uploaded in the Studio and served from Sanity's CDN
+(`cdn.sanity.io`, allow-listed in `next.config.ts`). The data layer resolves each
+asset to a sized URL via `urlForImage(source).width(…).auto('format').url()` —
+see `image.ts`.
+
+- **Heroes & portraits:** `image` fields with hotspot (`homepage`, `archivePage`,
+  `commissionsPage`, `studioPage`, `gallery`).
+- **Gallery pieces:** `galleryPiece.images[]` — uploaded artwork; the first is the
+  card thumbnail.
+- **Studio showcase:** `studioShowcaseCard.image`.
+- **Home Selected Work:** `selectedWork.cards[].image` and `featuredPiece.image`.
+- **Archive pieces:** `archivePiece.mainImage` + `archivePiece.detailImages[]`.
+
+**Shipped fallbacks.** Where a design ships with artwork, the upload fields sit
+alongside clearly-labelled `/public` fallback fields — grouped under **Shipped
+fallbacks** in the form (`archivePiece.fallbackImage` / `fallbackDetailImages`,
+`archiveFallbackImage`). An uploaded asset always wins; a fallback shows only
+until one exists. The homepage's Selected Work band keeps its shipped defaults in
+`SelectedWork.tsx` (`DEFAULT_CARDS` / `DEFAULT_FEATURED`) and falls back per slot
+when no image is uploaded.
 
 ## Draft Preview (Local Only)
 

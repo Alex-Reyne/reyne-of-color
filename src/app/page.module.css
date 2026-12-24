@@ -1,0 +1,14 @@
+/*
+   Homepage — the landing page is almost pure composition: the chrome
+   (`<NavBar>`, `<Hero>`, `<Footer>`) and every band are shared components, so
+   this module carries only the one page-level detail the hero needs.
+
+   Tokens come from `src/app/globals.css`, matching the other page modules.
+*/
+
+/* Italic salmon tail on the hero headline — the same treatment the Commissions,
+   Gallery, Archive and Studio heroes give their headline. */
+.accent {
+	font-style: italic;
+	color: var(--color-accent);
+}

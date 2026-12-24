@@ -79,8 +79,8 @@ export const studioPage = defineType({
       title: 'Bio paragraphs',
       type: 'array',
       group: 'story',
-      of: [defineArrayMember({type: 'string'})],
-      description: 'One paragraph per line — rendered in order under the pull quote.',
+      of: [defineArrayMember({type: 'text', rows: 6})],
+      description: 'One paragraph per box — rendered in order under the pull quote.',
     }),
     defineField({
       name: 'focusCards',

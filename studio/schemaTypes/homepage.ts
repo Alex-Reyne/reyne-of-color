@@ -24,7 +24,7 @@ export const homepage = defineType({
       name: 'heroEyebrow',
       title: 'Hero eyebrow',
       type: 'string',
-      description: 'Uppercase kicker above the title — e.g. “Reyne of Color”.',
+      description: 'Uppercase kicker above the title — e.g. “Miniature & Display Painting”.',
     }),
     defineField({
       name: 'heroTitle',
@@ -33,9 +33,9 @@ export const homepage = defineType({
     }),
     defineField({
       name: 'heroTitleLine2',
-      title: 'Hero title — second line (accent)',
+      title: 'Hero title — accent tail',
       type: 'string',
-      description: 'Rendered beneath the first line in the salmon accent.',
+      description: 'Rendered inline after the title in the salmon accent — e.g. “of Color”.',
     }),
     defineField({
       name: 'heroCopy',

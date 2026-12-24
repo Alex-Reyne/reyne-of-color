@@ -9,7 +9,8 @@
  *   Tertiary  #4E5357   cool slate
  *   Neutral   #1A1A1B   near-black
  *
- * Typography: Newsreader for headlines, Work Sans for body + labels.
+ * Typography: Jim Nightshade for the hero display headline, Newsreader for the
+ * other headlines, Work Sans for body + labels.
  * Consumed by the styled-components ThemeProvider, so every styled component
  * can read tokens via `props.theme`.
  *
@@ -71,6 +72,8 @@ export interface AppTheme {
 		accent: string;
 	};
 	fonts: {
+		/** Jim Nightshade — the hero display headline. */
+		display: string;
 		/** Newsreader — headlines. */
 		headline: string;
 		/** Work Sans — body copy. */
@@ -137,8 +140,9 @@ export const theme: AppTheme = {
 	},
 	fonts: {
 		/* Inner fallbacks (Georgia / system-ui) mirror globals.css so the stack
-		   stays valid — and correctly serif/sans — until next/font defines
-		   --font-newsreader / --font-work-sans. */
+		   stays valid — and correctly serif/sans — until the loaders define
+		   --font-jim-nightshade / --font-newsreader / --font-work-sans. */
+		display: 'var(--font-jim-nightshade, Georgia), Georgia, serif',
 		headline: 'var(--font-newsreader, Georgia), Georgia, serif',
 		body: 'var(--font-work-sans, system-ui), system-ui, sans-serif',
 		label: 'var(--font-work-sans, system-ui), system-ui, sans-serif',

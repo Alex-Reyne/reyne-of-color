@@ -9,15 +9,15 @@ import {defineField, defineType} from 'sanity'
  */
 export const archiveFallbackImage = defineType({
   name: 'archiveFallbackImage',
-  title: 'Fallback image',
+  title: 'Fallback image (shipped)',
   type: 'object',
   fields: [
     defineField({
       name: 'path',
-      title: 'Image path',
+      title: 'Image path (shipped)',
       type: 'string',
       description:
-        'Path under /public, e.g. /gamecon-images/competition-models/Beyond-The-Wall/AMCP9201.jpg.',
+        'Shipped /public path shown only until you upload a Detail image, e.g. /gamecon-images/competition-models/Beyond-The-Wall/AMCP9201.jpg.',
       validation: rule => rule.required(),
     }),
     defineField({

@@ -36,6 +36,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'feature',
 		description:
 			'I combined multiple 3D-printed and cast models with a hand-sculpted base to build this piece for the 2025 Spooky Spectacular contest at Red Claw Gaming.',
+		paragraphs: [],
 		quote:
 			'“Combining different kits and sculpting the terrain from scratch lets you stage a scene that doesn’t exist out of the box.”',
 		notes: [
@@ -67,6 +68,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'square',
 		description:
 			'Built around layered crimson glazes on the wings and warm-to-cool gilded non-metallic metal across the prosthetic arm and blade.',
+		paragraphs: [],
 		quote:
 			'“Large wings only read well up close if every feather cluster has its own value separation.”',
 		notes: [
@@ -88,6 +90,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'square',
 		description:
 			'A display-grade character study focused on deep crimson silk folds, ivory skin transitions, and high-contrast gold trim.',
+		paragraphs: [],
 		quote:
 			'“Rich reds fall flat fast unless the shadows are pushed into cool plum and the highlights stay controlled.”',
 		notes: [
@@ -108,6 +111,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'wide',
 		description:
 			'A small-batch set of hand-painted mechanical keycaps finished in durable matte varnish for daily desk use without losing soft pastel blends.',
+		paragraphs: [],
 		quote:
 			'“Small-scale caps need crisp edge separation so the expressions stay readable at keyboard distance.”',
 		notes: [
@@ -128,6 +132,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'portrait',
 		description:
 			'Painted as a single-figure competition entry and awarded the Red’s Choice medal, pairing cool slate feathers with warm leather and skin tones.',
+		paragraphs: [],
 		quote:
 			'“Balancing cool shadow tones against warm skin and leather gives a single figure presence on the contest table.”',
 		notes: [
@@ -149,6 +154,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'portrait',
 		description:
 			'A directional lighting study on a display bust, pitting warm amber key light against cool steel-blue NMM reflections across the armor.',
+		paragraphs: [],
 		quote:
 			'“Two competing light temperatures let the armor and cloak separate cleanly without relying on heavy outlines.”',
 		notes: [
@@ -169,6 +175,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'portrait',
 		description:
 			'Painted for competition with an oversized steel greatsword, weathered crimson cloak, and cool blue object-source lighting rising from the base flames.',
+		paragraphs: [],
 		quote:
 			'“Ground-up OSL works best when the upper armor still respects the overhead key light.”',
 		notes: [
@@ -190,6 +197,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'landscape',
 		description:
 			'Display-grade entries painted for the competition floor, including Nameless Hero and custom-based display pieces built to hold up under judges’ lamps.',
+		paragraphs: [],
 		quote:
 			'“Competition judging comes down to clean blends, readable contrast, and whether every surface looks intentional up close.”',
 		notes: [
@@ -216,6 +224,7 @@ const DEFAULT_PIECES: ArchivePieceContent[] = [
 		size: 'landscape',
 		description:
 			'A monochrome study in black velvet, crisp white hair, and cool steel NMM set against a weathered stone plinth.',
+		paragraphs: [],
 		quote:
 			'“Painting black and white without looking flat means building warmth into the shadows and cool light into the edges.”',
 		notes: [

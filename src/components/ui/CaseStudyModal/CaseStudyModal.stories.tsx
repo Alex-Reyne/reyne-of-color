@@ -14,6 +14,10 @@ const SAMPLE: CaseStudy = {
 	title: 'Beyond The Wall',
 	description:
 		'I combined multiple 3D-printed and cast models with a hand-sculpted base to build this piece for the 2025 Spooky Spectacular contest at Red Claw Gaming.',
+	paragraphs: [
+		'The base is built up from cork bark, resin and hand-sculpted mud, then finished with gloss medium so the ground reads wet under the overhead light.',
+		'Every model was primed and pinned separately before assembly, keeping the paintwork clean around the joins.',
+	],
 	quote:
 		'“Combining different kits and sculpting the terrain from scratch lets you stage a scene that doesn’t exist out of the box.”',
 	notes: [
@@ -73,9 +77,9 @@ const meta = {
 			description: {
 				component: [
 					'The build-notes dialog from `@/components/ui` — one piece’s case',
-					'study: a numeral and category in a pinned header, the copy, pull',
-					'quote and build notes in a sticky column, and the photos in a',
-					'scrolling stack beside it.',
+					'study: a numeral and category in a pinned header, the copy (the',
+					'lead plus any extra paragraphs), pull quote and build notes in the',
+					'writing pane, and the photos in a second pane beside it.',
 					'',
 					'| Prop | Values | Notes |',
 					'| --- | --- | --- |',
@@ -88,9 +92,12 @@ const meta = {
 					'the scrim, the Close control and `Escape`. Focus moves to Close on',
 					'open and returns to the trigger on close.',
 					'',
-					'**Layout** — the header pins and only the body scrolls; the text',
-					'column sticks while the photo stack scrolls past, collapsing to one',
-					'column below `1024px`.',
+					'**Layout** — the header pins. On wide screens the writing pane',
+					'and the photo pane scroll independently (both scrollbars hidden),',
+					'so the writing reaches its last line without the photos first. A',
+					'soft fade and a “Scroll ↓” chip mark whichever pane still has',
+					'more to reveal; the two collapse to a single scrolling column',
+					'below `1024px`.',
 				].join('\n'),
 			},
 			story: {height: '720px'},
@@ -137,7 +144,7 @@ export const Default: Story = {
 		docs: {
 			description: {
 				story:
-					'Press the button to open the dialog: the main photo leads the stack with any detail crops beneath it, and the text column sticks as the photos scroll past. Closing it — the Close control, the scrim or `Escape` — returns focus to the button.',
+					'Press the button to open the dialog: the main photo leads the stack with any detail crops beneath it, and the writing pane scrolls on its own beside the photo pane. Closing it — the Close control, the scrim or `Escape` — returns focus to the button.',
 			},
 		},
 	},
@@ -161,6 +168,34 @@ export const SingleImage: Story = {
 			description: {
 				story:
 					'Most pieces carry just a hero photo. The stack handles one frame as cleanly as many.',
+			},
+		},
+	},
+};
+
+/** A longer write-up — several paragraphs of body copy beneath the lead. */
+export const LongCopy: Story = {
+	render: () => (
+		<Harness
+			study={{
+				...SAMPLE,
+				index: '03',
+				title: 'The High Priestess',
+				paragraphs: [
+					'Deep crimson silk reads best when the shadows are pushed cool; the mid-tones stay saturated so the folds keep their body under the studio plinth.',
+					'The gold filigree is brush-painted NMM rather than metallic pigment, so it holds its shine without catching stray highlights under the judging lamps.',
+					'Skin transitions were glazed over several passes, letting each layer dry fully before the next so the ivory never muddies into the surrounding shadow.',
+					'The staff and plinth were finished last, once the figure was locked to its base, to keep the contact points clean.',
+				],
+			}}
+		/>
+	),
+	parameters: {
+		controls: {exclude: ['isOpen', 'onClose']},
+		docs: {
+			description: {
+				story:
+					'A piece with a longer write-up. The lead paragraph and its extras scroll independently on the left, so the final paragraph stays reachable without scrolling the photo stack first.',
 			},
 		},
 	},

@@ -15,7 +15,10 @@ import styles from './SelectedWork.module.css';
 /** One gallery piece opened in the band's lightbox, resolved from Sanity. */
 type ImageSet = GalleryItemContent;
 
-/** Shipped showcase cards — used when Sanity supplies none. */
+/**
+ * Shipped showcase cards — the fallback used when Sanity supplies none, or a
+ * card's slot has no uploaded image.
+ */
 const DEFAULT_CARDS: ShowcaseCardContent[] = [
 	{
 		title: 'Nameless Hero',
@@ -40,7 +43,10 @@ const DEFAULT_CARDS: ShowcaseCardContent[] = [
 	},
 ];
 
-/** Shipped featured piece — used when Sanity supplies none. */
+/**
+ * Shipped featured piece — the fallback used when Sanity supplies none, or the
+ * piece has no uploaded image.
+ */
 const DEFAULT_FEATURED: FeaturedPieceContent = {
 	title: 'Beyond The Wall',
 	meta: 'Featured Build · Archive',
@@ -117,8 +123,21 @@ export function SelectedWork({
 	galleryItems = [],
 	galleryCategories = [],
 }: SelectedWorkProps) {
-	const cards = content?.cards?.length ? content.cards : DEFAULT_CARDS;
-	const featured = content?.featuredPiece ?? DEFAULT_FEATURED;
+	// Uploaded artwork wins; a slot with no upload (or no card at all) falls back
+	// to the shipped default image, so the band never renders an empty frame.
+	const cards = useMemo(() => {
+		const source = content?.cards?.length ? content.cards : DEFAULT_CARDS;
+		return source.map((card, i) => ({
+			...card,
+			imageUrl: card.imageUrl || DEFAULT_CARDS[i % DEFAULT_CARDS.length].imageUrl,
+		}));
+	}, [content?.cards]);
+
+	const featured = useMemo(() => {
+		const source = content?.featuredPiece ?? DEFAULT_FEATURED;
+		return {...source, imageUrl: source.imageUrl || DEFAULT_FEATURED.imageUrl};
+	}, [content?.featuredPiece]);
+
 	const ctaLabel = content?.ctaLabel ?? DEFAULT_HEAD_CTA.label;
 	const ctaHref = content?.ctaHref || DEFAULT_HEAD_CTA.href;
 
